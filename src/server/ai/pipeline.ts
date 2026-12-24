@@ -1,4 +1,4 @@
-/** Idea to chapters. Saves after every paid step, so a rerun never pays twice. */
+/** Idea to chapters. Saves after every paid step, so a rerun does not pay again for finished work. */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { applyUpdate, newBible, type Bible } from "./bible.js";
@@ -44,8 +44,8 @@ export interface BookState {
   blueprint?: Blueprint;
   bible?: Bible;
   chapters: Chapter[];
-  /** A chapter part way through: its plan and the scenes already paid for. */
-  pending?: { number: number; plan: ScenePlan; scenes: string[] };
+  /** A chapter part way through: its plan, scenes and review already paid for. */
+  pending?: { number: number; plan: ScenePlan; scenes: string[]; report?: EditorReport };
 }
 
 const QUESTIONS = 5;
@@ -130,7 +130,10 @@ export async function runBook(llm: Llm, input: BookInput, dir: string, log: (lin
     }
 
     const draft = pending.scenes.join(separator);
-    const report = await reviewChapter(llm, choice, bible, chapter, before, earlier, draft);
+    // Reviewed once and fixed once, even if a later step fails and the run is resumed.
+    pending.report ??= await reviewChapter(llm, choice, bible, chapter, before, earlier, draft);
+    const report = pending.report;
+    save();
     const fixed = applyFixes(draft, report);
 
     const update = await readChapter(llm, choice, bible, chapter, fixed.text);

@@ -6,12 +6,14 @@
  *   npm run phase0 -- --book all --run second       a fresh run beside the first
  *   npm run phase0 -- --idea "..." --genre thriller --style minimal
  *
- * Rerunning with the same --run resumes and does not pay twice.
+ * Rerunning with the same --run resumes and does not pay again for finished work.
+ * Ends with the cost report (also: npm run cost).
  */
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { AnthropicLlm } from "../src/server/ai/anthropic.js";
 import { loadState, runBook, saveState, type BookInput, type BookState } from "../src/server/ai/pipeline.js";
+import { writeCostReport } from "../src/server/ai/report.js";
 import { PRODUCT_NAME } from "../src/config.js";
 import { fixture, openLedger, requireKey, RUNS } from "./common.js";
 
@@ -86,5 +88,6 @@ const jobs = inputs.map(async (input) => {
 
 const failures = (await Promise.allSettled(jobs)).filter((r) => r.status === "rejected");
 for (const f of failures) console.error(f.reason instanceof Error ? f.reason.message : f.reason);
+console.log(writeCostReport(join(RUNS, "usage.jsonl"), runDir, values.run) ?? "No calls were made.");
 console.log(`Spent in total: $${ledger.spent().toFixed(2)} of $${cap}. Output in runs/${values.run}/`);
 process.exit(failures.length ? 1 : 0);

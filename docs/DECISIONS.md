@@ -14,3 +14,6 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | On a story branch, work is committed as it goes and merged after review; the merge message carries the story ID | The brief asks both for review before merge and for a commit per accepted story |
 | 2026-12-24 | **Owner's choice:** a contradiction with the Book Bible is shown to the author with both versions and is never auto-fixed. Other serious problems are still fixed once | US-01.4 says neither version is silently chosen |
 | 2026-12-24 | AI code moved from `src/ai/` to `src/server/ai/` | Matches the file ownership in brief section 12 |
+| 2026-12-24 | A call that fails before any reply is logged at $0. A call that breaks part way is logged with its real input tokens and priced at the most it could have written, marked as an estimate | The API gives output counts only at the end; the spending cap should err high |
+| 2026-12-24 | Cost per 10,000 words leaves out scoring calls, and is shown with and without planning | Scoring tests a book; it is not part of writing one |
+| 2026-12-24 | One log row per call; automatic retries inside one call are not listed separately | A retried request that got no reply is not billed |
