@@ -17,3 +17,5 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | A call that fails before any reply is logged at $0. A call that breaks part way is logged with its real input tokens and priced at the most it could have written, marked as an estimate | The API gives output counts only at the end; the spending cap should err high |
 | 2026-12-24 | Cost per 10,000 words leaves out scoring calls, and is shown with and without planning | Scoring tests a book; it is not part of writing one |
 | 2026-12-24 | One log row per call; automatic retries inside one call are not listed separately | A retried request that got no reply is not billed |
+| 2026-12-24 | A row is written before each call and replaced when it ends; calls with fallbacks hold twice the estimate against the cap | A killed process must not lose spending, and a declined attempt can be billed too |
+| 2026-12-24 | The cost report counts everything spent under a run name. Use a new `--run` name for a fresh measurement | Money spent on a deleted book was still spent |

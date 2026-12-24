@@ -1,9 +1,12 @@
+import { randomUUID } from "node:crypto";
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { dirname } from "node:path";
 import type { Role } from "./models.js";
 
 /** One row per API call: the shape the ai_usage table will take. */
 export interface UsageRecord {
+  /** Joins the row written before a call to the one written after it. */
+  id?: string;
   at: string;
   run: string;
   step: string;
@@ -17,14 +20,14 @@ export interface UsageRecord {
   stopReason: string;
   /** A fallback model answered because the requested one declined. */
   fallback: boolean;
-  /** The call failed part way, so cost is the pre-call worst case. */
+  /** The real cost is not known, so this is the most it could have been. */
   estimated: boolean;
 }
 
 export class BudgetExceededError extends Error {
-  constructor(spent: number, reserved: number, next: number, cap: number) {
+  constructor(spent: number, next: number, cap: number) {
     super(
-      `Spending cap reached: $${spent.toFixed(2)} spent, $${reserved.toFixed(2)} in flight, ` +
+      `Spending cap reached: $${spent.toFixed(2)} spent or in flight, ` +
         `next call could cost $${next.toFixed(2)}, cap is $${cap.toFixed(2)}.`,
     );
     this.name = "BudgetExceededError";
@@ -33,21 +36,29 @@ export class BudgetExceededError extends Error {
 
 /**
  * Append-only spending log shared by every run, so the cap covers reruns too.
+ * A later row with the same id replaces the earlier one when read.
  * Safe for parallel calls inside one process; do not run two processes at once.
  */
 export class Ledger {
   private records: UsageRecord[] = [];
-  private reserved = 0;
+  /** Lines that could not be read, usually one cut short when a process was killed. */
+  damaged = 0;
+  private needsNewline = false;
 
   constructor(
     private readonly file: string,
     readonly capUsd: number,
   ) {
-    if (existsSync(file)) {
-      this.records = readFileSync(file, "utf8")
-        .split("\n")
-        .filter(Boolean)
-        .map((line) => JSON.parse(line) as UsageRecord);
+    if (!existsSync(file)) return;
+    const content = readFileSync(file, "utf8");
+    this.needsNewline = content !== "" && !content.endsWith("\n");
+    for (const line of content.split("\n")) {
+      if (!line.trim()) continue;
+      try {
+        this.keep(JSON.parse(line) as UsageRecord);
+      } catch {
+        this.damaged++;
+      }
     }
   }
 
@@ -59,23 +70,29 @@ export class Ledger {
     return run ? this.records.filter((r) => r.run === run) : [...this.records];
   }
 
-  /** Holds money for a call before it is made. Returns a function that lets it go. */
-  reserve(estimateUsd: number): () => void {
-    if (this.spent() + this.reserved + estimateUsd > this.capUsd) {
-      throw new BudgetExceededError(this.spent(), this.reserved, estimateUsd, this.capUsd);
+  /**
+   * Call before spending. Refuses a call that could pass the cap, then logs it at the most it
+   * could cost, so it still counts if the process dies. Returns the function that settles it.
+   */
+  open(pending: UsageRecord): (settled: UsageRecord) => void {
+    if (this.spent() + pending.costUsd > this.capUsd) {
+      throw new BudgetExceededError(this.spent(), pending.costUsd, this.capUsd);
     }
-    this.reserved += estimateUsd;
-    let released = false;
-    return () => {
-      if (released) return;
-      released = true;
-      this.reserved -= estimateUsd;
-    };
+    const id = randomUUID();
+    this.add({ ...pending, id });
+    return (settled) => this.add({ ...settled, id });
   }
 
   add(record: UsageRecord): void {
     mkdirSync(dirname(this.file), { recursive: true });
-    appendFileSync(this.file, JSON.stringify(record) + "\n");
-    this.records.push(record);
+    appendFileSync(this.file, `${this.needsNewline ? "\n" : ""}${JSON.stringify(record)}\n`);
+    this.needsNewline = false;
+    this.keep(record);
+  }
+
+  private keep(record: UsageRecord): void {
+    const at = record.id ? this.records.findIndex((r) => r.id === record.id) : -1;
+    if (at === -1) this.records.push(record);
+    else this.records[at] = record;
   }
 }

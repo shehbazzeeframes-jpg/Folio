@@ -22,7 +22,7 @@ const usd = (value: number) => `$${value.toFixed(4)}`;
 const perTenThousand = (value: number, words: number) => (words ? usd((value / words) * 10_000) : "no words yet");
 
 /** Records are logged under "run/book", and scoring under "run/book/score". */
-export function costReport(records: UsageRecord[], run: string, sizes: BookSize[]): string {
+export function costReport(records: UsageRecord[], run: string, sizes: BookSize[], damaged = 0): string {
   const inRun = records.filter((r) => r.run.startsWith(`${run}/`));
   const bookOf = (r: UsageRecord) => r.run.split("/")[1]!;
   // A book that failed on its first call has spending but no saved state.
@@ -46,7 +46,8 @@ export function costReport(records: UsageRecord[], run: string, sizes: BookSize[
   const books = ids.map((id) => {
     const size = sizes.find((s) => s.id === id);
     const calls = inRun.filter((r) => bookOf(r) === id);
-    const reused = calls.length > 0 && !calls.some((r) => r.step === "blueprint");
+    // Chapters were written but no plan was made: it was copied from another book.
+    const reused = calls.some((r) => r.step.startsWith("chapter ")) && !calls.some((r) => r.step === "blueprint");
     return row(reused ? `${id} (plan not paid for here)` : id, calls, size?.chapters ?? 0, size?.words ?? 0);
   });
 
@@ -64,7 +65,7 @@ export function costReport(records: UsageRecord[], run: string, sizes: BookSize[
     ].join(" | ")} |`;
   });
 
-  const cutOff = inRun.filter((r) => r.stopReason === "interrupted");
+  const cutOff = inRun.filter((r) => r.stopReason === "interrupted" || r.stopReason === "in flight");
   const failed = inRun.filter((r) => r.stopReason.startsWith("failed"));
   const fallbacks = inRun.filter((r) => r.fallback);
 
@@ -90,9 +91,10 @@ export function costReport(records: UsageRecord[], run: string, sizes: BookSize[
     "",
     "## Notes",
     "",
-    `- Interrupted calls, counted at the most they could have cost: ${cutOff.length} (${usd(cost(cutOff))}).`,
+    `- Interrupted or unfinished calls, counted at the most they could have cost: ${cutOff.length} (${usd(cost(cutOff))}).`,
     `- Calls that failed before any reply, not billed: ${failed.length}.`,
     `- Calls answered by a fallback model: ${fallbacks.length}.`,
+    ...(damaged ? [`- **Unreadable lines in the usage log: ${damaged}. Their cost, if any, is missing here.**`] : []),
     "",
   ].join("\n");
 }
@@ -113,9 +115,10 @@ export function bookSizes(runDir: string): BookSize[] {
 
 /** Writes cost.md beside the run's books. Returns null when the log has nothing for this run. */
 export function writeCostReport(usageFile: string, runDir: string, run: string): string | null {
-  const records = new Ledger(usageFile, Infinity).all();
+  const ledger = new Ledger(usageFile, Infinity);
+  const records = ledger.all();
   if (!records.some((r) => r.run.startsWith(`${run}/`))) return null;
-  const report = costReport(records, run, bookSizes(runDir));
+  const report = costReport(records, run, bookSizes(runDir), ledger.damaged);
   mkdirSync(runDir, { recursive: true });
   writeFileSync(join(runDir, "cost.md"), report);
   return report;

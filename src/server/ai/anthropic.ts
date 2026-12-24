@@ -46,7 +46,9 @@ export class AnthropicLlm implements Llm {
     const promptChars =
       request.system.length + request.blocks.reduce((n, b) => n + b.text.length, 0) + (format ? JSON.stringify(format).length : 0);
     const estimate = worstCaseUsd(model, promptChars, maxTokens);
-    const release = this.ledger.reserve(estimate);
+    // With fallbacks a declined attempt can be billed as well as the one that answers.
+    const hold = HAS_FALLBACK.test(model) ? estimate * 2 : estimate;
+    const settle = this.ledger.open(this.row(request, model, hold, { stopReason: "in flight", estimated: true }));
     // What has arrived so far, so a broken call can still be logged with its tokens.
     let reply: Message | undefined;
     let started = false;
@@ -77,19 +79,15 @@ export class AnthropicLlm implements Llm {
       if (request.onText) stream.on("text", (delta) => request.onText?.(delta));
 
       const message = await stream.finalMessage();
-      this.record(request, model, message);
+      settle(this.answered(request, model, message));
       recorded = true;
       return readText(request, message);
     } catch (error) {
       // Every call gets a row, including one that failed.
       if (!recorded) {
-        this.ledger.add(
-          started ? this.interrupted(request, model, maxTokens, estimate, reply) : this.failed(request, model, error),
-        );
+        settle(started ? this.interrupted(request, model, maxTokens, estimate, reply) : this.failed(request, model, error));
       }
       throw error;
-    } finally {
-      release();
     }
   }
 
@@ -118,9 +116,13 @@ export class AnthropicLlm implements Llm {
     const written = reply.usage.cache_creation_input_tokens ?? 0;
     const read = reply.usage.cache_read_input_tokens ?? 0;
     const text = reply.content.map((b) => (b.type === "text" ? b.text : "")).join("");
-    const cost = costUsd(reply.model, { input, write5m: written, write1h: 0, read, output: maxTokens });
+    let cost = costUsd(reply.model, { input, write5m: written, write1h: 0, read, output: maxTokens });
+    // A fallback had taken over, so the attempt that declined is billed too.
+    const fellBack = reply.content.some((b) => b.type === "fallback");
+    if (fellBack) cost += estimate;
     return this.row(request, reply.model, cost, {
       ...extra,
+      fallback: fellBack,
       inputTokens: input,
       cacheWriteTokens: written,
       cachedTokens: read,
@@ -128,7 +130,7 @@ export class AnthropicLlm implements Llm {
     });
   }
 
-  private record(request: LlmRequest, requested: string, message: Message): void {
+  private answered(request: LlmRequest, requested: string, message: Message): UsageRecord {
     const usage = message.usage;
     const attempts = (usage.iterations ?? []).filter((i) => i.type === "message" || i.type === "fallback_message");
     const parts = attempts.length ? attempts : [{ ...usage, model: message.model }];
@@ -146,16 +148,14 @@ export class AnthropicLlm implements Llm {
       cost += costUsd(part.model ?? requested, tokens);
       for (const key of Object.keys(total) as (keyof Tokens)[]) total[key] += tokens[key];
     }
-    this.ledger.add(
-      this.row(request, message.model, cost, {
-        inputTokens: total.input,
-        outputTokens: total.output,
-        cachedTokens: total.read,
-        cacheWriteTokens: total.write5m + total.write1h,
-        stopReason: message.stop_reason ?? "unknown",
-        fallback: attempts.some((i) => i.type === "fallback_message"),
-      }),
-    );
+    return this.row(request, message.model, cost, {
+      inputTokens: total.input,
+      outputTokens: total.output,
+      cachedTokens: total.read,
+      cacheWriteTokens: total.write5m + total.write1h,
+      stopReason: message.stop_reason ?? "unknown",
+      fallback: attempts.some((i) => i.type === "fallback_message"),
+    });
   }
 
   private row(request: LlmRequest, model: string, cost: number, extra: Partial<UsageRecord>): UsageRecord {

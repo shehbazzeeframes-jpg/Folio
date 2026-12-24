@@ -2,12 +2,13 @@
  * US-03. The logging tests run the real SDK against a pretend server, so nothing
  * leaves the machine and nothing is billed.
  */
-import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AnthropicLlm } from "../src/server/ai/anthropic.js";
+import { forEveryBook } from "../src/server/ai/batch.js";
 import { Ledger } from "../src/server/ai/ledger.js";
 import { runBook, type BookInput } from "../src/server/ai/pipeline.js";
 import { writeCostReport } from "../src/server/ai/report.js";
@@ -218,5 +219,66 @@ describe("US-03.3: automatic fixing runs at most once", () => {
     const state = await runBook(second, { ...input, draftChapters: 1 }, book);
     expect(second.requests.map((r) => r.step)).toEqual(["chapter 1 memory"]);
     expect(state.chapters[0]!.applied).toBe(1);
+  });
+});
+
+describe("US-03.1: nothing paid for goes missing", () => {
+  const row = { at: "", run: "r/b", step: "s", role: "writer" as const, model: "claude-opus-5-6" };
+  const counts = { inputTokens: 0, outputTokens: 0, cachedTokens: 0, cacheWriteTokens: 0, fallback: false };
+  const log = () => join(dir, "usage.jsonl");
+
+  it("US-03.1: a call is on record before it ends, and counted once after it ends", async () => {
+    let release!: (r: Response) => void;
+    const llm = new AnthropicLlm(ledger, "r/b", client(() => new Promise<Response>((resolve) => (release = resolve))));
+    const running = llm.text(request);
+    // What another process would see if this one were killed now.
+    const seen = new Ledger(log(), 25).all();
+    expect(seen).toMatchObject([{ role: "writer", stopReason: "in flight", estimated: true }]);
+    expect(seen[0]!.costUsd).toBeGreaterThan(0.3);
+
+    await new Promise((resolve) => setTimeout(resolve, 20));
+    release(stream([...opening, ...ending]));
+    await running;
+    const after = new Ledger(log(), 25);
+    expect(after.all()).toMatchObject([{ stopReason: "end_turn", estimated: false }]);
+    expect(after.spent()).toBeCloseTo(ledger.spent(), 10);
+  });
+
+  it("US-03.1: a line cut short does not stop the log being read or written", () => {
+    ledger.add({ ...row, ...counts, costUsd: 1, stopReason: "end_turn", estimated: false });
+    appendFileSync(log(), '{"at":"2026","run":"r/b","st');
+    const reopened = new Ledger(log(), 25);
+    expect(reopened).toMatchObject({ damaged: 1 });
+    reopened.add({ ...row, ...counts, costUsd: 2, stopReason: "end_turn", estimated: false });
+    expect(new Ledger(log(), 25).spent()).toBeCloseTo(3);
+    expect(writeCostReport(log(), join(dir, "r"), "r")).toContain("Unreadable lines in the usage log: 1");
+  });
+
+  it("US-03.1: a break after a fallback took over also counts the attempt that declined", async () => {
+    const hop = {
+      type: "content_block_start",
+      index: 0,
+      content_block: { type: "fallback", from: { model: "claude-opus-5-6" }, to: { model: "claude-opus-4-8" } },
+    };
+    const events = [start, hop, { type: "content_block_stop", index: 0 }];
+    const llm = new AnthropicLlm(ledger, "r/b", client(() => stream(events, true)));
+    await expect(llm.text(request)).rejects.toThrow();
+    const logged = onlyRow();
+    expect(logged.fallback).toBe(true);
+    // More than the fallback's own ceiling: the declined attempt is added on top.
+    expect(logged.costUsd).toBeGreaterThan(0.6);
+  });
+
+  it("US-03.1: one book failing waits for the others, so their calls are logged", async () => {
+    let finished = 0;
+    const { results, failures } = await forEveryBook(["bad", "good", "slow"], async (id) => {
+      if (id === "bad") throw new Error("refused");
+      await new Promise((resolve) => setTimeout(resolve, id === "slow" ? 30 : 5));
+      finished++;
+      return id;
+    });
+    expect(finished).toBe(2);
+    expect(results).toEqual(["good", "slow"]);
+    expect(failures).toEqual(["bad: refused"]);
   });
 });

@@ -12,6 +12,7 @@
 import { join } from "node:path";
 import { parseArgs } from "node:util";
 import { AnthropicLlm } from "../src/server/ai/anthropic.js";
+import { forEveryBook } from "../src/server/ai/batch.js";
 import { loadState, runBook, saveState, type BookInput, type BookState } from "../src/server/ai/pipeline.js";
 import { writeCostReport } from "../src/server/ai/report.js";
 import { PRODUCT_NAME } from "../src/config.js";
@@ -81,13 +82,11 @@ const inputs = values.idea
     ]
   : (values.book === "all" ? BOOKS : [values.book]).map(fixture);
 
-const jobs = inputs.map(async (input) => {
+const { failures } = await forEveryBook(inputs, async (input) => {
   const state = await run(customise(input));
   if (values.book === "all" && input.id === CROSS.from) await runCross(state);
 });
-
-const failures = (await Promise.allSettled(jobs)).filter((r) => r.status === "rejected");
-for (const f of failures) console.error(f.reason instanceof Error ? f.reason.message : f.reason);
+for (const failure of failures) console.error(failure);
 console.log(writeCostReport(join(RUNS, "usage.jsonl"), runDir, values.run) ?? "No calls were made.");
 console.log(`Spent in total: $${ledger.spent().toFixed(2)} of $${cap}. Output in runs/${values.run}/`);
 process.exit(failures.length ? 1 : 0);
