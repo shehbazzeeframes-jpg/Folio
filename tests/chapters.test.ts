@@ -321,6 +321,30 @@ describe("US-01.4: a contradiction is shown with both versions and never settled
     expect(result.applied).toEqual([]);
   });
 
+  it("US-01.4: two different corrections of one passage are refused, not half made", async () => {
+    const llm = new FakeLlm();
+    llm.issues = [
+      issue({ quote: QUOTE, contradicts: FACT, replacement: "First correction." }),
+      issue({ quote: QUOTE, contradicts: "Monday", replacement: "Second correction." }),
+    ];
+    await drafted(llm);
+    const calls = llm.requests.length;
+    await expect(approveChapter(llm, loadState(dir), dir, { 1: "bible", 2: "bible" })).rejects.toThrow("different corrections");
+    expect(llm.requests).toHaveLength(calls);
+    expect(loadState(dir).awaiting).toBeDefined();
+  });
+
+  it("US-01.4: the same correction asked for twice is made once", async () => {
+    const llm = new FakeLlm();
+    const replacement = `${QUOTE} Or so it seemed.`;
+    llm.issues = [issue({ quote: QUOTE, contradicts: FACT, replacement }), issue({ quote: `${QUOTE} `, contradicts: "Monday", replacement })];
+    await drafted(llm);
+    const state = loadState(dir);
+    expect(state.awaiting!.conflicts.map((c) => c.quote)).toEqual([QUOTE, QUOTE]);
+    const approved = await approveChapter(llm, state, dir, { 1: "bible", 2: "bible" });
+    expect(approved.text.split("Or so it seemed.")).toHaveLength(2);
+  });
+
   it("US-01.4: a number with no conflict behind it approves nothing", async () => {
     await drafted(new FakeLlm());
     const state = loadState(dir);

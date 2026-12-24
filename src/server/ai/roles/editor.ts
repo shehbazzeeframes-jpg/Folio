@@ -87,7 +87,8 @@ export function applyFixes(draft: string, report: EditorReport): FixResult {
   for (const issue of report.issues) {
     const existing = contradicted(issue);
     if (existing) {
-      conflicts.push({ existing, incoming: issue.quote, quote: issue.quote, replacement: issue.replacement });
+      const quote = tidy(issue.quote);
+      conflicts.push({ existing, incoming: quote, quote, replacement: issue.replacement });
       continue;
     }
     if (issue.severity !== "serious") {

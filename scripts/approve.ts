@@ -66,7 +66,11 @@ if (approved) {
   console.log(chapterNotes(run, book, approved, false));
   // Only the three test books have a fixture to name; others are rerun the way they were started.
   const next = existsSync(join(RUNS, "..", "fixtures", `${book}.json`)) ? `npm run phase0 -- --review --book ${book} --run ${run}` : "run the command that started this book again, with --review";
-  const planned = existsSync(join(RUNS, "..", "fixtures", `${book}.json`)) ? fixture(book).draftChapters : undefined;
-  console.log(planned && approved.number >= planned ? "  That was the last chapter of this test book." : `  For the next chapter: ${next}`);
+  const planned = existsSync(join(RUNS, "..", "fixtures", `${book}.json`)) ? fixture(book.toLowerCase()).draftChapters : undefined;
+  console.log(
+    planned && approved.number >= planned
+      ? `  This test book drafts ${planned} chapters. For one more: ${next} --chapters ${approved.number + 1}`
+      : `  For the next chapter: ${next}`,
+  );
 }
 console.log(`Spent in total: $${ledger.spent().toFixed(2)} of $${cap}.`);

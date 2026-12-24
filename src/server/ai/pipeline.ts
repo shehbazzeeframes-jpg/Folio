@@ -127,20 +127,27 @@ export async function approveChapter(llm: Llm, state: BookState, dir: string, ch
   });
 
   let text = waiting.text;
-  // Longest first: correcting a whole passage also deals with a dispute over a part of it.
-  const rewritten: string[] = [];
+  // Longest first: correcting a whole passage may also deal with a dispute over a part of it.
+  const rewritten: { quote: string; replacement: string; n: number }[] = [];
   const corrections = waiting.conflicts
     .map((conflict, i) => ({ quote: conflict.quote ?? "", replacement: conflict.replacement ?? "", n: i + 1 }))
     .filter(({ quote, n }) => choices[n] === "bible" && quote)
     .sort((a, b) => b.quote.length - a.quote.length);
-  for (const { quote, replacement, n } of corrections) {
-    const corrected = replaceOnce(text, quote, replacement);
-    if (corrected !== null) {
-      text = corrected;
-      rewritten.push(quote);
-    } else if (text.includes(quote) || !rewritten.some((done) => done.includes(quote))) {
-      throw new Error(`Conflict ${n}: the passage is not in the chapter exactly once, so it cannot be corrected. Choose "chapter" or leave it open.`);
+  const stuck = (n: number) =>
+    new Error(`Conflict ${n}: its passage is not in the chapter exactly once, or another correction changes it, so it cannot be corrected. Choose "chapter" for the conflicts about that passage, or leave them open.`);
+  for (const correction of corrections) {
+    const { quote, replacement, n } = correction;
+    if (replaceOnce(waiting.text, quote, "") === null) throw stuck(n);
+    const done = rewritten.find((earlier) => earlier.quote.includes(quote));
+    if (done) {
+      // The earlier correction covers this one only if it made the same change.
+      if (replacement ? done.replacement.includes(replacement) : !done.replacement.includes(quote)) continue;
+      throw new Error(`Conflicts ${done.n} and ${n} need different corrections to the same passage, so both cannot be made. Choose "chapter" for both, or leave both open.`);
     }
+    const corrected = replaceOnce(text, quote, replacement);
+    if (corrected === null) throw stuck(n);
+    text = corrected;
+    rewritten.push(correction);
   }
 
   waiting.conflicts.forEach((conflict, i) => {
