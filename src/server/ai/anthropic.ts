@@ -16,7 +16,7 @@ const HAS_FALLBACK = /^claude-(opus-5|sonnet-5-[56]|fable-5)/;
 
 class BadOutputError extends Error {}
 
-/** The one place a billed client is made. No other code path can reach the paid API. */
+/** The one place a billed client is made. Passing a client of your own skips this check: that is for tests only. */
 function paidClient(): Anthropic {
   if (aiMode() !== "claude") throw new Error("Demo mode never calls the paid API. Set AI_MODE=claude to use it.");
   return new Anthropic({ maxRetries: 4 });

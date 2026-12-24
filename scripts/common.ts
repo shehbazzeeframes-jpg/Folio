@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseEnv } from "node:util";
 import { Ledger } from "../src/server/ai/ledger.js";
 import { aiMode } from "../src/server/ai/mode.js";
 import type { BookInput } from "../src/server/ai/pipeline.js";
@@ -12,10 +13,18 @@ export function openLedger(capUsd: number): Ledger {
   return new Ledger(join(RUNS, "usage.jsonl"), capUsd);
 }
 
-/** For commands that need the real, billed model. Settings already in the environment win over .env.local. */
+/** .env.local, under whatever the environment already holds. Windows tools may add a byte-order mark. */
+function loadEnvLocal(): void {
+  const file = join(ROOT, ".env.local");
+  if (!existsSync(file)) return;
+  for (const [name, value] of Object.entries(parseEnv(readFileSync(file, "utf8").replace(/^\uFEFF/, "")))) {
+    process.env[name] ??= value;
+  }
+}
+
+/** For commands that need the real, billed model. */
 export function requireRealAi(): void {
-  const env = join(ROOT, ".env.local");
-  if (existsSync(env)) process.loadEnvFile(env);
+  loadEnvLocal();
   if (aiMode() !== "claude") {
     console.error("Demo mode: this command uses the real, billed AI, so it did nothing. To run it, set AI_MODE=claude and ANTHROPIC_API_KEY in .env.local (see .env.example).");
     process.exit(1);
