@@ -23,3 +23,10 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | A usage log with unreadable lines stops spending, except a row cut short by a crash | Counting an unreadable log as $0 would reopen the whole cap |
 | 2026-12-24 | US-02.2: the blind reviewer is a fresh model call that judges each sample on its own, so a style may be named twice. It runs 3 times in shuffled order; the middle score counts and all 3 are shown. The owner's own score is reported beside it | Forcing one style per sample makes exactly 4 of 5 impossible |
 | 2026-12-24 | US-02.4: "the server restarts" is tested as running a command afresh | There is no server until Phase 1 |
+| 2026-12-24 | **Owner's choice:** build the MVP at zero API cost. Demo mode is the default and never calls a paid API; real AI is one setting and a key; free tools and plans only; run locally; payments and production deployment later. See the amendment in PRODUCT_BRIEF.md | Owner's instruction |
+| 2026-12-24 | Proposed: the setting is `AI_MODE`. Unset means `demo`; `claude` uses the API; anything else stops with an error. The billed scripts run only in `claude` mode | A typing mistake must not start spending |
+| 2026-12-24 | Proposed: in demo mode, AI actions on the user's own words (draft, rewrite, continue) are unavailable and say why. Writing by hand, editing and export work on their own book | Anything else would pass sample text off as theirs |
+| 2026-12-24 | Proposed: demo errors are triggered on purpose, not at random | A demo should not fail by surprise, and tests must repeat |
+| 2026-12-24 | Proposed: sample chapters of about 1,500 words, and a style sample in all 5 styles (3 were asked for) | Enough to show the screens; 5 lets "search all styles" work |
+| 2026-12-24 | Proposed: the database is Supabase run locally (needs WSL2 and Docker Desktop or Podman) | Free, no account or card, and it matches "run locally" |
+| 2026-12-24 | The owner's `MASTER_PROMPT.md` is unchanged; the amendment is only in `docs/PRODUCT_BRIEF.md` | The original belongs to the owner |

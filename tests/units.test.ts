@@ -1,25 +1,32 @@
+import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { applyUpdate, newBible } from "../src/server/ai/bible.js";
 import { median } from "../src/server/ai/judge.js";
-import { loadSkill } from "../src/server/ai/loader.js";
+import type { Llm } from "../src/server/ai/llm.js";
+import { listGenres, listStyles, loadSkill } from "../src/server/ai/loader.js";
 import { measure } from "../src/server/ai/metrics.js";
 import { costUsd } from "../src/server/ai/pricing.js";
 import { applyFixes } from "../src/server/ai/roles/editor.js";
 import type { Blueprint, Brief, Issue } from "../src/server/ai/schemas.js";
+import { blindCheck } from "../src/server/ai/stylecheck.js";
 import { edges, tail } from "../src/server/ai/text.js";
 
-const GENRES = ["romance", "thriller", "self-help"];
-const STYLES = ["lyrical", "cinematic", "conversational", "humorous"];
+const GENRES = ["romance", "thriller", "fantasy", "self-help"];
+const STYLES = ["minimal", "lyrical", "conversational", "humorous", "cinematic"];
 const STEPS = ["interview", "blueprint", "scenePlan", "write", "edit", "memory", "judge"] as const;
 
 describe("skill loader", () => {
-  it("loads every step for every genre and style pairing", () => {
+  it("US-02.1: loads every step for all 20 genre and style pairings", () => {
+    expect(listGenres().map((g) => g.slug)).toEqual([...GENRES].sort());
+    expect(listStyles().map((s) => s.slug)).toEqual([...STYLES].sort());
     for (const genre of GENRES)
       for (const style of STYLES)
         for (const step of STEPS) expect(loadSkill(step, { genre, style }).system.length).toBeGreaterThan(300);
   });
 
-  it("loads only the files the step needs", () => {
+  it("US-02.3: loads only the files the step needs", () => {
     const fiction = loadSkill("write", { genre: "romance", style: "lyrical" }).files;
     expect(fiction).toContain("craft/dialogue.md");
     expect(fiction.some((f) => f.startsWith("checks/"))).toBe(false);
@@ -27,7 +34,42 @@ describe("skill loader", () => {
     expect(loadSkill("edit", { genre: "self-help", style: "conversational" }).files).toContain("checks/factual-claims.md");
   });
 
-  it("rejects names that are not skill files", () => {
+  it("US-02.3: a draft request is exactly these files, for fiction and non-fiction", () => {
+    const fiction = ["craft/scenes.md", "craft/dialogue.md", "craft/pacing.md"];
+    for (const genre of GENRES)
+      for (const style of STYLES)
+        expect(loadSkill("write", { genre, style }).files).toEqual([
+          "SKILL.md",
+          `genres/${genre}.md`,
+          `styles/${style}.md`,
+          ...(genre === "self-help" ? ["craft/argument-structure.md"] : fiction),
+          "craft/openings.md",
+          "craft/chapter-endings.md",
+        ]);
+  });
+
+  it("US-02.2: the blind reading order changes between readings, and no answer counts as wrong", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "folio-blind-"));
+    try {
+      for (const style of STYLES) writeFileSync(join(dir, `thriller__${style}.md`), `Text ${style}.`);
+      const orders: string[] = [];
+      const llm: Llm = {
+        text: async () => "",
+        json: async (request, schema) => {
+          orders.push(request.blocks[0]!.text);
+          return schema.parse({ matches: [] });
+        },
+      };
+      const readings = await blindCheck(llm, "thriller", dir, 30);
+      // Thirty shuffles of five all coming out alike is practically impossible.
+      expect(new Set(orders).size).toBeGreaterThan(1);
+      expect(readings.every((r) => r.correct === 0 && r.of === 5)).toBe(true);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("US-02.3: rejects names that are not skill files", () => {
     expect(() => loadSkill("write", { genre: "../SKILL", style: "lyrical" })).toThrow("Not a valid");
     expect(() => loadSkill("write", { genre: "romance", style: "noir" })).toThrow("not found");
   });
