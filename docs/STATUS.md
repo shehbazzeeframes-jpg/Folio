@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**. US-03 is built and waiting for the owner's demo approval. US-01 and US-02 follow.
+Current phase: **0 (writing engine)**. US-03 approved by the owner. US-02 is being built; US-01 follows.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,7 +8,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | all |
 |---|---|---|---|---|---|---|---|
-| 87 | 6 | 0 | 3 | 0 | 1 | 0 | 97 |
+| 87 | 6 | 0 | 0 | 3 | 1 | 0 | 97 |
 
 ## Phase 0
 
@@ -22,9 +22,9 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 | US-02.2 | not started | No blind style test exists. | 2026-12-24 |
 | US-02.3 | building | The loader picks files by step (tests/units.test.ts). The list is never written to the log. | 2026-12-24 |
 | US-02.4 | building | Files are read by name from ai/book-master/. Nothing lists the available genres, and no test adds a new one. | 2026-12-24 |
-| US-03.1 | passed | tests/cost.test.ts (real SDK, pretend server) and tests/scripts.test.ts (real scripts, incl. a killed process). qa-engineer: pass. Not tried against the live API. | 2026-12-24 |
-| US-03.2 | passed | tests/scripts.test.ts: a 5-chapter run, scoring and `npm run cost` match figures worked out separately. qa-engineer: pass. Pretend API, so no real cost figure yet. | 2026-12-24 |
-| US-03.3 | passed | tests/cost.test.ts (5 chapters, and resume) and tests/scripts.test.ts (killed after review). qa-engineer: pass. Fake model. | 2026-12-24 |
+| US-03.1 | demo approved | tests/cost.test.ts (real SDK, pretend server) and tests/scripts.test.ts (real scripts, incl. a killed process). qa-engineer: pass. Not tried against the live API. | 2026-12-24 |
+| US-03.2 | demo approved | tests/scripts.test.ts: a 5-chapter run, scoring and `npm run cost` match figures worked out separately. qa-engineer: pass. Pretend API, so no real cost figure yet. | 2026-12-24 |
+| US-03.3 | demo approved | tests/cost.test.ts (5 chapters, and resume) and tests/scripts.test.ts (killed after review). qa-engineer: pass. Fake model. | 2026-12-24 |
 
 ## Phase 1
 
