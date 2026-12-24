@@ -17,7 +17,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 | DM-1 | passed | Real scripts run with keys present send nothing in demo mode; a source check keeps SDK use in one place (tests/demo.test.ts, tests/guard.test.ts). 92/92 tests. Command line only: no app yet. | 2026-12-24 |
 | DM-2 | not started |  | 2026-12-24 |
 | DM-3 | not started |  | 2026-12-24 |
-| DM-7 | passed | AI_MODE=claude and a key in .env.local are enough (tests/demo.test.ts, pretend API). 92/92 tests. No real key tried. | 2026-12-24 |
+| DM-7 | passed | AI_MODE=claude and a key in .env.local are enough (tests/demo.test.ts, pretend API). 92/92 tests. No real key tried. Command line only: no app yet. | 2026-12-24 |
 
 ## Phase 0
 
