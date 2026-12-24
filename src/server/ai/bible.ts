@@ -71,23 +71,41 @@ const LABEL = /^(role|voice|look|wants|goal|relationships):\s*/i;
 const FIELDS = ["role", "voice", "look", "goal", "relationships"] as const;
 
 /**
- * The author kept the chapter's version. It takes the old entry's place: a fact or timeline line,
- * or else the one character field or place description that reads the same. If none does, the
+ * The author kept the chapter's version. It takes the old entry's place wherever that reads the same,
+ * ignoring case and a final stop: a fact, a timeline line or a sentence of a chapter summary. Failing
+ * those, the one character field, place description or glossary meaning that does. If none does, the
  * statement is recorded as a fact and nothing else is touched.
  */
 export function takeChapterVersion(bible: Bible, { existing, incoming }: Conflict): void {
-  if (bible.facts.includes(existing) || bible.timeline.includes(existing)) {
-    const swap = (lines: string[]) => [...new Set(lines.map((line) => (line === existing ? incoming : line)))];
-    bible.facts = swap(bible.facts);
-    bible.timeline = swap(bible.timeline);
-    return;
+  const key = statementKey(existing);
+  const same = (line: string) => statementKey(line) === key;
+  let replaced = false;
+  const take = (line: string) => (same(line) ? ((replaced = true), incoming) : line);
+
+  bible.facts = [...new Set(bible.facts.map(take))];
+  bible.timeline = [...new Set(bible.timeline.map(take))];
+  // A summary may be copied with its number and title, which are not part of it.
+  const sentence = statementKey(existing.replace(/^\d+\.\s+[^:]*:\s*/, ""));
+  for (const chapter of bible.chapterSummaries) {
+    chapter.summary = chapter.summary
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => (statementKey(s) === sentence || same(s) ? ((replaced = true), incoming) : s))
+      .join(" ");
+    if (statementKey(chapter.summary) === sentence) {
+      chapter.summary = incoming;
+      replaced = true;
+    }
   }
-  const value = existing.replace(LABEL, "").trim();
+  if (replaced) return;
+
+  const value = statementKey(existing.replace(LABEL, ""));
+  const reads = (text: string) => statementKey(text) === value;
   const holders = [
-    ...bible.characters.flatMap((c) => FIELDS.filter((f) => c[f].trim() === value).map((f) => () => void (c[f] = incoming))),
+    ...bible.characters.flatMap((c) => FIELDS.filter((f) => reads(c[f])).map((f) => () => void (c[f] = incoming))),
     ...bible.places
-      .filter((p) => p.description.trim() === value || `${p.name}: ${p.description}` === existing)
+      .filter((p) => reads(p.description) || same(`${p.name}: ${p.description}`))
       .map((p) => () => void (p.description = incoming)),
+    ...bible.glossary.filter((g) => reads(g.meaning) || same(`${g.term}: ${g.meaning}`)).map((g) => () => void (g.meaning = incoming)),
   ];
   // Two entries that read the same: there is no telling which one was meant.
   if (holders.length === 1) holders[0]!();
@@ -120,7 +138,7 @@ export function applyUpdate(bible: Bible, number: number, title: string, update:
   }
 
   const closed = new Set(update.threadsClosed);
-  bible.openThreads = [...bible.openThreads.filter((t) => !closed.has(t)), ...update.threadsOpened];
+  bible.openThreads = [...new Set([...bible.openThreads.filter((t) => !closed.has(t)), ...update.threadsOpened])];
   return update.conflicts;
 }
 
@@ -177,7 +195,11 @@ export function relevantEntries(bible: Bible, chapter: ChapterPlan, scene?: Scen
   const haystack = [chapter.plan, chapter.purpose, chapter.change, scene?.goal, scene?.setting, scene?.change, ...(scene?.people ?? [])]
     .join(" ")
     .toLowerCase();
-  const mentioned = (name: string) => name.split(/\s+/).some((part) => part.length > 2 && haystack.includes(part.toLowerCase()));
+  // Whole words, so "Jo" is found without also finding "job". A short word counts only if it is capitalised.
+  const wordIn = (part: string) =>
+    new RegExp(`(?<![\\p{L}\\p{N}])${part.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u").test(haystack);
+  const mentioned = (name: string) =>
+    name.split(/\s+/).some((part) => (part.length > 2 || /^\p{Lu}./u.test(part)) && wordIn(part));
   const characters = bible.characters.filter((c, i) => i === 0 || mentioned(c.name));
   const places = bible.places.filter((p) => mentioned(p.name));
   const disputed = disputedEntry(bible);

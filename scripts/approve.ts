@@ -12,7 +12,7 @@ import { parseArgs } from "node:util";
 import type { Verdict } from "../src/server/ai/bible.js";
 import { approveChapter, loadState, type Chapter, type Choices } from "../src/server/ai/pipeline.js";
 import { createLlm } from "../src/server/ai/provider.js";
-import { chapterNotes, openLedger, requireRealAi, RUNS } from "./common.js";
+import { chapterNotes, fixture, openLedger, requireRealAi, RUNS } from "./common.js";
 
 const { values } = parseArgs({
   options: {
@@ -53,7 +53,12 @@ try {
   approved = await approveChapter(createLlm(ledger, `${run}/${book}`), state, dir, choices);
 } catch (error) {
   console.error(error instanceof Error ? error.message : String(error));
-  console.error("The chapter is still waiting and the Book Bible is unchanged, so the same command can be run again.");
+  // The book is saved before its files are written, so say which of the two failed.
+  console.error(
+    loadState(dir).awaiting?.number === waiting.number
+      ? "The chapter is still waiting and the Book Bible is unchanged, so the same command can be run again."
+      : "The chapter is approved, but not every file could be written. state.json holds the approved text.",
+  );
   // Not process.exit: ending while connections are closing can crash Node on Windows.
   process.exitCode = 1;
 }
@@ -61,6 +66,7 @@ if (approved) {
   console.log(chapterNotes(run, book, approved, false));
   // Only the three test books have a fixture to name; others are rerun the way they were started.
   const next = existsSync(join(RUNS, "..", "fixtures", `${book}.json`)) ? `npm run phase0 -- --review --book ${book} --run ${run}` : "run the command that started this book again, with --review";
-  console.log(`  For the next chapter: ${next}`);
+  const planned = existsSync(join(RUNS, "..", "fixtures", `${book}.json`)) ? fixture(book).draftChapters : undefined;
+  console.log(planned && approved.number >= planned ? "  That was the last chapter of this test book." : `  For the next chapter: ${next}`);
 }
 console.log(`Spent in total: $${ledger.spent().toFixed(2)} of $${cap}.`);

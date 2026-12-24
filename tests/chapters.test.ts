@@ -295,6 +295,32 @@ describe("US-01.4: a contradiction is shown with both versions and never settled
     expect(loadState(dir).awaiting).toBeDefined();
   });
 
+  it.each([
+    ["the same passage", [issue({ quote: QUOTE, contradicts: FACT }), issue({ quote: QUOTE, contradicts: "Monday" })]],
+    ["the same Bible entry", [issue({ quote: QUOTE, contradicts: FACT }), issue({ quote: "Text for chapter 1 scene 2.", contradicts: FACT })]],
+  ])("US-01.4: two conflicts sharing %s cannot be answered differently", async (_, issues) => {
+    const llm = new FakeLlm();
+    llm.issues = issues;
+    await drafted(llm);
+    const calls = llm.requests.length;
+    for (const choices of [{ 1: "bible", 2: "chapter" }, { 1: "chapter", 2: "bible" }, { 1: "bible" }] as const) {
+      await expect(approveChapter(llm, loadState(dir), dir, choices)).rejects.toThrow("answer both the same way");
+    }
+    expect(llm.requests).toHaveLength(calls);
+    expect(loadState(dir).awaiting).toBeDefined();
+  });
+
+  it("US-01.4: a sloppily quoted contradiction still shields its passage from another fix", () => {
+    const result = applyFixes("Her eyes were green. He left.", {
+      issues: [
+        issue({ quote: "Her eyes were green.\n\n", contradicts: FACT }),
+        issue({ type: "cliche", quote: "eyes were green", replacement: "OVERLAP" }),
+      ],
+    });
+    expect(result.text).toBe("Her eyes were green. He left.");
+    expect(result.applied).toEqual([]);
+  });
+
   it("US-01.4: a number with no conflict behind it approves nothing", async () => {
     await drafted(new FakeLlm());
     const state = loadState(dir);

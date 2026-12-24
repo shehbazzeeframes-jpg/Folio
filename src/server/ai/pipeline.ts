@@ -114,19 +114,43 @@ export async function approveChapter(llm: Llm, state: BookState, dir: string, ch
     }
   };
 
-  // Whatever can be refused is refused here, before the call is paid for.
+  // What can be refused about the conflicts already shown is refused here, before the call is paid for.
+  // Linked ones share a passage or a Book Bible entry: answering only one would settle the other unasked.
+  const linked = (a: Conflict, b: Conflict) =>
+    statementKey(a.existing) === statementKey(b.existing) ||
+    Boolean(a.quote && b.quote && (a.quote.includes(b.quote) || b.quote.includes(a.quote)));
+  waiting.conflicts.forEach((a, i) => {
+    const j = waiting.conflicts.findIndex((b, k) => k > i && linked(a, b) && choices[k + 1] !== choices[i + 1]);
+    if (j !== -1) {
+      throw new Error(`Conflicts ${i + 1} and ${j + 1} share a passage or a Book Bible entry: answer both the same way, or leave both open.`);
+    }
+  });
+
   let text = waiting.text;
+  // Longest first: correcting a whole passage also deals with a dispute over a part of it.
+  const rewritten: string[] = [];
+  const corrections = waiting.conflicts
+    .map((conflict, i) => ({ quote: conflict.quote ?? "", replacement: conflict.replacement ?? "", n: i + 1 }))
+    .filter(({ quote, n }) => choices[n] === "bible" && quote)
+    .sort((a, b) => b.quote.length - a.quote.length);
+  for (const { quote, replacement, n } of corrections) {
+    const corrected = replaceOnce(text, quote, replacement);
+    if (corrected !== null) {
+      text = corrected;
+      rewritten.push(quote);
+    } else if (text.includes(quote) || !rewritten.some((done) => done.includes(quote))) {
+      throw new Error(`Conflict ${n}: the passage is not in the chapter exactly once, so it cannot be corrected. Choose "chapter" or leave it open.`);
+    }
+  }
+
   waiting.conflicts.forEach((conflict, i) => {
     const verdict = choices[i + 1];
-    if (!verdict) return keepOpen(bible, number, conflict);
-    if (verdict === "bible" && conflict.quote) {
-      const corrected = replaceOnce(text, conflict.quote, conflict.replacement ?? "");
-      if (corrected === null) {
-        throw new Error(`Conflict ${i + 1}: the passage is not in the chapter exactly once, so it cannot be corrected. Choose "chapter" or leave it open.`);
-      }
-      text = corrected;
+    const { quote } = conflict;
+    if (verdict !== "bible" && quote && waiting.text.includes(quote) && !text.includes(quote)) {
+      throw new Error(`Conflict ${i + 1}: another choice rewrites the same passage. Answer them the same way, or leave both open.`);
     }
-    settle(conflict, verdict, i + 1);
+    if (verdict) settle(conflict, verdict, i + 1);
+    else keepOpen(bible, number, conflict);
   });
 
   const plan = state.blueprint!.chapters.find((c) => c.number === number)!;
@@ -177,6 +201,7 @@ async function draftChapter(
   dir: string,
   chapter: ChapterPlan,
   log: (line: string) => void,
+  review: boolean,
 ): Promise<void> {
   const choice: Choice = { genre: input.genre, style: input.style };
   const bible = state.bible!;
@@ -226,6 +251,8 @@ async function draftChapter(
     unapplied: fixed.unapplied,
     conflicts: fixed.conflicts,
     author: "ai",
+    // Saved with the chapter itself, so a run stopped just after cannot leave it for another to approve.
+    ...(review ? { held: true } : {}),
   };
   delete state.pending;
   save();
@@ -285,10 +312,8 @@ export async function runBook(
   for (const chapter of plans) {
     if (state.chapters.some((c) => c.number === chapter.number)) continue;
 
-    if (!state.awaiting) await draftChapter(llm, input, state, dir, chapter, log);
+    if (!state.awaiting) await draftChapter(llm, input, state, dir, chapter, log, review);
     if (review) {
-      state.awaiting!.held = true;
-      save();
       log(waitingLine(state.awaiting!));
       break;
     }

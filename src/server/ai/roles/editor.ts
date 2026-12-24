@@ -33,7 +33,7 @@ export async function reviewChapter(
               "Report the problems a reader would notice, using the checks. Mark as serious only what needs fixing before the author sees it.",
               "For each, copy the passage exactly and give a replacement that reads smoothly in its place and matches the style.",
               "Report every passage that contradicts a Book Bible entry or a chapter summary: copy that entry exactly into contradicts, and give as replacement the passage rewritten to agree with it. The author decides which version is right. Leave contradicts empty for every other problem.",
-              'Compare the draft with the chapter plan and the scene plan, and report as type "plan" anything it leaves out or does differently. For something left out, leave the quote and the replacement empty.',
+              'Compare the draft with the chapter plan and the scene plan, and report as type "plan" anything it leaves out or does differently. For something left out, quote the passage it should follow and give that passage again with the missing part added; leave both empty only if there is no such place.',
               "An empty list is a fine answer for a clean draft.",
             ].join(" "),
           ].join("\n\n"),
@@ -82,7 +82,7 @@ export function applyFixes(draft: string, report: EditorReport): FixResult {
   const applied: Issue[] = [];
   const unapplied: Issue[] = [];
   const conflicts: Conflict[] = [];
-  const disputed = report.issues.filter((i) => contradicted(i) && i.quote).map((i) => i.quote);
+  const disputed = report.issues.filter((i) => contradicted(i) && i.quote).map((i) => tidy(i.quote));
 
   for (const issue of report.issues) {
     const existing = contradicted(issue);

@@ -45,7 +45,7 @@ export function fixture(id: string): BookInput {
 export function chapterNotes(run: string, book: string, chapter: Chapter, waiting: boolean): string {
   const lines = [
     `[${book}] Chapter ${chapter.number}, "${chapter.title}", ${waiting ? "is waiting for your approval" : "is approved"}.`,
-    `  Read it: ${chapterFile(join(RUNS, run, book), chapter.number)}`,
+    `  Read it: ${chapterFile(join(RUNS, run, book), chapter.number)}${waiting ? " (editing this file changes nothing yet)" : ""}`,
   ];
   const where = (quote: string) => (quote ? ` In: "${quote}"` : "");
 
