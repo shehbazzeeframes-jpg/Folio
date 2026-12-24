@@ -1,6 +1,6 @@
 /** A short passage in a chosen genre and style, to hear how the pairing sounds. */
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { genreKind, loadSkill, type Choice, type Kind } from "./loader.js";
 import type { Llm } from "./llm.js";
@@ -79,11 +79,15 @@ export async function writeSamples(llm: Llm, choices: Choice[], dir: string): Pr
     for (const [name, choice] of queue) {
       try {
         const file = join(dir, name);
+        // Taken before the call: a skill file saved while it runs must not count as used.
+        const stamp = fingerprint(choice);
         const text = await writeSample(llm, choice);
         // Renamed into place: a half-written file would be skipped next time.
         writeFileSync(`${file}.tmp`, `${text}\n`);
+        // In this order a stopped run never leaves a sample beside the wrong stamp, or none.
+        rmSync(file, { force: true });
+        writeFileSync(stampFile(dir, choice), stamp);
         renameSync(`${file}.tmp`, file);
-        writeFileSync(stampFile(dir, choice), fingerprint(choice));
         written.push(name);
       } catch (error) {
         failures.push(`${name}: ${error instanceof Error ? error.message : String(error)}`);

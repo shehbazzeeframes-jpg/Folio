@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**. MVP is being built at zero API cost (PRODUCT_BRIEF.md amendment). The revised plan is waiting for the owner's approval.
+Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-02 is waiting for the owner's demo approval. Next: demo mode switch, then US-01.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -27,10 +27,10 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 | US-01.2 | pending real AI | Fixed facts are sent with every draft. Using them correctly needs a real model. | 2026-12-24 |
 | US-01.3 | pending real AI | Summary, facts and threads are recorded (src/server/ai/bible.ts). No approval step yet. What gets extracted needs a real model. | 2026-12-24 |
 | US-01.4 | failed | A contradiction marked serious is rewritten to match the Bible and not reported as a conflict. A differently worded conflicting fact is stored beside the old one. | 2026-12-24 |
-| US-02.1 | pending real AI | Command and all 20 pairings pass against a pretend API (tests/samples.test.ts, branch story/US-02). No real sample yet. | 2026-12-24 |
-| US-02.2 | pending real AI | Blind test built and tried against a pretend API (branch story/US-02). No score yet. | 2026-12-24 |
-| US-02.3 | passed | tests/units.test.ts and tests/samples.test.ts compare exact file lists in requests and log rows. 56/56 tests pass. On branch story/US-02, not merged. | 2026-12-24 |
-| US-02.4 | passed | tests/samples.test.ts adds a genre file to a copy and runs it with no code change. On branch story/US-02, not merged. | 2026-12-24 |
+| US-02.1 | pending real AI | All 20 pairings pass against a pretend API (tests/samples.test.ts). No real sample yet. 59/59 tests; qa-engineer, code-reviewer and product-analyst checked. | 2026-12-24 |
+| US-02.2 | pending real AI | Blind test built and checked against a pretend API (tests/samples.test.ts). No real score yet. | 2026-12-24 |
+| US-02.3 | passed | Exact file lists in requests and log rows (tests/units.test.ts, tests/samples.test.ts). 59/59 tests; qa-engineer, code-reviewer and product-analyst checked. | 2026-12-24 |
+| US-02.4 | passed | A genre file added to a copy works with no code change (tests/samples.test.ts). "Restart" is a fresh command until there is a server. 59/59 tests; qa-engineer, code-reviewer and product-analyst checked. | 2026-12-24 |
 | US-03.1 | demo approved | tests/cost.test.ts (real SDK, pretend server) and tests/scripts.test.ts (real scripts, incl. a killed process). qa-engineer: pass. Not tried against the live API. | 2026-12-24 |
 | US-03.2 | demo approved | tests/scripts.test.ts: a 5-chapter run, scoring and `npm run cost` match figures worked out separately. qa-engineer: pass. The real cost figure is pending real AI. | 2026-12-24 |
 | US-03.3 | demo approved | tests/cost.test.ts (5 chapters, and resume) and tests/scripts.test.ts (killed after review). qa-engineer: pass. Fake model. | 2026-12-24 |
