@@ -172,6 +172,7 @@ function send(res: ServerResponse, model: string, text: string): void {
 function run(script: string, args: string[] = [], key: string | null = "fake-key"): Promise<{ code: number | null; out: string }> {
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(ANTHROPIC|BOOK_|HTTPS?_PROXY)/i.test(k)));
   if (key) env.ANTHROPIC_API_KEY = key;
+  env.AI_MODE = "claude";
   env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   const command = (JSON.parse(readFileSync(join(project, "package.json"), "utf8")) as { scripts: Record<string, string> }).scripts[script]!;
   expect(command).toBe(`tsx scripts/${script}.ts`);

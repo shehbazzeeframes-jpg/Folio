@@ -11,12 +11,12 @@
  */
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { AnthropicLlm } from "../src/server/ai/anthropic.js";
 import { median } from "../src/server/ai/judge.js";
 import { listGenres, listStyles } from "../src/server/ai/loader.js";
+import { createLlm } from "../src/server/ai/provider.js";
 import { writeSamples } from "../src/server/ai/samples.js";
 import { blindCheck } from "../src/server/ai/stylecheck.js";
-import { openLedger, requireKey, RUNS } from "./common.js";
+import { openLedger, requireRealAi, RUNS } from "./common.js";
 
 const { values } = parseArgs({
   options: {
@@ -43,10 +43,10 @@ for (const [option, value, known] of [["genre", values.genre, genres], ["style",
 if (values.list) {
   console.log(`Genres: ${genres.join(", ")}\nStyles: ${styles.join(", ")}`);
 } else {
-  requireKey();
+  requireRealAi();
   const ledger = openLedger(cap);
   const runDir = join(RUNS, values.run);
-  const llm = (book: string) => new AnthropicLlm(ledger, `${values.run}/${book}`);
+  const llm = (book: string) => createLlm(ledger, `${values.run}/${book}`);
 
   if (values.check) {
     const readings = await blindCheck(llm(values.check), values.check, join(runDir, values.check));

@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-02 approved. Building the demo mode switch (DM-1, DM-7), then US-01.
+Current phase: **0 (writing engine)**, zero-cost MVP plan approved. The demo mode switch (DM-1, DM-7) is waiting for the owner's demo approval. Next: US-01.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,16 +8,16 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 78 | 0 | 0 | 0 | 5 | 1 | 0 | 17 | 101 |
+| 76 | 0 | 0 | 2 | 5 | 1 | 0 | 17 | 101 |
 
 ## Demo mode (owner amendment)
 
 | ID | Status | Evidence | Date |
 |---|---|---|---|
-| DM-1 | not started |  | 2026-12-24 |
+| DM-1 | passed | Real scripts run with keys present send nothing in demo mode; a source check keeps SDK use in one place (tests/demo.test.ts, tests/guard.test.ts). 92/92 tests. Command line only: no app yet. | 2026-12-24 |
 | DM-2 | not started |  | 2026-12-24 |
 | DM-3 | not started |  | 2026-12-24 |
-| DM-7 | not started |  | 2026-12-24 |
+| DM-7 | passed | AI_MODE=claude and a key in .env.local are enough (tests/demo.test.ts, pretend API). 92/92 tests. No real key tried. Command line only: no app yet. | 2026-12-24 |
 
 ## Phase 0
 

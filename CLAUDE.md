@@ -118,6 +118,7 @@ Risks or open questions:
 - `npm run score` scores a run (billed)
 - `npm run samples` writes a sample for every genre and style (billed; `--list` is free; `--check <genre>` runs the blind style test)
 - `npm run cost -- --run <name>` shows what a run cost (free)
+- AI calls go through `createLlm` (`src/server/ai/provider.ts`). Billed commands run only with `AI_MODE=claude`; demo is the default.
 - All billed calls go through `runs/usage.jsonl`, capped at $25 in total. Do not delete it. Run one billed script at a time.
 
 ## Agent notes from tools
