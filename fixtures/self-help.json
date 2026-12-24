@@ -1,0 +1,14 @@
+{
+  "id": "self-help",
+  "idea": "A short book for people who keep putting off paperwork and admin until it becomes frightening: unopened letters, forms, renewals. How to get back on top of it without becoming an organised person first.",
+  "genre": "self-help",
+  "style": "conversational",
+  "answers": {
+    "reader": "Adults who feel ashamed of the pile and have tried planners that lasted a week",
+    "tone": "Kind, practical, a bit funny. No pep talks.",
+    "length": "Short chapters that can be read in one sitting"
+  },
+  "plannedChapters": 10,
+  "draftChapters": 5,
+  "wordsPerChapter": 2000
+}

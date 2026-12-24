@@ -1,0 +1,15 @@
+{
+  "id": "thriller",
+  "idea": "A night-shift pharmacist in Karachi notices that three prescriptions, all signed by a doctor who died last month, are for people who live in the same building as her mother.",
+  "genre": "thriller",
+  "style": "cinematic",
+  "answers": {
+    "setting": "Karachi, present day, during a week of heavy monsoon rain",
+    "point-of-view": "Close third on the pharmacist",
+    "tone": "Tense and grounded. She is careful and ordinary, not an action hero.",
+    "characters": "Her mother, a building watchman, and someone at the hospital she used to trust"
+  },
+  "plannedChapters": 24,
+  "draftChapters": 5,
+  "wordsPerChapter": 2000
+}

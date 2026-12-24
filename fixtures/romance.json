@@ -1,0 +1,15 @@
+{
+  "id": "romance",
+  "idea": "A woman who restores old clocks has to share her late aunt's workshop for one summer with the man who was promised half of it. She wants to sell. He cannot afford to let her.",
+  "genre": "romance",
+  "style": "lyrical",
+  "answers": {
+    "setting": "A small harbour town in the north of England, present day",
+    "point-of-view": "Third person, mostly hers, sometimes his",
+    "tone": "Warm but not sugary. They should argue well.",
+    "ending": "Happy, and earned"
+  },
+  "plannedChapters": 20,
+  "draftChapters": 5,
+  "wordsPerChapter": 2000
+}
