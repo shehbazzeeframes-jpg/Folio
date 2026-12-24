@@ -6,6 +6,29 @@ Product name: [PRODUCT NAME]. If this is still a placeholder, use "Folio" as a w
 
 ---
 
+## Owner amendment: build the MVP at zero API cost (2026-12-24)
+
+Where this section and a later one disagree, this section wins. It is not in `MASTER_PROMPT.md`: keep it when that file is copied here again.
+
+**Demo mode**
+- **DM-1** All AI calls go through one provider interface with two modes, `demo` and `claude`. Demo is the default. Demo mode never calls a paid API, even if a key exists.
+- **DM-2** Demo mode uses saved sample content with realistic streaming, delays and errors. Three original sample books (romance, thriller, self-help) with 5 connected chapters each, including the interview, 3 style samples, blueprint, Book Bible, editor suggestions and rewrites.
+- **DM-3** A small "Demo mode" label is shown. If a user enters their own idea, the app says clearly that demo mode uses sample books. Sample text is never presented as written from their idea.
+- **DM-7** Switching to real AI needs only a key and one setting.
+
+**Rules**
+- Use only free tools and free plans, and run locally. Ask the owner before adding anything that needs payment or a card.
+- Criteria that need real AI are marked "pending real AI" in `docs/STATUS.md`, never passed. They do not block later phases.
+- Payments and production deployment are left for later.
+
+**What this changes below**
+- Section 2: the Claude API stays server-side, behind the provider interface. No payment provider and no hosting for now.
+- Section 9: a phase can be reviewed with criteria "pending real AI". All its other gates still apply.
+- Section 10: Phase 0 ends without the real 5-chapter runs, scores or cost per 10,000 words; these are pending real AI. Phases 2 and 3 connect to the provider in demo mode instead of real AI. Phase 6 leaves out payments, deployment and monitoring of a live site.
+- The sample books are written during development, not by the writing engine, so they are never evidence of writing quality.
+
+---
+
 ## 0. How to work
 
 1. Save this whole prompt as `docs/PRODUCT_BRIEF.md` and `USER_STORIES.md` as `docs/USER_STORIES.md` in the first session. At the start of every session, read the brief, the current phase's stories and `docs/STATUS.md`.

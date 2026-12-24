@@ -11,7 +11,8 @@
     "test": "vitest run",
     "phase0": "tsx scripts/phase0.ts",
     "score": "tsx scripts/score.ts",
-    "cost": "tsx scripts/cost.ts"
+    "cost": "tsx scripts/cost.ts",
+    "samples": "tsx scripts/samples.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",

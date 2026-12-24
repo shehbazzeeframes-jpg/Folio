@@ -42,7 +42,7 @@ function stub(queue: (object | Error)[], sent: Record<string, unknown>[] = []) {
   } as unknown as Anthropic;
 }
 
-const request = { role: "writer" as const, step: "s", system: "rules", blocks: [{ text: "go" }] };
+const request = { role: "writer" as const, step: "s", system: "rules", files: [], blocks: [{ text: "go" }] };
 let dir: string;
 let ledger: Ledger;
 beforeEach(() => {

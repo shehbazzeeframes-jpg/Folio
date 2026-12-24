@@ -16,7 +16,7 @@ export async function reviewChapter(
     {
       role: "editor",
       step: `chapter ${chapter.number} edit`,
-      system: loadSkill("edit", choice).system,
+      ...loadSkill("edit", choice),
       blocks: [
         { text: storySoFar(bible), cache: true },
         {

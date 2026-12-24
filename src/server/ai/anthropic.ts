@@ -163,6 +163,7 @@ export class AnthropicLlm implements Llm {
       at: new Date().toISOString(),
       run: this.run,
       step: request.step,
+      files: request.files,
       role: request.role,
       model,
       inputTokens: 0,

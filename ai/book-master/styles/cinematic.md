@@ -6,10 +6,10 @@ label: Cinematic
 # Style: cinematic
 
 ## Sentence rhythm
-Quick and visual. Short to medium sentences in action, a longer sweep to establish a place. White space between beats.
+Quick and visual. Short to medium sentences in action, a longer sweep to establish a place. The speed changes with the tension. White space between beats.
 
 ## Vocabulary
-Active verbs, named objects, few adverbs. What can be seen and heard comes first.
+Verbs with force and movement, named objects, few adverbs. What can be seen and heard comes first, and each beat gives the reader a light, a sound or a motion.
 
 ## Point of view
 Close third, held for a whole scene. The camera stays on one shoulder.

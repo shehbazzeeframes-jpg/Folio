@@ -10,6 +10,8 @@ export interface UsageRecord {
   at: string;
   run: string;
   step: string;
+  /** The skill files sent with the call. Missing on rows written before this was logged. */
+  files?: string[];
   role: Role;
   model: string;
   inputTokens: number;

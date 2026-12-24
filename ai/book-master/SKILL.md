@@ -28,7 +28,7 @@ Follow the author's brief even when another idea seems better. Offer the other i
 - Choose the specific over the general. Show through action, sensation and dialogue.
 - Every scene changes something: a relationship, a plan, what someone knows. Every non-fiction section gives the reader something they can use.
 - Dramatise the moments that matter. Summarise only what the reader can safely skip past.
-- Vary sentence length and paragraph length. Vary how chapters and scenes open and close.
+- Vary sentence length and paragraph length. Vary how chapters and scenes open and close. Where the chosen style file asks for something else, follow the style file.
 - Each character speaks differently, so a reader could tell who is talking without the tags.
 - Trust the reader. Leave a scene on an image, an action or a line of speech rather than on an explanation of what it meant.
 

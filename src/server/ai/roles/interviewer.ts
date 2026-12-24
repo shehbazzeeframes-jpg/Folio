@@ -17,7 +17,7 @@ export async function askQuestion(llm: Llm, choice: Choice, idea: string, answer
     {
       role: "interviewer",
       step: `interview question ${answers.length + 1}`,
-      system: loadSkill("interview", choice).system,
+      ...loadSkill("interview", choice),
       blocks: [
         {
           text: [
@@ -37,7 +37,7 @@ export async function makeBrief(llm: Llm, choice: Choice, idea: string, answers:
     {
       role: "interviewer",
       step: "brief",
-      system: loadSkill("interview", choice).system,
+      ...loadSkill("interview", choice),
       blocks: [
         {
           text: [
