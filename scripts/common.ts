@@ -1,8 +1,8 @@
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { Ledger } from "../src/ai/ledger.js";
-import type { BookInput } from "../src/ai/pipeline.js";
+import { Ledger } from "../src/server/ai/ledger.js";
+import type { BookInput } from "../src/server/ai/pipeline.js";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const RUNS = join(ROOT, "runs");

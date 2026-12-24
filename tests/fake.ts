@@ -1,5 +1,5 @@
 import type { z } from "zod";
-import type { Llm, LlmRequest } from "../src/ai/llm.js";
+import type { Llm, LlmRequest } from "../src/server/ai/llm.js";
 
 const character = { name: "Nasreen Qureshi", role: "lead", voice: "dry", look: "tired", goal: "sleep", relationships: "" };
 

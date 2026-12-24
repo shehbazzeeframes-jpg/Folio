@@ -10,8 +10,8 @@
  */
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { AnthropicLlm } from "../src/ai/anthropic.js";
-import { loadState, runBook, saveState, type BookInput, type BookState } from "../src/ai/pipeline.js";
+import { AnthropicLlm } from "../src/server/ai/anthropic.js";
+import { loadState, runBook, saveState, type BookInput, type BookState } from "../src/server/ai/pipeline.js";
 import { PRODUCT_NAME } from "../src/config.js";
 import { fixture, openLedger, requireKey, RUNS } from "./common.js";
 

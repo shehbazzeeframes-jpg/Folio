@@ -6,12 +6,12 @@
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { AnthropicLlm } from "../src/ai/anthropic.js";
-import { AXES, judgeOnce, median } from "../src/ai/judge.js";
-import { measure } from "../src/ai/metrics.js";
-import { loadState, manuscript } from "../src/ai/pipeline.js";
-import type { Scorecard } from "../src/ai/schemas.js";
-import { countWords } from "../src/ai/text.js";
+import { AnthropicLlm } from "../src/server/ai/anthropic.js";
+import { AXES, judgeOnce, median } from "../src/server/ai/judge.js";
+import { measure } from "../src/server/ai/metrics.js";
+import { loadState, manuscript } from "../src/server/ai/pipeline.js";
+import type { Scorecard } from "../src/server/ai/schemas.js";
+import { countWords } from "../src/server/ai/text.js";
 import { openLedger, requireKey, RUNS } from "./common.js";
 
 const READINGS = 3;

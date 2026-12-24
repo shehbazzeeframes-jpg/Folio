@@ -4,9 +4,9 @@ import { join } from "node:path";
 import type Anthropic from "@anthropic-ai/sdk";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { z } from "zod";
-import { AnthropicLlm } from "../src/ai/anthropic.js";
-import { BudgetExceededError, Ledger } from "../src/ai/ledger.js";
-import { RefusalError } from "../src/ai/llm.js";
+import { AnthropicLlm } from "../src/server/ai/anthropic.js";
+import { BudgetExceededError, Ledger } from "../src/server/ai/ledger.js";
+import { RefusalError } from "../src/server/ai/llm.js";
 
 const usage = { input_tokens: 1000, output_tokens: 1000, cache_read_input_tokens: 0, cache_creation_input_tokens: 0 };
 const reply = (text: string, extra: object = {}) => ({

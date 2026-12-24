@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const SKILL_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "ai", "book-master");
+const SKILL_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..", "ai", "book-master");
 
 export type Step = "interview" | "blueprint" | "scenePlan" | "write" | "edit" | "memory" | "judge";
 export type Kind = "fiction" | "nonfiction";

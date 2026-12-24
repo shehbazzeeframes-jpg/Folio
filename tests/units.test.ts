@@ -1,12 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { applyUpdate, newBible } from "../src/ai/bible.js";
-import { median } from "../src/ai/judge.js";
-import { loadSkill } from "../src/ai/loader.js";
-import { measure } from "../src/ai/metrics.js";
-import { costUsd } from "../src/ai/pricing.js";
-import { applyFixes } from "../src/ai/roles/editor.js";
-import type { Blueprint, Brief, Issue } from "../src/ai/schemas.js";
-import { edges, tail } from "../src/ai/text.js";
+import { applyUpdate, newBible } from "../src/server/ai/bible.js";
+import { median } from "../src/server/ai/judge.js";
+import { loadSkill } from "../src/server/ai/loader.js";
+import { measure } from "../src/server/ai/metrics.js";
+import { costUsd } from "../src/server/ai/pricing.js";
+import { applyFixes } from "../src/server/ai/roles/editor.js";
+import type { Blueprint, Brief, Issue } from "../src/server/ai/schemas.js";
+import { edges, tail } from "../src/server/ai/text.js";
 
 const GENRES = ["romance", "thriller", "self-help"];
 const STYLES = ["lyrical", "cinematic", "conversational", "humorous"];
