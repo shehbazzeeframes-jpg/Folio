@@ -1,9 +1,9 @@
 /** Can a reader who sees no labels tell the styles apart? */
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { listStyles, styleGuide, type Style } from "./loader.js";
 import type { Llm } from "./llm.js";
-import { sampleFile } from "./samples.js";
+import { isStale, sampleFile } from "./samples.js";
 import { StyleMatches } from "./schemas.js";
 
 export interface Guess {
@@ -59,6 +59,16 @@ function missed({ guesses }: Reading): string {
   return wrong.length ? ` Missed: ${wrong.join(", ")}.` : "";
 }
 
+/** An earlier sheet may hold someone's guesses, so it moves aside with its answers. */
+function keepEarlier(dir: string): void {
+  if (!existsSync(join(dir, "blind-test.md"))) return;
+  let n = 1;
+  while (existsSync(join(dir, `blind-test-${n}.md`)) || existsSync(join(dir, `blind-answers-${n}.md`))) n++;
+  for (const name of ["blind-test", "blind-answers"]) {
+    if (existsSync(join(dir, `${name}.md`))) renameSync(join(dir, `${name}.md`), join(dir, `${name}-${n}.md`));
+  }
+}
+
 /** Uses the samples of one genre in `dir`, one for every style, as written by writeSamples. */
 export async function blindCheck(llm: Llm, genre: string, dir: string, readings = 3): Promise<Reading[]> {
   const styles = listStyles();
@@ -66,6 +76,10 @@ export async function blindCheck(llm: Llm, genre: string, dir: string, readings 
   const missing = names.filter((name) => !existsSync(join(dir, name)));
   if (missing.length) {
     throw new Error(`The blind test needs a sample in every style. Missing from ${dir}: ${missing.join(", ")}`);
+  }
+  const stale = styles.filter((s) => isStale(dir, { genre, style: s.slug })).map((s) => sampleFile({ genre, style: s.slug }));
+  if (stale.length) {
+    throw new Error(`The guidance changed after these samples were written: ${stale.join(", ")}. Write them again first.`);
   }
   const samples: Sample[] = styles.map((style, i) => ({ style, text: readFileSync(join(dir, names[i]!), "utf8").trim() }));
   const guides = styles.map((style) => ({ ...style, ...styleGuide(style.slug) }));
@@ -80,6 +94,7 @@ export async function blindCheck(llm: Llm, genre: string, dir: string, readings 
 
   // The sheet and its answers follow the first reading. Both are saved before anything is paid for.
   const sheet = orders[0] ?? shuffle(samples);
+  keepEarlier(dir);
   writeFileSync(
     join(dir, "blind-test.md"),
     [

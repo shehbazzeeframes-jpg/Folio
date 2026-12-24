@@ -14,6 +14,7 @@ import { parseArgs } from "node:util";
 import { AnthropicLlm } from "../src/server/ai/anthropic.js";
 import { forEveryBook } from "../src/server/ai/batch.js";
 import { loadState, runBook, saveState, type BookInput, type BookState } from "../src/server/ai/pipeline.js";
+import { listGenres, listStyles } from "../src/server/ai/loader.js";
 import { writeCostReport } from "../src/server/ai/report.js";
 import { PRODUCT_NAME } from "../src/config.js";
 import { fixture, openLedger, requireKey, RUNS } from "./common.js";
@@ -38,6 +39,13 @@ const { values } = parseArgs({
 if (!/^[\w-]+$/.test(values.run)) throw new Error("--run may only use letters, numbers, - and _");
 const cap = Number(values.cap);
 if (!(cap > 0 && cap <= 25)) throw new Error("--cap must be between 0 and 25 dollars, the approved ceiling.");
+
+// Checked before anything is paid for: a book would otherwise fail part way through.
+for (const [option, value, known] of [["genre", values.genre, listGenres()], ["style", values.style, listStyles()]] as const) {
+  if (value !== undefined && !known.some((k) => k.slug === value)) {
+    throw new Error(`--${option} must be one of: ${known.map((k) => k.slug).join(", ")}`);
+  }
+}
 
 requireKey();
 const ledger = openLedger(cap);

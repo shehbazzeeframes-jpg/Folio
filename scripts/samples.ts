@@ -6,7 +6,8 @@
  *   npm run samples -- --genre fantasy --style minimal
  *   npm run samples -- --check thriller                can a blind reader tell the styles apart?
  *
- * Samples land in runs/samples/<genre>/. One already there is not written or paid for again.
+ * Samples land in runs/samples/<genre>/. One already there is not written or paid for again,
+ * unless its genre or style guidance has changed since. An earlier blind test is kept, numbered.
  */
 import { join } from "node:path";
 import { parseArgs } from "node:util";
@@ -50,8 +51,8 @@ if (values.list) {
   if (values.check) {
     const readings = await blindCheck(llm(values.check), values.check, join(runDir, values.check));
     for (const [i, reading] of readings.entries()) console.log(`Reading ${i + 1}: ${reading.correct} of ${reading.of}`);
-    console.log(`Middle score: ${median(readings.map((r) => r.correct))} of ${readings[0]!.of} (target: at least 4 of 5).`);
-    console.log(`Try it yourself: runs/${values.run}/${values.check}/blind-test.md, answers in blind-answers.md.`);
+    console.log(`Middle score: ${median(readings.map((r) => r.correct))} of ${readings[0]!.of} (target: 4 in every 5).`);
+    console.log(`Try it yourself: open only runs/${values.run}/${values.check}/blind-test.md (other files there give the answers away).`);
   } else {
     // One genre at a time, so the spending cap is never holding more than a few calls at once.
     for (const genre of values.genre ? [values.genre] : genres) {

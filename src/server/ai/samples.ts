@@ -1,5 +1,6 @@
 /** A short passage in a chosen genre and style, to hear how the pairing sounds. */
-import { existsSync, mkdirSync, renameSync, writeFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { genreKind, loadSkill, type Choice, type Kind } from "./loader.js";
 import type { Llm } from "./llm.js";
@@ -16,10 +17,8 @@ const AT_ONCE = 4;
 
 export const sampleFile = ({ genre, style }: Choice): string => `${genre}__${style}.md`;
 
-export async function writeSample(llm: Llm, choice: Choice): Promise<string> {
-  const text = await llm.text({
-    role: "writer",
-    step: `sample ${choice.genre} ${choice.style}`,
+function sampleRequest(choice: Choice) {
+  return {
     ...loadSkill("write", choice),
     blocks: [
       {
@@ -31,7 +30,25 @@ export async function writeSample(llm: Llm, choice: Choice): Promise<string> {
         ].join("\n\n"),
       },
     ],
-  });
+  };
+}
+
+/** Changes when the skill files or the wording of the request do. */
+function fingerprint(choice: Choice): string {
+  const { system, blocks } = sampleRequest(choice);
+  return createHash("sha256").update(JSON.stringify([system, blocks])).digest("hex");
+}
+
+const stampFile = (dir: string, choice: Choice) => join(dir, sampleFile(choice).replace(/\.md$/, ".made-with"));
+
+/** True when the sample was written from guidance that has changed since. */
+export function isStale(dir: string, choice: Choice): boolean {
+  const stamp = stampFile(dir, choice);
+  return existsSync(stamp) && readFileSync(stamp, "utf8") !== fingerprint(choice);
+}
+
+export async function writeSample(llm: Llm, choice: Choice): Promise<string> {
+  const text = await llm.text({ role: "writer", step: `sample ${choice.genre} ${choice.style}`, ...sampleRequest(choice) });
   return text.trim();
 }
 
@@ -43,7 +60,7 @@ export interface SampleRun {
   failures: string[];
 }
 
-/** Writes each sample to its own file. A file that exists is left alone, so it is not paid for twice. */
+/** Writes each sample to its own file. One that is still current is left alone, so it is not paid for twice. */
 export async function writeSamples(llm: Llm, choices: Choice[], dir: string): Promise<SampleRun> {
   mkdirSync(dir, { recursive: true });
   const skipped = new Set<string>();
@@ -51,7 +68,7 @@ export async function writeSamples(llm: Llm, choices: Choice[], dir: string): Pr
   const wanted = new Map<string, Choice>();
   for (const choice of choices) {
     const name = sampleFile(choice);
-    if (existsSync(join(dir, name))) skipped.add(name);
+    if (existsSync(join(dir, name)) && !isStale(dir, choice)) skipped.add(name);
     else wanted.set(name, choice);
   }
 
@@ -66,6 +83,7 @@ export async function writeSamples(llm: Llm, choices: Choice[], dir: string): Pr
         // Renamed into place: a half-written file would be skipped next time.
         writeFileSync(`${file}.tmp`, `${text}\n`);
         renameSync(`${file}.tmp`, file);
+        writeFileSync(stampFile(dir, choice), fingerprint(choice));
         written.push(name);
       } catch (error) {
         failures.push(`${name}: ${error instanceof Error ? error.message : String(error)}`);

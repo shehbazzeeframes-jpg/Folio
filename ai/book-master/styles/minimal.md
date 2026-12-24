@@ -27,4 +27,4 @@ Dry and flat, stated like any other fact, and rare.
 Atmosphere (light, sound, weather, smell) set down for mood; vivid or forceful verbs; naming an emotion; explaining; runs of fragments for drama; a last line written to strike.
 
 ## Sample
-Hal washed both cups and dried them. He put one in the cupboard. He held the other one for a while, and then he put it in the cupboard too. His daughter phoned at six. She asked if he had eaten. He said he had. The bread was still in its bag.
+Hal washed both cups and dried them. The bread was still in its bag. He put one cup in the cupboard. He held the other one for a while, and then he put it in the cupboard too. His daughter phoned at six. She asked if he had eaten. He said he had. She said she would ring on Sunday.

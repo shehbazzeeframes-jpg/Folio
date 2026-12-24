@@ -222,7 +222,7 @@ describe("US-02.1: every genre in every style, from the samples command", () => 
     const { code, out } = await run("samples", ["--genre", "fantasy", "--style", "minimal"]);
     expect(code, out).toBe(0);
     expect(seen).toHaveLength(1);
-    expect(readdirSync(sampleDir("fantasy"))).toEqual(["fantasy__minimal.md"]);
+    expect(readdirSync(sampleDir("fantasy")).sort()).toEqual(["fantasy__minimal.made-with", "fantasy__minimal.md"]);
   });
 
   it("US-02.1: a failed sample is reported with exit code 1, logged, and retried alone", { timeout: 40_000 }, async () => {
@@ -301,6 +301,49 @@ describe("US-02.2: the blind style check, with a pretend reviewer", () => {
     expect(code).not.toBe(0);
     expect(out).toContain("romance__minimal.md");
     expect(seen).toHaveLength(1);
+  });
+});
+
+describe("US-02.2: the check measures the guidance as it is now, and keeps earlier work", () => {
+  it("US-02.2: after a style file changes, the check is refused until that sample is written again", { timeout: 60_000 }, async () => {
+    expect((await run("samples", ["--genre", "thriller"])).code).toBe(0);
+    const file = join(project, "ai", "book-master", "styles", "lyrical.md");
+    writeFileSync(file, readFileSync(file, "utf8").replace("## Sentence rhythm", "## Sentence rhythm\nLonger than before."));
+
+    const refused = await run("samples", ["--check", "thriller"]);
+    expect(refused.code).not.toBe(0);
+    expect(refused.out).toContain("thriller__lyrical.md");
+    expect(seen).toHaveLength(5);
+
+    const again = await run("samples", ["--genre", "thriller"]);
+    expect(again.out).toContain("thriller: 1 written, 4 already there, 0 failed");
+    const checked = await run("samples", ["--check", "thriller"]);
+    expect(checked.code, checked.out).toBe(0);
+  });
+
+  it("US-02.2: a second check keeps the first sheet and what was written on it", { timeout: 60_000 }, async () => {
+    expect((await run("samples", ["--genre", "thriller"])).code).toBe(0);
+    expect((await run("samples", ["--check", "thriller"])).code).toBe(0);
+    const sheet = join(sampleDir("thriller"), "blind-test.md");
+    const marked = `${readFileSync(sheet, "utf8")}\nMy guess: A is lyrical.\n`;
+    writeFileSync(sheet, marked);
+    const answers = readFileSync(join(sampleDir("thriller"), "blind-answers.md"), "utf8");
+
+    expect((await run("samples", ["--check", "thriller"])).code).toBe(0);
+    expect(readFileSync(join(sampleDir("thriller"), "blind-test-1.md"), "utf8")).toBe(marked);
+    expect(readFileSync(join(sampleDir("thriller"), "blind-answers-1.md"), "utf8")).toBe(answers);
+    expect(readFileSync(sheet, "utf8")).not.toContain("My guess");
+  });
+});
+
+describe("US-02.4: drafting refuses a name that is not there, before paying", () => {
+  it("US-02.4: an unknown genre or style sends nothing", { timeout: 40_000 }, async () => {
+    for (const args of [["--genre", "poetry"], ["--style", "noir"]]) {
+      const { code, out } = await run("phase0", ["--idea", "A locked room", ...args, "--run", "t"]);
+      expect(code, out).not.toBe(0);
+      expect(out).toContain("must be one of");
+    }
+    expect(seen).toHaveLength(0);
   });
 });
 
