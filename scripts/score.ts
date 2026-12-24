@@ -6,22 +6,22 @@
 import { existsSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { AnthropicLlm } from "../src/server/ai/anthropic.js";
 import { forEveryBook } from "../src/server/ai/batch.js";
 import { AXES, judgeOnce, median } from "../src/server/ai/judge.js";
 import { measure } from "../src/server/ai/metrics.js";
 import { loadState, manuscript } from "../src/server/ai/pipeline.js";
+import { createLlm } from "../src/server/ai/provider.js";
 import { writeCostReport } from "../src/server/ai/report.js";
 import type { Scorecard } from "../src/server/ai/schemas.js";
 import { countWords } from "../src/server/ai/text.js";
-import { openLedger, requireKey, RUNS } from "./common.js";
+import { openLedger, requireRealAi, RUNS } from "./common.js";
 
 const READINGS = 3;
 const { values } = parseArgs({ options: { run: { type: "string", default: "phase0" }, cap: { type: "string", default: "25" } } });
 const cap = Number(values.cap);
 if (!(cap > 0 && cap <= 25)) throw new Error("--cap must be between 0 and 25 dollars, the approved ceiling.");
 
-requireKey();
+requireRealAi();
 const ledger = openLedger(cap);
 const runDir = join(RUNS, values.run);
 const books = readdirSync(runDir, { withFileTypes: true })
@@ -34,7 +34,7 @@ const { results: rows, failures } = await forEveryBook(books, async (id) => {
   if (!state.chapters.length) return `| ${id} | no chapters | | | | |`;
   const choice = state.choice!;
   const text = manuscript(state);
-  const llm = new AnthropicLlm(ledger, `${values.run}/${id}/score`);
+  const llm = createLlm(ledger, `${values.run}/${id}/score`);
 
   const readings: Scorecard[] = [];
   for (let i = 1; i <= READINGS; i++) readings.push(await judgeOnce(llm, choice, state.brief!, text, i));

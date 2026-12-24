@@ -123,6 +123,7 @@ function send(res: ServerResponse, model: string, text: string, hang: boolean): 
 function start(script: string, args: string[]): { child: ChildProcess; done: Promise<{ code: number | null; out: string }> } {
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(ANTHROPIC|BOOK_|HTTPS?_PROXY)/i.test(k)));
   env.ANTHROPIC_API_KEY = "fake-key";
+  env.AI_MODE = "claude";
   env.ANTHROPIC_BASE_URL = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   const child = spawn(process.execPath, ["--import", "tsx", join("scripts", `${script}.ts`), ...args], { cwd: project, env });
   children.push(child);

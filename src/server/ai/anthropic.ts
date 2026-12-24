@@ -4,6 +4,7 @@ import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import type { z } from "zod";
 import { Ledger, type UsageRecord } from "./ledger.js";
 import { RefusalError, type Llm, type LlmRequest } from "./llm.js";
+import { aiMode } from "./mode.js";
 import { roleSettings } from "./models.js";
 import { costUsd, dearestFallback, worstCaseUsd, type Tokens } from "./pricing.js";
 
@@ -15,11 +16,17 @@ const HAS_FALLBACK = /^claude-(opus-5|sonnet-5-[56]|fable-5)/;
 
 class BadOutputError extends Error {}
 
+/** The one place a billed client is made. No other code path can reach the paid API. */
+function paidClient(): Anthropic {
+  if (aiMode() !== "claude") throw new Error("Demo mode never calls the paid API. Set AI_MODE=claude to use it.");
+  return new Anthropic({ maxRetries: 4 });
+}
+
 export class AnthropicLlm implements Llm {
   constructor(
     private readonly ledger: Ledger,
     private readonly run: string,
-    private readonly client = new Anthropic({ maxRetries: 4 }),
+    private readonly client = paidClient(),
   ) {}
 
   async text(request: LlmRequest): Promise<string> {

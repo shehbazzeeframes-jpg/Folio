@@ -11,13 +11,13 @@
  */
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { AnthropicLlm } from "../src/server/ai/anthropic.js";
 import { forEveryBook } from "../src/server/ai/batch.js";
 import { loadState, runBook, saveState, type BookInput, type BookState } from "../src/server/ai/pipeline.js";
 import { listGenres, listStyles } from "../src/server/ai/loader.js";
+import { createLlm } from "../src/server/ai/provider.js";
 import { writeCostReport } from "../src/server/ai/report.js";
 import { PRODUCT_NAME } from "../src/config.js";
-import { fixture, openLedger, requireKey, RUNS } from "./common.js";
+import { fixture, openLedger, requireRealAi, RUNS } from "./common.js";
 
 const BOOKS = ["romance", "thriller", "self-help"];
 /** Same plot as the thriller, told humorously: does style really work apart from genre? */
@@ -47,7 +47,7 @@ for (const [option, value, known] of [["genre", values.genre, listGenres()], ["s
   }
 }
 
-requireKey();
+requireRealAi();
 const ledger = openLedger(cap);
 const runDir = join(RUNS, values.run);
 
@@ -60,7 +60,7 @@ function customise(input: BookInput): BookInput {
 }
 
 async function run(input: BookInput): Promise<BookState> {
-  const llm = new AnthropicLlm(ledger, `${values.run}/${input.id}`);
+  const llm = createLlm(ledger, `${values.run}/${input.id}`);
   return runBook(llm, input, join(runDir, input.id), (line) => console.log(`[${input.id}] ${line}`));
 }
 
