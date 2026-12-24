@@ -36,3 +36,4 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | US-01.4: conflicts that share a passage or a Book Bible entry must be answered the same way, or all left open | Answering one would settle the other without the author |
 | 2026-12-24 | US-01.4: a conflict found by the Memory keeper during approval, or left open, cannot be settled from the command line | Settling later is US-15.3 (Phase 3) |
 | 2026-12-24 | US-01.1: when the draft leaves out something from the plan, the Editor quotes the passage it should follow and adds it there, so a serious omission gets the one fix round too | Otherwise it could only be reported |
+| 2026-12-24 | **Open, needed before the real run:** does a contradiction that is correctly reported still fail US-01.1? Proposed: yes, the 5-chapter run passes only if neither the Editor nor a human read finds one | US-01.4 covers how one is handled; US-01.1 asks that none happen |
