@@ -161,6 +161,15 @@ describe("DM-1: in demo mode the billed scripts send nothing, even with a key", 
     await expectNothingSent({}, 'AI_MODE must be "demo" or "claude", not "live"');
   });
 
+  it("DM-1: approve does nothing in demo mode, even with a key", { timeout: 60_000 }, async () => {
+    const { code, out } = await run("approve", ["--book", "a", "--run", "t"], KEYS);
+    expect(code, out).toBe(1);
+    expect(out).toContain("Demo mode: this command uses the real, billed AI, so it did nothing");
+    expect(requests).toEqual([]);
+    expect(outbound()).toEqual([]);
+    expect(readdirSync(join(project, "runs", "t", "a"))).toEqual(["state.json"]);
+  });
+
   it("DM-1: samples --list and cost still work, and send nothing", { timeout: 60_000 }, async () => {
     envLocal(KEY_LINES);
     const row = { at: "2026-12-24T00:00:00.000Z", run: "t/a", step: "s", role: "writer", model: "claude-opus-5-6", inputTokens: 1, outputTokens: 1, cachedTokens: 0, cacheWriteTokens: 0, costUsd: 0.5, stopReason: "end_turn", fallback: false, estimated: false };

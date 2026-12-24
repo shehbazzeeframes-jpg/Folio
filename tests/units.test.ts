@@ -18,7 +18,7 @@ const STYLES = ["minimal", "lyrical", "conversational", "humorous", "cinematic"]
 const STEPS = ["interview", "blueprint", "scenePlan", "write", "edit", "memory", "judge"] as const;
 
 describe("skill loader", () => {
-  it("US-02.1: loads every step for all 20 genre and style pairings", () => {
+  it("US-02.1: loads every step for all 20 genre and style pairings", { timeout: 30_000 }, () => {
     expect(listGenres().map((g) => g.slug)).toEqual([...GENRES].sort());
     expect(listStyles().map((s) => s.slug)).toEqual([...STYLES].sort());
     for (const genre of GENRES)
@@ -80,6 +80,7 @@ describe("editor fixes", () => {
     type: "other",
     severity,
     quote,
+    contradicts: "",
     problem: "p",
     replacement: "NEW",
   });

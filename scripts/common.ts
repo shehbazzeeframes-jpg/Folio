@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 import { Ledger } from "../src/server/ai/ledger.js";
 import { aiMode } from "../src/server/ai/mode.js";
-import type { BookInput } from "../src/server/ai/pipeline.js";
+import { chapterFile, type BookInput, type Chapter } from "../src/server/ai/pipeline.js";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const RUNS = join(ROOT, "runs");
@@ -39,4 +39,45 @@ export function requireRealAi(): void {
 export function fixture(id: string): BookInput {
   if (!/^[a-z][a-z-]*$/.test(id)) throw new Error(`Not a fixture name: ${id}`);
   return JSON.parse(readFileSync(join(ROOT, "fixtures", `${id}.json`), "utf8")) as BookInput;
+}
+
+/** What the author needs to know about a chapter, waiting for approval or approved. */
+export function chapterNotes(run: string, book: string, chapter: Chapter, waiting: boolean): string {
+  const lines = [
+    `[${book}] Chapter ${chapter.number}, "${chapter.title}", ${waiting ? "is waiting for your approval" : "is approved"}.`,
+    `  Read it: ${chapterFile(join(RUNS, run, book), chapter.number)}`,
+  ];
+  const where = (quote: string) => (quote ? ` In: "${quote}"` : "");
+
+  chapter.conflicts.forEach((c, i) => {
+    const outcome = c.settled ? `settled, the ${c.settled === "bible" ? "Book Bible" : "chapter"} version was kept` : "open, neither version chosen";
+    lines.push(`  Conflict ${i + 1} with the Book Bible${waiting ? "" : ` (${outcome})`}`);
+    lines.push(`    Book Bible: ${c.existing}`);
+    lines.push(`    Chapter:    ${c.incoming || "(nothing quoted)"}`);
+    if (waiting && c.quote) {
+      lines.push(`    Choosing bible ${c.replacement ? `changes the passage to: ${c.replacement}` : "removes the passage"}`);
+    }
+  });
+
+  const unfixed = chapter.unapplied.filter((i) => i.type !== "plan");
+  if (unfixed.length) {
+    lines.push("  Serious problems left for you to fix:");
+    for (const issue of unfixed) lines.push(`    - ${issue.problem}${where(issue.quote)}`);
+  }
+  const departures = chapter.report.issues.filter((i) => i.type === "plan" && !i.contradicts);
+  if (departures.length) {
+    lines.push("  Where the draft left the chapter plan:");
+    for (const issue of departures) {
+      const left = chapter.unapplied.some((u) => u.quote === issue.quote && u.problem === issue.problem);
+      lines.push(`    - ${issue.problem}${where(issue.quote)} (${left ? "not fixed" : "fixed"})`);
+    }
+  }
+
+  if (waiting) {
+    lines.push("  To approve it (a conflict you do not choose stays open):", `    npm run approve -- --book ${book} --run ${run}`);
+    if (chapter.conflicts.length) {
+      lines.push('  To settle conflicts as you approve, add --choose with each number and bible or chapter, such as --choose "1=chapter".');
+    }
+  }
+  return lines.join("\n");
 }

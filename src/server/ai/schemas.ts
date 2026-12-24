@@ -73,9 +73,12 @@ export const ScenePlan = z.object({
 export const EditorReport = z.object({
   issues: z.array(
     z.object({
-      type: z.enum(["continuity", "repetition", "cliche", "style", "factual", "other"]),
+      type: z.enum(["continuity", "repetition", "cliche", "style", "factual", "plan", "other"]),
       severity: z.enum(["serious", "minor"]),
-      quote: text.describe("The exact passage from the draft, copied character for character, long enough to occur only once"),
+      quote: text.describe(
+        "The exact passage from the draft, copied character for character, long enough to occur only once. Empty for something the draft leaves out",
+      ),
+      contradicts: text.describe("The Book Bible entry or chapter summary the passage contradicts, copied exactly. Empty when it contradicts none"),
       problem: text,
       replacement: text.describe("Text to put in place of the quote. Empty to delete it"),
     }),

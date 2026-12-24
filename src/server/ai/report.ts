@@ -108,7 +108,9 @@ export function bookSizes(runDir: string): BookSize[] {
   return readdirSync(runDir, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(runDir, d.name, "state.json")))
     .map((d) => {
-      const { chapters } = loadState(join(runDir, d.name));
+      const state = loadState(join(runDir, d.name));
+      // A chapter still waiting for approval was written and paid for too.
+      const chapters = [...state.chapters, ...(state.awaiting ? [state.awaiting] : [])];
       return { id: d.name, chapters: chapters.length, words: chapters.reduce((n, c) => n + countWords(c.text), 0) };
     });
 }

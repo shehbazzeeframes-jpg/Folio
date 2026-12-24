@@ -1,5 +1,6 @@
 import type { z } from "zod";
 import type { Llm, LlmRequest } from "../src/server/ai/llm.js";
+import type { BibleUpdate, Issue } from "../src/server/ai/schemas.js";
 
 const character = { name: "Nasreen Qureshi", role: "lead", voice: "dry", look: "tired", goal: "sleep", relationships: "" };
 
@@ -8,6 +9,10 @@ export class FakeLlm implements Llm {
   requests: LlmRequest[] = [];
   /** Throw when a step with this label is asked for. */
   failAt: string | null = null;
+  /** What the Editor reports instead of its one cliche. */
+  issues: Issue[] | null = null;
+  /** Changes to what the Memory keeper records. */
+  memory: Partial<BibleUpdate> = {};
 
   private see(request: LlmRequest): void {
     this.requests.push(request);
@@ -48,7 +53,7 @@ export class FakeLlm implements Llm {
       return { scenes: [scene, scene] };
     }
     if (role === "editor") {
-      return { issues: [{ type: "cliche", severity: "serious", quote: "It rained on the roof. She counted the boxes twice.\n\n* * *", problem: "p", replacement: "Rain.\n\n* * *" }] };
+      return { issues: this.issues ?? [{ type: "cliche", severity: "serious", quote: "It rained on the roof. She counted the boxes twice.\n\n* * *", contradicts: "", problem: "p", replacement: "Rain.\n\n* * *" }] };
     }
     if (role === "memory") {
       return {
@@ -62,6 +67,7 @@ export class FakeLlm implements Llm {
         threadsClosed: [],
         newTerms: [],
         conflicts: [],
+        ...this.memory,
       };
     }
     throw new Error(`FakeLlm has no answer for ${step}`);

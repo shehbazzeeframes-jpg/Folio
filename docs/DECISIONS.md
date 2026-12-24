@@ -31,3 +31,5 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | Proposed: sample chapters of about 1,500 words, and a style sample in all 5 styles (3 were asked for) | Enough to show the screens; 5 lets "search all styles" work |
 | 2026-12-24 | Proposed: the database is Supabase run locally (needs WSL2 and Docker Desktop or Podman) | Free, no account or card, and it matches "run locally" |
 | 2026-12-24 | The owner's `MASTER_PROMPT.md` is unchanged; the amendment is only in `docs/PRODUCT_BRIEF.md` | The original belongs to the owner |
+| 2026-12-24 | US-01.3: `phase0 --review` stops after each chapter and `npm run approve` approves it. Without `--review`, `phase0` approves chapters itself, for the unattended 5-chapter test | The script is a test tool; the app will always ask (US-13) |
+| 2026-12-24 | US-01.4: a contradiction nobody has settled stays open in the Book Bible with both versions, and later chapters are told to rely on neither. At approval the author may pick the Bible (the Editor's correction goes into the chapter) or the chapter (the Bible entry is replaced) | Owner's choice: never auto-fixed, never silently chosen |
