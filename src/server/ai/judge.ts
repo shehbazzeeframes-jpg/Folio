@@ -7,6 +7,7 @@ export const AXES = ["continuity", "styleMatch", "repetition", "wouldReadOn"] as
 export type Axis = (typeof AXES)[number];
 
 export async function judgeOnce(llm: Llm, choice: Choice, brief: Brief, manuscript: string, reading: number): Promise<Scorecard> {
+  const skill = loadSkill("judge", choice);
   return llm.json(
     {
       role: "judge",
@@ -17,8 +18,9 @@ export async function judgeOnce(llm: Llm, choice: Choice, brief: Brief, manuscri
         "Use the whole scale: 5 is competent but forgettable, 7 is publishable with work, 9 is rare. Look for faults before praising.",
         "For wouldReadOn, ask whether you would turn to the next chapter if nobody asked you to.",
         "The genre and style the author asked for follow.",
-        loadSkill("judge", choice).system,
+        skill.system,
       ].join("\n\n"),
+      files: skill.files,
       blocks: [{ text: `The brief:\n${authorMaterial(JSON.stringify(brief, null, 2))}` }, { text: manuscript, cache: true }],
     },
     Scorecard,

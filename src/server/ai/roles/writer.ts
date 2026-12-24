@@ -23,7 +23,7 @@ export async function writeScene(llm: Llm, choice: Choice, request: SceneRequest
   const text = await llm.text({
     role: "writer",
     step: `chapter ${chapter.number} ${unit} ${index + 1}`,
-    system: loadSkill("write", choice).system,
+    ...loadSkill("write", choice),
     blocks: [
       { text: storySoFar(bible), cache: true },
       {

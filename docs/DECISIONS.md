@@ -21,3 +21,5 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | The cost report counts everything spent under a run name. Use a new `--run` name for a fresh measurement | Money spent on a deleted book was still spent |
 | 2026-12-24 | The amount held for a call assumes at most one fallback attempt, at the dearest model allowed | The default fallback route is not published; the docs list the permitted models |
 | 2026-12-24 | A usage log with unreadable lines stops spending, except a row cut short by a crash | Counting an unreadable log as $0 would reopen the whole cap |
+| 2026-12-24 | US-02.2: the blind reviewer is a fresh model call that judges each sample on its own, so a style may be named twice. It runs 3 times in shuffled order; the middle score counts and all 3 are shown. The owner's own score is reported beside it | Forcing one style per sample makes exactly 4 of 5 impossible |
+| 2026-12-24 | US-02.4: "the server restarts" is tested as running a command afresh | There is no server until Phase 1 |

@@ -23,7 +23,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-const request = { role: "writer" as const, step: "chapter 1 scene 1", system: "rules", blocks: [{ text: "go" }] };
+const request = { role: "writer" as const, step: "chapter 1 scene 1", system: "rules", files: [], blocks: [{ text: "go" }] };
 
 const start = {
   type: "message_start",

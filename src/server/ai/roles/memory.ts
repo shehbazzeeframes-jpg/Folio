@@ -8,7 +8,7 @@ export async function readChapter(llm: Llm, choice: Choice, bible: Bible, chapte
     {
       role: "memory",
       step: `chapter ${chapter.number} memory`,
-      system: loadSkill("memory", choice).system,
+      ...loadSkill("memory", choice),
       blocks: [
         {
           text: [

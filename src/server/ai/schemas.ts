@@ -108,6 +108,16 @@ export const Scorecard = z.object({
   biggestProblem: text,
 });
 
+export const StyleMatches = z.object({
+  matches: z.array(
+    z.object({
+      letter: text.describe("The letter of the sample"),
+      style: text.describe("The id of the style"),
+    }),
+  ),
+});
+
+export type StyleMatches = z.infer<typeof StyleMatches>;
 export type Question = z.infer<typeof Question>;
 export type Brief = z.infer<typeof Brief>;
 export type Blueprint = z.infer<typeof Blueprint>;

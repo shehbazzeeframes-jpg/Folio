@@ -8,7 +8,7 @@ export async function makeBlueprint(llm: Llm, choice: Choice, brief: Brief, chap
     {
       role: "architect",
       step: "blueprint",
-      system: loadSkill("blueprint", choice).system,
+      ...loadSkill("blueprint", choice),
       blocks: [
         {
           text: [
@@ -37,7 +37,7 @@ export async function planScenes(
     {
       role: "architect",
       step: `chapter ${chapter.number} plan`,
-      system: loadSkill("scenePlan", choice).system,
+      ...loadSkill("scenePlan", choice),
       blocks: [
         { text: storySoFar(bible), cache: true },
         {

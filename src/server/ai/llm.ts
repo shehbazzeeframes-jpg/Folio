@@ -12,6 +12,8 @@ export interface LlmRequest {
   /** Human-readable label for the usage log. */
   step: string;
   system: string;
+  /** The skill files that went into `system`, for the usage log. */
+  files: string[];
   blocks: PromptBlock[];
   onText?: (delta: string) => void;
 }
