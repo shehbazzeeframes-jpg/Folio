@@ -5,7 +5,7 @@ import type { z } from "zod";
 import { Ledger, type UsageRecord } from "./ledger.js";
 import { RefusalError, type Llm, type LlmRequest } from "./llm.js";
 import { roleSettings } from "./models.js";
-import { costUsd, worstCaseUsd, type Tokens } from "./pricing.js";
+import { costUsd, dearestFallback, worstCaseUsd, type Tokens } from "./pricing.js";
 
 type Message = Anthropic.Beta.BetaMessage;
 type OutputFormat = Anthropic.Beta.BetaOutputConfig["format"];
@@ -47,7 +47,7 @@ export class AnthropicLlm implements Llm {
       request.system.length + request.blocks.reduce((n, b) => n + b.text.length, 0) + (format ? JSON.stringify(format).length : 0);
     const estimate = worstCaseUsd(model, promptChars, maxTokens);
     // With fallbacks a declined attempt can be billed as well as the one that answers.
-    const hold = HAS_FALLBACK.test(model) ? estimate * 2 : estimate;
+    const hold = HAS_FALLBACK.test(model) ? estimate + worstCaseUsd(dearestFallback(model), promptChars, maxTokens) : estimate;
     const settle = this.ledger.open(this.row(request, model, hold, { stopReason: "in flight", estimated: true }));
     // What has arrived so far, so a broken call can still be logged with its tokens.
     let reply: Message | undefined;

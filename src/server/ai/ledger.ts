@@ -43,6 +43,8 @@ export class Ledger {
   private records: UsageRecord[] = [];
   /** Lines that could not be read, usually one cut short when a process was killed. */
   damaged = 0;
+  /** Damaged lines that are not simply cut short. Spending so far is unknown while there are any. */
+  private unreadable = 0;
   private needsNewline = false;
 
   constructor(
@@ -50,7 +52,7 @@ export class Ledger {
     readonly capUsd: number,
   ) {
     if (!existsSync(file)) return;
-    const content = readFileSync(file, "utf8");
+    const content = readFileSync(file, "utf8").replace(/^\uFEFF/, "");
     this.needsNewline = content !== "" && !content.endsWith("\n");
     for (const line of content.split("\n")) {
       if (!line.trim()) continue;
@@ -58,6 +60,8 @@ export class Ledger {
         this.keep(JSON.parse(line) as UsageRecord);
       } catch {
         this.damaged++;
+        // A row cut short is safe to pass over: the row written before its call still counts.
+        if (!line.startsWith('{"') || line.trimEnd().endsWith("}")) this.unreadable++;
       }
     }
   }
@@ -75,6 +79,11 @@ export class Ledger {
    * could cost, so it still counts if the process dies. Returns the function that settles it.
    */
   open(pending: UsageRecord): (settled: UsageRecord) => void {
+    if (this.unreadable) {
+      throw new Error(
+        `${this.unreadable} lines in ${this.file} cannot be read, so spending so far is unknown. Repair the file first.`,
+      );
+    }
     if (this.spent() + pending.costUsd > this.capUsd) {
       throw new BudgetExceededError(this.spent(), pending.costUsd, this.capUsd);
     }

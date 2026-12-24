@@ -89,4 +89,5 @@ const { failures } = await forEveryBook(inputs, async (input) => {
 for (const failure of failures) console.error(failure);
 console.log(writeCostReport(join(RUNS, "usage.jsonl"), runDir, values.run) ?? "No calls were made.");
 console.log(`Spent in total: $${ledger.spent().toFixed(2)} of $${cap}. Output in runs/${values.run}/`);
-process.exit(failures.length ? 1 : 0);
+// Not process.exit: ending while connections are closing can crash Node on Windows.
+process.exitCode = failures.length ? 1 : 0;

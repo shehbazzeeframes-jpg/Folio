@@ -2,7 +2,7 @@
  * US-03. The logging tests run the real SDK against a pretend server, so nothing
  * leaves the machine and nothing is billed.
  */
-import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { appendFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import Anthropic from "@anthropic-ai/sdk";
@@ -242,6 +242,36 @@ describe("US-03.1: nothing paid for goes missing", () => {
     const after = new Ledger(log(), 25);
     expect(after.all()).toMatchObject([{ stopReason: "end_turn", estimated: false }]);
     expect(after.spent()).toBeCloseTo(ledger.spent(), 10);
+  });
+
+  it("US-03.1: the amount held covers both attempts of a fallback that runs to the limit", async () => {
+    const full = { input_tokens: 1200, output_tokens: 16_000 };
+    const iterations = [
+      { type: "message", model: "claude-opus-5-6", ...full },
+      { type: "fallback_message", model: "claude-opus-4-8", ...full },
+    ];
+    const done = { type: "message_delta", delta: { stop_reason: "end_turn", stop_sequence: null }, usage: { ...full, iterations } };
+    let held = 0;
+    const llm = new AnthropicLlm(
+      ledger,
+      "r/b",
+      client(() => {
+        held = ledger.spent();
+        return stream([...opening, ending[0]!, done, ending[2]!]);
+      }),
+    );
+    await llm.text(request);
+    expect(onlyRow().costUsd).toBeGreaterThan(0.7);
+    expect(onlyRow().costUsd).toBeLessThanOrEqual(held);
+  });
+
+  it("US-03.1: a log that cannot be read stops spending instead of counting as zero", async () => {
+    ledger.add({ ...row, ...counts, costUsd: 24, stopReason: "end_turn", estimated: false });
+    writeFileSync(log(), readFileSync(log(), "utf8"), "utf16le");
+    let called = false;
+    const llm = new AnthropicLlm(new Ledger(log(), 25), "r/b", client(() => ((called = true), stream([...opening, ...ending]))));
+    await expect(llm.text(request)).rejects.toThrow("cannot be read");
+    expect(called).toBe(false);
   });
 
   it("US-03.1: a line cut short does not stop the log being read or written", () => {

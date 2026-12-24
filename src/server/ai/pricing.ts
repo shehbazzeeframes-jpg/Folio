@@ -45,9 +45,23 @@ export function costUsd(model: string, t: Tokens): number {
   return (t.input * p.input + t.write5m * p.write5m + t.write1h * p.write1h + t.read * p.read + t.output * p.output) / 1e6;
 }
 
+const ADDED_BY_API = 1000;
+
+/** The dearest model a refused request can be moved to (Claude docs, "Fallback models"). */
+const DEAREST_FALLBACK: Record<string, string> = {
+  "claude-opus-5-6": "claude-opus-5",
+  "claude-opus-5-5": "claude-opus-5",
+  "claude-opus-5": "claude-opus-4-8",
+  "claude-sonnet-5-6": "claude-sonnet-5",
+  "claude-sonnet-5-5": "claude-sonnet-5",
+};
+
+export const dearestFallback = (model: string): string => DEAREST_FALLBACK[model] ?? model;
+
 /** A deliberately high guess, made before a call, of what it could cost. */
 export function worstCaseUsd(model: string, promptChars: number, maxTokens: number): number {
-  const promptTokens = Math.ceil(promptChars / 3);
+  // The extra covers what the API adds to a prompt, such as formatting instructions.
+  const promptTokens = Math.ceil(promptChars / 3) + ADDED_BY_API;
   const p = priceFor(model, promptTokens);
   return (promptTokens * p.write5m + maxTokens * p.output) / 1e6;
 }

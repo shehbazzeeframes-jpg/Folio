@@ -19,3 +19,5 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | One log row per call; automatic retries inside one call are not listed separately | A retried request that got no reply is not billed |
 | 2026-12-24 | A row is written before each call and replaced when it ends; calls with fallbacks hold twice the estimate against the cap | A killed process must not lose spending, and a declined attempt can be billed too |
 | 2026-12-24 | The cost report counts everything spent under a run name. Use a new `--run` name for a fresh measurement | Money spent on a deleted book was still spent |
+| 2026-12-24 | The amount held for a call assumes at most one fallback attempt, at the dearest model allowed | The default fallback route is not published; the docs list the permitted models |
+| 2026-12-24 | A usage log with unreadable lines stops spending, except a row cut short by a crash | Counting an unreadable log as $0 would reopen the whole cap |

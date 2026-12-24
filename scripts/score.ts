@@ -60,6 +60,7 @@ const table = [
   "| Book | Continuity | Style match | Repetition | Read on | Words |",
   "|---|---|---|---|---|---|",
   ...rows,
+  ...failures.map((failure) => `| ${failure.split(":")[0]} | scoring failed | | | | |`),
   "",
   `All API spending so far, scoring included: $${ledger.spent().toFixed(2)}`,
 ].join("\n");
