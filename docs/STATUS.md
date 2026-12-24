@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**. Waiting for approval of the gap list before any more building.
+Current phase: **0 (writing engine)**. US-03 is built and waiting for the owner's demo approval. US-01 and US-02 follow.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,7 +8,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | all |
 |---|---|---|---|---|---|---|---|
-| 87 | 8 | 1 | 0 | 0 | 1 | 0 | 97 |
+| 87 | 6 | 0 | 3 | 0 | 1 | 0 | 97 |
 
 ## Phase 0
 
@@ -16,15 +16,15 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 |---|---|---|---|
 | US-01.1 | building | 5-chapter pipeline runs with a fake model (tests/pipeline.test.ts). The Editor is not given the chapter plan, so plan-following is unchecked. No real run. | 2026-12-24 |
 | US-01.2 | building | Fixed facts are sent with every draft. No test seeds a fact in chapter 1 and checks chapter 5. No real run. | 2026-12-24 |
-| US-01.3 | building | Summary, facts and threads are recorded (src/ai/bible.ts); the test checks summaries only. No approval step: the script accepts every chapter. | 2026-12-24 |
+| US-01.3 | building | Summary, facts and threads are recorded (src/server/ai/bible.ts); the test checks summaries only. No approval step: the script accepts every chapter. | 2026-12-24 |
 | US-01.4 | failed | A contradiction marked serious is rewritten to match the Bible and not reported as a conflict. A differently worded conflicting fact is stored beside the old one. | 2026-12-24 |
 | US-02.1 | building | 8 of 20 combinations fail: fantasy and minimal files are missing. No sample command. | 2026-12-24 |
 | US-02.2 | not started | No blind style test exists. | 2026-12-24 |
 | US-02.3 | building | The loader picks files by step (tests/units.test.ts). The list is never written to the log. | 2026-12-24 |
 | US-02.4 | building | Files are read by name from ai/book-master/. Nothing lists the available genres, and no test adds a new one. | 2026-12-24 |
-| US-03.1 | building | A call that fails before the reply starts leaves no row. An interrupted call records 0 tokens. | 2026-12-24 |
-| US-03.2 | building | Cost per 10,000 words is in scripts/score.ts. No cost by role; the report needs the billed scoring step. No real run. | 2026-12-24 |
-| US-03.3 | testing | One round per chapter in src/ai/pipeline.ts. No test names this criterion. | 2026-12-24 |
+| US-03.1 | passed | tests/cost.test.ts (real SDK, pretend server) and tests/scripts.test.ts (real scripts, incl. a killed process). qa-engineer: pass. Not tried against the live API. | 2026-12-24 |
+| US-03.2 | passed | tests/scripts.test.ts: a 5-chapter run, scoring and `npm run cost` match figures worked out separately. qa-engineer: pass. Pretend API, so no real cost figure yet. | 2026-12-24 |
+| US-03.3 | passed | tests/cost.test.ts (5 chapters, and resume) and tests/scripts.test.ts (killed after review). qa-engineer: pass. Fake model. | 2026-12-24 |
 
 ## Phase 1
 

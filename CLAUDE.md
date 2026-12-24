@@ -75,8 +75,6 @@ The main session is the **tech lead**: it plans, assigns work, connects the part
 
 Only the tech lead changes other shared files, such as `package.json`, shared types and the root layout.
 
-Phase 0 code is still in `src/ai/`, not `src/server/ai/`. Moving it is waiting for approval.
-
 ### Each story
 
 **Story → screen design and data rules (in parallel) → API and AI → UI → testing → review → demo**
@@ -116,9 +114,10 @@ Risks or open questions:
 ## Commands
 
 - `npm test`, `npm run typecheck`
-- `npm run phase0` writes the test books into `runs/` (billed; resumes from the last saved step, though a failed step is paid for again)
+- `npm run phase0` writes the test books into `runs/` (billed; resumes from the last saved step) and ends with the cost report
 - `npm run score` scores a run (billed)
-- All billed calls go through `runs/usage.jsonl`, capped at $25 in total. Do not delete it. Calls that fail before a reply starts are not yet logged (US-03.1).
+- `npm run cost -- --run <name>` shows what a run cost (free)
+- All billed calls go through `runs/usage.jsonl`, capped at $25 in total. Do not delete it. Run one billed script at a time.
 
 ## Agent notes from tools
 

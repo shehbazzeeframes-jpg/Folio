@@ -51,7 +51,7 @@ beforeEach(() => {
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
-describe("AnthropicLlm", () => {
+describe("US-03.1: each call is recorded, within the cap", () => {
   it("records tokens and cost, and asks for fallbacks on the writing model", async () => {
     const sent: Record<string, unknown>[] = [];
     const llm = new AnthropicLlm(ledger, "r", stub([reply("Hello")], sent));

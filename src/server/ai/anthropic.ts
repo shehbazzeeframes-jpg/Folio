@@ -5,7 +5,7 @@ import type { z } from "zod";
 import { Ledger, type UsageRecord } from "./ledger.js";
 import { RefusalError, type Llm, type LlmRequest } from "./llm.js";
 import { roleSettings } from "./models.js";
-import { costUsd, worstCaseUsd, type Tokens } from "./pricing.js";
+import { costUsd, dearestFallback, worstCaseUsd, type Tokens } from "./pricing.js";
 
 type Message = Anthropic.Beta.BetaMessage;
 type OutputFormat = Anthropic.Beta.BetaOutputConfig["format"];
@@ -46,9 +46,13 @@ export class AnthropicLlm implements Llm {
     const promptChars =
       request.system.length + request.blocks.reduce((n, b) => n + b.text.length, 0) + (format ? JSON.stringify(format).length : 0);
     const estimate = worstCaseUsd(model, promptChars, maxTokens);
-    const release = this.ledger.reserve(estimate);
+    // With fallbacks a declined attempt can be billed as well as the one that answers.
+    const hold = HAS_FALLBACK.test(model) ? estimate + worstCaseUsd(dearestFallback(model), promptChars, maxTokens) : estimate;
+    const settle = this.ledger.open(this.row(request, model, hold, { stopReason: "in flight", estimated: true }));
+    // What has arrived so far, so a broken call can still be logged with its tokens.
+    let reply: Message | undefined;
     let started = false;
-    let billed = false;
+    let recorded = false;
 
     try {
       const stream = this.client.beta.messages.stream({
@@ -68,27 +72,65 @@ export class AnthropicLlm implements Llm {
         output_config: { effort, ...(format ? { format } : {}) },
         ...(HAS_FALLBACK.test(model) ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       });
-      stream.on("streamEvent", (event) => {
+      stream.on("streamEvent", (event, snapshot) => {
         if (event.type === "message_start") started = true;
+        reply = snapshot;
       });
       if (request.onText) stream.on("text", (delta) => request.onText?.(delta));
 
       const message = await stream.finalMessage();
-      this.record(request, model, message);
-      billed = true;
+      settle(this.answered(request, model, message));
+      recorded = true;
       return readText(request, message);
     } catch (error) {
-      // A stream that had started is billed even if it broke, so count the worst case.
-      if (started && !billed) {
-        this.ledger.add(this.row(request, model, estimate, { stopReason: "interrupted", estimated: true }));
+      // Every call gets a row, including one that failed.
+      if (!recorded) {
+        settle(started ? this.interrupted(request, model, maxTokens, estimate, reply) : this.failed(request, model, error));
       }
       throw error;
-    } finally {
-      release();
     }
   }
 
-  private record(request: LlmRequest, requested: string, message: Message): void {
+  /** No reply ever started, so there is nothing to bill. */
+  private failed(request: LlmRequest, model: string, error: unknown): UsageRecord {
+    const status = error instanceof Anthropic.APIError ? error.status : undefined;
+    const reason = status ? `HTTP ${status}` : error instanceof Error ? error.constructor.name : "unknown";
+    // Without a status from the API we cannot be sure the request never arrived.
+    return this.row(request, model, 0, { stopReason: `failed (${reason})`, estimated: !status });
+  }
+
+  /**
+   * A reply that broke part way is still billed. Input tokens arrived with its first event;
+   * output is only known from the last one, so the cost is a ceiling: the most this call could write.
+   */
+  private interrupted(
+    request: LlmRequest,
+    model: string,
+    maxTokens: number,
+    estimate: number,
+    reply: Message | undefined,
+  ): UsageRecord {
+    const extra = { stopReason: "interrupted", estimated: true };
+    if (!reply?.usage) return this.row(request, model, estimate, extra);
+    const input = reply.usage.input_tokens;
+    const written = reply.usage.cache_creation_input_tokens ?? 0;
+    const read = reply.usage.cache_read_input_tokens ?? 0;
+    const text = reply.content.map((b) => (b.type === "text" ? b.text : "")).join("");
+    let cost = costUsd(reply.model, { input, write5m: written, write1h: 0, read, output: maxTokens });
+    // A fallback had taken over, so the attempt that declined is billed too.
+    const fellBack = reply.content.some((b) => b.type === "fallback");
+    if (fellBack) cost += estimate;
+    return this.row(request, reply.model, cost, {
+      ...extra,
+      fallback: fellBack,
+      inputTokens: input,
+      cacheWriteTokens: written,
+      cachedTokens: read,
+      outputTokens: Math.max(reply.usage.output_tokens, Math.ceil(text.length / 4)),
+    });
+  }
+
+  private answered(request: LlmRequest, requested: string, message: Message): UsageRecord {
     const usage = message.usage;
     const attempts = (usage.iterations ?? []).filter((i) => i.type === "message" || i.type === "fallback_message");
     const parts = attempts.length ? attempts : [{ ...usage, model: message.model }];
@@ -106,16 +148,14 @@ export class AnthropicLlm implements Llm {
       cost += costUsd(part.model ?? requested, tokens);
       for (const key of Object.keys(total) as (keyof Tokens)[]) total[key] += tokens[key];
     }
-    this.ledger.add(
-      this.row(request, message.model, cost, {
-        inputTokens: total.input,
-        outputTokens: total.output,
-        cachedTokens: total.read,
-        cacheWriteTokens: total.write5m + total.write1h,
-        stopReason: message.stop_reason ?? "unknown",
-        fallback: attempts.some((i) => i.type === "fallback_message"),
-      }),
-    );
+    return this.row(request, message.model, cost, {
+      inputTokens: total.input,
+      outputTokens: total.output,
+      cachedTokens: total.read,
+      cacheWriteTokens: total.write5m + total.write1h,
+      stopReason: message.stop_reason ?? "unknown",
+      fallback: attempts.some((i) => i.type === "fallback_message"),
+    });
   }
 
   private row(request: LlmRequest, model: string, cost: number, extra: Partial<UsageRecord>): UsageRecord {
