@@ -10,3 +10,7 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-24 | Server-side refusal fallback is on for Opus calls and every use is logged | A declined scene is retried by another model instead of stopping the book |
 | 2026-12-24 | Effort: medium for Writer and Editor, high for Architect and the scorer | Effort is billed as output; raise it only if scores call for it |
 | 2026-12-24 | Scores are the middle of 3 blind readings, beside counts done in code | One reading is noisy, and a model grading its own family is lenient |
+| 2026-12-24 | Development agents use the main session's model, each with a listed set of tools | The brief names no model; `code-reviewer` gets Read, Grep and Glob only |
+| 2026-12-24 | On a story branch, work is committed as it goes and merged after review; the merge message carries the story ID | The brief asks both for review before merge and for a commit per accepted story |
+| 2026-12-24 | **Owner's choice:** a contradiction with the Book Bible is shown to the author with both versions and is never auto-fixed. Other serious problems are still fixed once | US-01.4 says neither version is silently chosen |
+| 2026-12-24 | AI code moved from `src/ai/` to `src/server/ai/` | Matches the file ownership in brief section 12 |

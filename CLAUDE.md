@@ -1,18 +1,19 @@
 # Folio: AI Book Writing Studio
 
-"Folio" is a working name. Once there is code, keep it in one config file.
+"Folio" is a working name, kept in `src/config.ts`.
 
-**At the start of every session, read `docs/PRODUCT_BRIEF.md`.** It is the full brief. This file only repeats the working rules.
+**At the start of every session, read `docs/PRODUCT_BRIEF.md`, the current phase's stories in `docs/USER_STORIES.md`, and `docs/STATUS.md`.** The `MASTER_PROMPT.md` and `USER_STORIES.md` at the root are the owner's originals; when they change, copy them into `docs/`. The brief says how to build, the stories say what done means. If the two disagree, stop and ask.
 
 ## How to work (brief section 0)
 
-- Work through the phases in brief section 10 one at a time. At the end of each, stop, show the result and wait for approval.
-- Before each phase, give a short plan: files, components, data and risks. Then build.
+- Work through the phases in brief section 10 one at a time. After each story, give a short demo and wait for approval. At the end of each phase, stop for a full review.
+- Before each phase, give a short plan by story ID: files, components, data and risks. Then build.
 - Happy flow first. Loading, empty, error and edge states are a separate pass after the happy flow is approved.
-- Test everything yourself: run the build, open the pages in a browser, take screenshots at 1440, 768 and 375 px, and fix what is wrong. Do not hand testing back to the user.
-- Commit after each working feature. Never commit API keys. Keep `.env.example` current and say which values go in `.env.local`.
+- Test everything yourself: run the build, open the pages in a browser, take screenshots at 1440, 768 and 375 px, and fix what is wrong. Do not hand testing back to the owner.
+- Commit after each accepted story, with the story ID in the message. Never commit API keys. Keep `.env.example` current and say which values go in `.env.local`.
 - If something is unclear, choose a sensible default, record it in `docs/DECISIONS.md` and continue. Ask only when a wrong guess would be expensive to undo.
 - Report honestly. If something is not working or not tested, say so.
+- Never change, weaken or delete a criterion to make it pass. Ask first.
 
 ## Astryx workflow for every screen (brief section 3.3)
 
@@ -44,21 +45,80 @@
 
 ## Quality gates: a phase is done only when all pass (brief section 9)
 
+Gates that need a user interface do not apply to Phase 0.
+
+- [ ] Every Must criterion for the phase passes, with evidence listed in `docs/STATUS.md`
 - [ ] `npm run build`, type check and tests pass
 - [ ] `npx astryx doctor` has no failures
 - [ ] No hex colours, raw px values, `stylex.create`, heroicons or second UI library in the source
 - [ ] Every UI element that Astryx covers uses the Astryx component
 - [ ] Screenshots checked at 1440, 768 and 375 px in light and dark mode
 - [ ] The full flow works by keyboard only
-- [ ] The main flow is covered by a Playwright test
+- [ ] The main flow so far is covered by a Playwright test
 - [ ] No API key or secret reaches the browser
+
+## Development team (brief section 12)
+
+The main session is the **tech lead**: it plans, assigns work, connects the parts and talks to the owner. Agents are in `.claude/agents/`.
+
+| Agent | May change |
+|---|---|
+| `product-analyst` | `docs/USER_STORIES.md`, only with the owner's approval |
+| `ux-designer` | `docs/design/` |
+| `ai-engineer` | `ai/`, `src/server/ai/` |
+| `backend-engineer` | `supabase/`, API routes, `src/server/` except `ai/`, `integrations/`, `exports/` |
+| `frontend-engineer` | `src/app/` except API routes, `src/components/` |
+| `integrations-engineer` | `src/server/integrations/`, `src/server/exports/` |
+| `devops-engineer` | `.github/`, `scripts/`, deployment config, `.env.example` |
+| `qa-engineer` | `tests/` |
+| `code-reviewer` | Nothing (read-only tools) |
+
+Only the tech lead changes other shared files, such as `package.json`, shared types and the root layout.
+
+Phase 0 code is still in `src/ai/`, not `src/server/ai/`. Moving it is waiting for approval.
+
+### Each story
+
+**Story → screen design and data rules (in parallel) → API and AI → UI → testing → review → demo**
+
+1. `product-analyst` checks the criteria are clear and testable. Ask the owner only if a real product decision is missing.
+2. `ux-designer` writes the screen spec while `backend-engineer` drafts data model, access rules and API shape. The tech lead fixes the contract before building.
+3. `backend-engineer`, `ai-engineer`, `integrations-engineer` build only what the story needs.
+4. `frontend-engineer` builds the screen against the working API.
+5. `qa-engineer` checks every criterion: pass or fail with evidence.
+6. `code-reviewer` checks the change, then `product-analyst` confirms the story. Merge only after both pass.
+7. The tech lead verifies the evidence, updates `docs/STATUS.md`, and demos: how to open the feature, 3 things to try, screenshots, anything unfinished. Wait for approval before the next story.
+
+Work on a branch per story. Skip steps a story does not need. `devops-engineer` works in Phase 1 and Phase 6, and when a story changes deployment. Never deploy to production without approval.
+
+### Team rules
+
+- An agent never approves its own work. `qa-engineer` and `code-reviewer` report; the owner of the file fixes.
+- Agents do not see the conversation. Each task includes the story ID, criteria, contract, allowed files and expected output.
+- Parallel builders only when the contract is fixed and files do not overlap. At most 2 at once.
+- Use only the agents a story needs. Do small fixes in the main session.
+- After 2 failed fix rounds on the same problem, stop and tell the owner what was tried, the likely cause and the options.
+- Never mark a criterion passed because an agent says so. Check the evidence.
+- Tool settings do not enforce file ownership (except that the reviewer cannot write). Check `git diff` after each agent.
+
+### Agent report format
+
+```
+Story: US-00
+Result: done / blocked / failed
+Files changed:
+Criteria: US-00.1 pass (evidence), US-00.2 fail (reason)
+Risks or open questions:
+```
+
+`docs/STATUS.md` has one row per criterion: ID, status (not started, building, testing, passed, demo approved, failed, blocked), evidence and date. At the end of each phase, show totals and every criterion not passed. Every test names the criterion it proves.
 
 ## Commands
 
 - `npm test`, `npm run typecheck`
-- `npm run phase0` writes the test books into `runs/` (billed; resumes, never pays twice)
+- `npm run phase0` writes the test books into `runs/` (billed; resumes from the last saved step, though a failed step is paid for again)
 - `npm run score` scores a run (billed)
-- All billed calls are logged in `runs/usage.jsonl` and capped at $25 in total. Do not delete it.
+- All billed calls go through `runs/usage.jsonl`, capped at $25 in total. Do not delete it. Calls that fail before a reply starts are not yet logged (US-03.1).
 
 ## Agent notes from tools
 

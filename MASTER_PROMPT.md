@@ -8,12 +8,12 @@ Product name: [PRODUCT NAME]. If this is still a placeholder, use "Folio" as a w
 
 ## 0. How to work
 
-1. Save this whole prompt as `docs/PRODUCT_BRIEF.md` in the first session. Read it again at the start of every session.
-2. Work through the phases in section 10, one at a time. At the end of each phase, stop, show me the result and wait for my approval.
+1. Save this whole prompt as `docs/PRODUCT_BRIEF.md` and `USER_STORIES.md` as `docs/USER_STORIES.md` in the first session. At the start of every session, read the brief, the current phase's stories and `docs/STATUS.md`.
+2. Work through the phases in section 10, one at a time. After each story, give me a short demo and wait for my approval. At the end of each phase, stop for a full review.
 3. Before each phase, give me a short plan: files, components, data and risks. Then build.
 4. Build the happy flow first. Keep loading, empty, error and edge states as a separate pass after I approve the happy flow.
 5. Test everything yourself: run the build, open the pages in a browser, take screenshots at 1440, 768 and 375 px, and fix what is wrong. Do not hand testing back to me.
-6. Commit after each working feature. Never commit API keys. Create `.env.example` and tell me which values to put in `.env.local` myself.
+6. Commit after each accepted story, with the story ID in the message. Never commit API keys. Create `.env.example` and tell me which values to put in `.env.local` myself.
 7. If something is unclear, choose a sensible default, record it in `docs/DECISIONS.md` and continue. Ask me only when a wrong guess would be expensive to undo.
 8. Report honestly. If something is not working or not tested, say so.
 
@@ -42,6 +42,8 @@ Product name: [PRODUCT NAME]. If this is still a placeholder, use "Folio" as a w
 - lucide-react as the only icon library
 - Supabase: auth, Postgres with row level security, storage
 - Claude API through the official Anthropic TypeScript SDK, called only from the server
+- Payments: a provider that supports the owner's country and currency. Confirm the choice with me before Phase 6 and keep it behind one replaceable interface
+- GitHub Actions for automatic checks. Confirm the hosting provider with me before the first deployment
 - A background job queue for long generation, so work continues when the tab closes
 - Zod for every structured AI response
 - Vitest for unit tests and Playwright for end-to-end tests
@@ -203,6 +205,8 @@ Also include: autosave with visible status, version history per chapter with res
 
 These are separate server functions with separate prompts, not one large prompt. Set model names through environment variables: use `claude-opus-5-6` for the Architect, Writer and Editor, and `claude-haiku-5-5` for the Interviewer and Memory keeper. Check current model names in the Anthropic docs before coding.
 
+These five roles are part of the live product. They are different from the development agents in section 12, which only help build it.
+
 ### 6.3 Book Bible (long-term memory)
 
 Store: premise, theme, reader, point of view, tense, style profile, characters (voice, look, goals, relationships), places, timeline, facts, open plot threads, glossary, and a summary of each approved chapter.
@@ -261,37 +265,40 @@ Messages say what happened and what to do next. Never lose the user's text.
 
 A phase is complete only when all of these pass:
 
+- [ ] Every Must criterion for the phase in `docs/USER_STORIES.md` passes, with evidence listed in `docs/STATUS.md`
 - [ ] `npm run build`, type check and tests pass
 - [ ] `npx astryx doctor` has no failures
 - [ ] No hex colours, raw px values, `stylex.create`, heroicons or second UI library in the source
 - [ ] Every UI element that Astryx covers uses the Astryx component
 - [ ] Screenshots checked at 1440, 768 and 375 px in light and dark mode
 - [ ] The full flow works by keyboard only
-- [ ] The main flow is covered by a Playwright test
+- [ ] The main flow so far is covered by a Playwright test
 - [ ] No API key or secret reaches the browser
 
 ---
 
 ## 10. Phases
 
-**Phase 0: Prove the writing. No UI.**
-Create the master skill and a command-line script that goes from idea to 5 connected chapters. Test romance, thriller and self-help. Score each on continuity, style match, repetition and "would I read on?". Report the real cost per 10,000 words. Stop.
+Quality gates that need a user interface do not apply to Phase 0.
 
-**Phase 1: Design foundation.**
-Set up Next.js, Astryx and the Chocolate theme. Build the app shell, the 3D book and the Library with sample data. Stop.
+**Phase 0: Prove the writing. No UI.** (US-01 to US-03)
+Create the master skill and a command-line script that goes from idea to 5 connected chapters. Write all 4 first-release genres and 5 styles. Run the 5-chapter test for romance, thriller and self-help. Score each on continuity, style match, repetition and "would I read on?". Report the real cost per 10,000 words. Stop.
 
-**Phase 2: Idea to blueprint.**
+**Phase 1: Design foundation.** (US-04, US-05, US-25)
+Set up Next.js, Astryx and the Chocolate theme. Build sign-in, the app shell, the 3D book and the Library with real saved data. Stop.
+
+**Phase 2: Idea to blueprint.** (US-06 to US-09)
 Interview, style picker and blueprint, connected to real AI. Stop.
 
-**Phase 3: Writing studio.**
+**Phase 3: Writing studio.** (US-10 to US-15)
 Editor, streaming, three modes, suggestions, approval, Book Bible and autosave. Stop.
 
-**Phase 4: Finish and export.**
+**Phase 4: Finish and export.** (US-16 to US-18)
 Whole-book check, simple typographic cover, preview, EPUB, PDF and DOCX. Open and check every exported file. Stop.
 
-**Phase 5: States, responsive and accessibility pass.** Stop.
+**Phase 5: States, responsive and accessibility pass.** Stop. (US-19 to US-21)
 
-**Phase 6: Launch.**
+**Phase 6: Launch.** (US-22 to US-24, US-26)
 Landing page, credits, payments, analytics and remaining genres.
 
 **Not in the first release:** native mobile app, audiobooks, marketplace, team collaboration, direct publishing.
@@ -300,7 +307,68 @@ Landing page, credits, payments, analytics and remaining genres.
 
 ## 11. Start now
 
-1. Save this file as `docs/PRODUCT_BRIEF.md`.
-2. Write a short project `CLAUDE.md` with the rules from sections 0, 3.3, 3.4 and 9, and keep any agent notes that Next.js or Astryx generate.
-3. Tell me, in under 15 lines, your understanding of the product and any serious risk you see.
-4. Give me the Phase 0 plan and wait for my approval.
+1. Check that `USER_STORIES.md` is in this folder. If it is missing, stop and tell me.
+2. Save both files in `docs/` as described in section 0.
+3. Write a short project `CLAUDE.md` with the rules from sections 0, 3.3, 3.4, 9 and 12, and keep any agent notes that Next.js or Astryx generate.
+4. Create the development agents from section 12 and `docs/STATUS.md`. If the new agents are not available yet, tell me to restart the session.
+5. Tell me, in under 15 lines, your understanding of the product and any serious risk you see. List any story that is unclear or conflicts with another.
+6. Give me the Phase 0 plan, organised by story ID, and wait for my approval.
+
+---
+
+## 12. Development agent team
+
+You, the main session, are the **tech lead**. You plan, assign work, connect the parts and talk to me. Create each agent below as a Claude Code subagent in `.claude/agents/<name>.md`. Read the current Claude Code subagent docs for the file format first.
+
+| Agent | Role | May change |
+|---|---|---|
+| `product-analyst` | User stories and acceptance criteria. Checks each story before the build and confirms it after | `docs/USER_STORIES.md`, only with my approval |
+| `ux-designer` | Screen specs using Astryx components and templates, copy and states | `docs/design/` |
+| `ai-engineer` | Master skill, AI roles, Book Bible, chapter pipeline, writing quality tests | `ai/`, `src/server/ai/` |
+| `backend-engineer` | API, database, background jobs, shared data rules, usage tracking | `supabase/`, API routes, `src/server/` except `ai/`, `integrations/` and `exports/` |
+| `frontend-engineer` | Next.js screens built with Astryx, manuscript editor, 3D book | `src/app/` except API routes, `src/components/` |
+| `integrations-engineer` | EPUB, PDF and DOCX export, payments, email, file storage, voice input service if needed | `src/server/integrations/`, `src/server/exports/` |
+| `devops-engineer` | Local setup, automatic checks, deployments, backups, monitoring | `.github/`, `scripts/`, deployment config, `.env.example` |
+| `qa-engineer` | Independent testing. Always checks that no user can see another user's books | `tests/` |
+| `code-reviewer` | Security, privacy, correctness and Astryx review before anything is merged | Nothing |
+
+Only the tech lead changes other shared files, such as `package.json`, shared types and the root layout.
+
+Every agent file must state: its job, the files it owns, the sections of the brief to read, the checks it must run, and the report format below. Give `code-reviewer` read-only tools.
+
+### 12.1 Workflow for each story
+
+**Story → screen design and data rules (in parallel) → API and AI → UI → testing → review → demo to me**
+
+1. **Story:** `product-analyst` checks that the criteria are clear and testable. Ask me only if a real product decision is missing.
+2. **Screen design and data rules, in parallel:** `ux-designer` writes the screen spec while `backend-engineer` drafts the data model, access rules and API shape. The tech lead resolves any mismatch and fixes the contract before building starts.
+3. **API and AI:** `backend-engineer`, `ai-engineer` and `integrations-engineer` build only the parts the story needs.
+4. **UI:** `frontend-engineer` builds the screen against the working API.
+5. **Testing:** `qa-engineer` checks every criterion and returns pass or fail with evidence.
+6. **Review:** `code-reviewer` checks the change, then `product-analyst` confirms the story is met. Merge only after both pass.
+7. **Demo:** the tech lead verifies the evidence, updates `docs/STATUS.md`, and shows me how to open the feature, 3 things to try, screenshots and anything unfinished. Wait for my approval before the next story.
+
+Work on a branch for each story. Skip any step a story does not need, such as design for a story without a screen. `devops-engineer` works in Phase 1 (setup and automatic checks) and Phase 6 (production and monitoring), and when a story changes deployment. Never deploy to production without my approval.
+
+### 12.2 Team rules
+
+- An agent never approves its own work. `qa-engineer` and `code-reviewer` report problems; the engineer who owns the file fixes them.
+- Agents do not see this whole conversation. Each task must include the story ID, criteria, contract, allowed files and expected output.
+- Run builders in parallel only when the contract is fixed and their files do not overlap. Use at most 2 builders at once.
+- Use only the agents a story needs. Do small fixes in the main session, because every agent adds cost.
+- After 2 failed fix rounds on the same problem, stop and tell me what was tried, the likely cause and the options.
+- Never mark a criterion as passed because an agent says so. Check the evidence.
+
+### 12.3 Agent report format
+
+```
+Story: US-00
+Result: done / blocked / failed
+Files changed:
+Criteria: US-00.1 pass (evidence), US-00.2 fail (reason)
+Risks or open questions:
+```
+
+### 12.4 Status file
+
+`docs/STATUS.md` has one row per criterion: ID, status (not started, building, testing, passed, demo approved, failed, blocked), evidence and date. At the end of each phase, show me the totals and every criterion that has not passed.
