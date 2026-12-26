@@ -45,4 +45,7 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-26 | DM-2: rewrites are saved only for set passages; the editor screen will offer them there, not on any selected text | Demo mode writes no new text |
 | 2026-12-26 | Known limit: choosing the chapter's version replaces one Book Bible entry with the quoted sentence; other places that repeat the old detail keep it | From US-01; to revisit with the Book Bible screen (US-15) |
 | 2026-12-26 | The owner approved US-01 and DM-2 and asked for the Phase 0 review | Owner: "Approve, review Phase 0" |
+| 2026-12-26 | The owner approved Phase 0 and chose Supabase run locally | Owner: "Approve, run locally" |
+| 2026-12-26 | Phase 1: email confirmation on; passwords of 8 characters or more; sign-out in the app shell; test books come from a seed command, with no sample button for users | Sensible defaults the stories leave open |
+| 2026-12-26 | Phase 1: local Supabase runs without analytics, realtime and edge functions | Saves memory, and Docker need not be opened to the network |
 | 2026-12-24 | **Open, needed before the real run:** does a contradiction that is correctly reported still fail US-01.1? Proposed: yes, the 5-chapter run passes only if neither the Editor nor a human read finds one | US-01.4 covers how one is handled; US-01.1 asks that none happen |

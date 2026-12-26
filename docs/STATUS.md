@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-01 and DM-2 approved. Phase 0 review is with the owner; Phase 1 has not started.
+Current phase: **1 (design foundation)**. Phase 0 approved on 2026-12-26. The Phase 1 plan (docs/PHASE_1_PLAN.md) is with the owner; nothing is built yet.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
