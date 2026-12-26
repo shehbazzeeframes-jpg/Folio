@@ -114,6 +114,7 @@ Risks or open questions:
 ## Commands
 
 - `npm test`, `npm run typecheck`
+- `npm run demo -- --book thriller` plays a sample book in demo mode (free; `--approve`, `--styles`, `--rewrites`, `--bible`, `--fail`, `--restart`)
 - `npm run phase0` writes the test books into `runs/` (billed; resumes from the last saved step) and ends with the cost report
 - `npm run approve -- --book <id>` approves the chapter `phase0 --review` left waiting (billed); `--choose "1=bible,2=chapter"` settles its conflicts
 - `npm run score` scores a run (billed)

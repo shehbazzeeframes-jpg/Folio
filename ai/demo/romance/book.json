@@ -1,0 +1,418 @@
+{
+  "genre": "romance",
+  "style": "lyrical",
+  "idea": "Two people are hired to bring an old walled pear garden back to life, a grafter and a bricklayer. At the end of September there is money to keep only one of them.",
+  "wordsPerChapter": 1500,
+  "plannedChapters": 11,
+  "interview": [
+    {
+      "topic": "setting",
+      "question": "Where is the garden, and when does the story happen?",
+      "suggestions": [
+        "A walled garden on a run-down estate near the Welsh border, present day",
+        "A monastery garden that has just been opened to the public",
+        "A walled garden behind a seaside hotel, one long summer"
+      ],
+      "answer": "A walled garden on a small estate near the Welsh border, present day. Summer into autumn."
+    },
+    {
+      "topic": "point-of-view",
+      "question": "Whose eyes should the reader see through?",
+      "suggestions": [
+        "Hers only, so his motives have to be read from what he does",
+        "Both of theirs, chapter by chapter",
+        "Hers in the first person"
+      ],
+      "answer": "Hers only, third person. I want the reader to work him out when she does."
+    },
+    {
+      "topic": "characters",
+      "question": "What does each of them stand to lose if the other gets the job?",
+      "suggestions": [
+        "She loses the first settled home she has had in years",
+        "He has to work away from his child all week",
+        "A rare tree that only she knows how to save",
+        "Both are one bad season from giving up the trade"
+      ],
+      "answer": "She has been moving from job to job for six years and wants to stop. He has a daughter in the village and would have to work away."
+    },
+    {
+      "topic": "tone",
+      "question": "How should the two of them be with each other?",
+      "suggestions": [
+        "Open rivals who still help each other",
+        "Prickly at first, then very gentle",
+        "Funny and dry, with the feeling underneath"
+      ],
+      "answer": "Honest rivals. They say they will compete, and then they cannot help working well together."
+    },
+    {
+      "topic": "ending",
+      "question": "How should it end?",
+      "suggestions": [
+        "Together, with both of them working in the garden",
+        "Together, but one of them gives up the post",
+        "Hopeful, with the future still being worked out"
+      ],
+      "answer": "Happy and earned. Neither of them should simply hand the job to the other."
+    }
+  ],
+  "brief": {
+    "workingTitle": "The South Wall",
+    "premise": "A travelling grafter and a local bricklayer are hired to restore a walled pear garden, knowing that only one of them can be kept on after September, and have to save its rarest tree together.",
+    "reader": "Adults who like a slow, warm romance with real work in it and no cruelty",
+    "pointOfView": "Third person, close on Jo",
+    "tense": "Past",
+    "tone": "Warm, dry and unhurried. The arguments are fair on both sides.",
+    "mustInclude": [
+      "Grafting and lime mortar shown as skilled work",
+      "A daughter of his who is a person and not a device",
+      "A happy ending that neither lead buys by giving up"
+    ],
+    "avoid": ["A misunderstanding that one conversation would clear", "A villain who wants to sell the garden", "Explicit scenes"],
+    "otherIdeas": ["The head gardener's unkept notebooks could give a second, older love story, but it is left out of this book."]
+  },
+  "blueprint": {
+    "titleOptions": ["The South Wall", "What the Wall Keeps", "Green Against Green", "The Coulter Pear"],
+    "promise": "Two honest rivals, one job, and a tree that neither can save alone.",
+    "theme": "Being given a place is not the same as earning one with someone",
+    "characters": [
+      {
+        "name": "Jo Pryce",
+        "role": "Grafter and fruit pruner, the viewpoint character",
+        "voice": "Quick and exact about trees, blunt when cornered, rarely says what she wants for herself",
+        "look": "Small, strong forearms, thumbs stained and nicked",
+        "goal": "Save the Coulter pear and stop moving from job to job",
+        "relationships": "Rival and partner to Dan; taken in, grudgingly, by Alban"
+      },
+      {
+        "name": "Dan Okafor",
+        "role": "Bricklayer who works in lime",
+        "voice": "Few words, literal, gets quieter when he is upset",
+        "look": "Broad back, close black hair, always dusty to the elbow",
+        "goal": "Win the year-round post so that he can do the school run",
+        "relationships": "Father of Posy; rival to Jo"
+      },
+      {
+        "name": "Alban Tighe",
+        "role": "Retired head gardener",
+        "voice": "Grumbles by way of teaching, talks about trees as people",
+        "look": "Old, turns his whole head to see, carries a canvas stool and a flask",
+        "goal": "See the Coulter pear outlive him",
+        "relationships": "Teaches Jo what the trees will not show her"
+      },
+      {
+        "name": "Posy Okafor",
+        "role": "Dan's daughter",
+        "voice": "Serious questions asked without warning",
+        "look": "Wide-set eyes like her father's, plasters on her knees",
+        "goal": "To be given a real job in the garden",
+        "relationships": "Lives with her mother in Cotter's Ash"
+      },
+      {
+        "name": "Philippa Garside",
+        "role": "Runs the Sallowby Trust",
+        "voice": "Official phrases that keep giving way to kindness",
+        "look": "Unsuitable shoes, a folder always in hand",
+        "goal": "Keep the Trust solvent without hurting anyone",
+        "relationships": "Employs both Jo and Dan until the end of September"
+      }
+    ],
+    "places": [
+      { "name": "Sallowby walled garden", "description": "Four brick walls that hold the heat, a swollen wooden door, a stone tank, a potting shed and pears trained flat on wires" },
+      { "name": "The stable flat", "description": "Two windows and a blistered sill over the stables; it goes with the year-round post" },
+      { "name": "Cotter's Ash", "description": "The village below the estate" }
+    ],
+    "keyTopics": ["Grafting and budding pears", "Rebuilding a brick wall in lime", "Work, home and what each is willing to owe"],
+    "timeline": [
+      "July: Jo arrives at Sallowby",
+      "August: the Coulter pear is budded",
+      "Fifteenth of September: the trustees are due to decide"
+    ],
+    "facts": [
+      "The walled garden at Sallowby holds twenty-three old pear trees, trained flat against the brick.",
+      "The Coulter pear survives as one tree only, on the south wall.",
+      "The Trust can pay for one year-round post after the end of September, and only one.",
+      "Dan's daughter Posy is nine and lives with her mother in Cotter's Ash.",
+      "Alban Tighe was head gardener at Sallowby for thirty-four years and is blind in his left eye.",
+      "Jo works with her grandfather's budding knife, which has a horn handle.",
+      "The trustees are due to decide on the fifteenth of September."
+    ],
+    "glossary": [
+      { "term": "Chip budding", "meaning": "Setting a sliver of wood carrying one bud into a matching cut on a young rootstock" },
+      { "term": "Lime mortar", "meaning": "A soft mortar that lets an old wall breathe and move" }
+    ],
+    "chapters": [
+      { "number": 1, "title": "The South Wall", "purpose": "Set up the garden, the two leads and the single post", "plan": "Jo arrives, finds Dan at work on the south wall, and learns with him that only one of them will be kept. That evening they agree to compete, and he warns her to measure the tree from the wall.", "change": "They are openly rivals, and something is wrong behind the tree." },
+      { "number": 2, "title": "Twenty-Three Trees", "purpose": "Show what the Coulter pear means and put his work in the way of hers", "plan": "Alban takes Jo round the trees. She finds canker on the Coulter pear and a bulge in the wall behind it. Dan says the wall must come out.", "change": "The tree has to come off the wall alive, and only the two of them together can do it." },
+      { "number": 3, "title": "Green Against Green", "purpose": "Let them work as one and learn what losing would cost him", "plan": "They untie the tree on to a frame. Posy visits. In the rain Dan tells Jo where he would have to go if he loses.", "change": "Jo wishes he were easier to beat." },
+      { "number": 4, "title": "Twenty-Four", "purpose": "Bring them close and then make them write against each other", "plan": "Dan helps Jo bud the pear. The trustees ask each for a page. Alban tells her not to be nice with other people's trees.", "change": "Jo decides to fight for the post." },
+      { "number": 5, "title": "What Takes", "purpose": "The first rupture, the first kiss and the first answer from the buds", "plan": "Jo finds that Dan's page argues for her. They have it out and he rewrites it. Seven buds take, and the trustees decide early.", "change": "They are together, with the decision in Mrs Garside's hand." },
+      { "number": 6, "title": "One Page Each", "purpose": "The blow", "plan": "The trustees give Jo the post, on the strength of the seven buds. Dan congratulates her and means it, and stops coming in early.", "change": "She has what she wanted and it has cost what she feared." },
+      { "number": 7, "title": "Bridgwater", "purpose": "Show the cost at a distance", "plan": "Dan works away. Jo sees the frame through the first gales alone and finds what she cannot do without him. Posy brings lunch for one.", "change": "Jo stops believing she would manage." },
+      { "number": 8, "title": "The Coping", "purpose": "A problem that needs them both", "plan": "Water gets into the rebuilt wall. Dan comes back on a Saturday, and they quarrel about who owes whom.", "change": "Each admits to wanting something from the other." },
+      { "number": 9, "title": "Thirty Pounds", "purpose": "Jo stops being polite about what the garden needs", "plan": "With Alban's help she works out a wall-and-orchard service that other estates would pay for.", "change": "There is a case for two, if Dan will take the risk." },
+      { "number": 10, "title": "Whip and Tongue", "purpose": "Dan's choice", "plan": "He weighs a safe wage away against an uncertain one at home, and asks Posy what she thinks.", "change": "He chooses, for his own reasons." },
+      { "number": 11, "title": "April", "purpose": "The earned ending", "plan": "The budded stocks break into leaf. The trustees meet again. Jo and Dan plant the first young Coulter pear.", "change": "Both have a place, and they built it." }
+    ]
+  },
+  "styleSamples": {
+    "minimal": "Jo asked what was wrong with the wall. Dan came and looked at it. He put the level on it and then he tapped it with the trowel. He said the middle had washed out. She asked if he could pin it. He said he could not. He said the wall had to come out, and he showed her how much with his hands. The tree was in the middle of that part. She said the tree was tied to the wall. He said she should untie it. She said it was eighty years old and it would break. He said some of it might. Alban unscrewed his flask and poured some tea. Jo asked how long they had. Dan said ten days. She said she could not take buds for three weeks. He said they would have to move the tree, then. She asked if he had done that before. He said he had not.",
+    "lyrical": "He tapped, and the wall answered him, a clink and then a clink and then a dull soft cough like something ill in the night, and he stopped there with his head bent. Jo watched his hand. With one finger he drew on the air the piece that would have to come out, a long wide oval, generous, taking its time, and at the heart of it stood her tree with its five patient tiers spread as they had been spread through eighty summers, through wars and hard frosts and a dozen careless owners. The sap was in it now. She could all but hear it going up. A limb bent in July does not forgive; it splits along the grain and weeps and lets the rot walk in, and there is no binding that will talk it round. \"Untie her,\" said Dan. He said it gently. That was the worst of it.",
+    "conversational": "So I asked him what was wrong with his wall, and I'll admit I said his wall on purpose. He didn't rise to it. He just got his level out and had a good long look, and then he did this thing with the trowel where you tap and listen, like a doctor on your back. Clink, clink, clonk. You didn't need to know anything about bricks to know which one was bad. Then he drew me the hole. In the air, with his finger, the bit that had to come out, and guess what was slap in the middle of it. Right. I said she's tied to that wall, you can't. He said then untie her. Which sounds fine, until you remember she's eighty, and you don't get an eighty-year-old anything to change position without something going crack. I may have said this loudly.",
+    "humorous": "Dan examined the wall for a long time, with the expression of a man reading a bill. He tapped it with his trowel. The wall said clink, then clink, then something closer to porridge. \"Core's washed out,\" he said. Jo asked, as a professional, whether he had considered not taking it down. He said he had considered it on Monday, and drew in the air a hole the approximate size of a double bed, with her tree where the pillows would go. She explained that the tree was eighty years old. He explained that the bricks were older. She explained that bricks could not die. He explained that they could fall on you, which amounted to the same thing from where you were standing. Alban, who had not had this much fun since the hotel incident, unscrewed his flask and moved his stool back to a safer distance.",
+    "cinematic": "Dan set the level against the brick. The bubble slid left and vanished. He tapped. Clink. Lower down, clink. He moved the trowel a hand's width and tapped again, and the wall gave back a dead, flat thud. He stopped. \"Core's gone.\" \"Pin it.\" \"No.\" His finger cut a wide loop through the air, from the coping down to the second wire. Jo followed it round. The loop closed on the trunk of her tree. A flake of mortar dropped on to the path between them. \"She's tied to that.\" \"Untie her.\" \"She'll snap.\" \"Some of her might.\" Above them the old wire creaked once in the heat. Alban's flask stopped halfway to the cup. Dan did not look away from the wall, and after a moment Jo saw why. The belly in the brickwork had a crack across it that had not been there at breakfast."
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Jo wants to see the Coulter pear", "setting": "The walled garden, July", "people": ["Jo Pryce", "Dan Okafor"], "change": "She meets the man working on her wall", "targetWords": 550 },
+          { "goal": "Both expect their contract to be confirmed", "setting": "The boot room office", "people": ["Philippa Garside", "Jo Pryce", "Dan Okafor"], "change": "Only one of them can stay", "targetWords": 450 },
+          { "goal": "Jo stays late to prove she is serious", "setting": "The garden at evening", "people": ["Jo Pryce", "Dan Okafor"], "change": "They agree to compete, and he warns her about the tree", "targetWords": 500 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "The silence that followed was deafening.", "contradicts": "", "problem": "A worn phrase at the moment the whole book turns on.", "replacement": "The room was very small for that sentence." },
+          { "type": "style", "severity": "minor", "quote": "and his face under the dust was tired and younger and rather wary.", "contradicts": "", "problem": "Three loose adjectives in a row blur the first real look at him.", "replacement": "and under the dust his face was younger than she had thought, and wary." },
+          { "type": "style", "severity": "minor", "quote": "She moved. She set her knife roll", "contradicts": "", "problem": "\"She moved\" is flat and does not say what she is getting out from under.", "replacement": "She stepped out from under him. She set her knife roll" }
+        ]
+      },
+      "memory": {
+        "summary": "Jo Pryce arrives at Sallowby walled garden to work on its pears, above all the Coulter pear on the south wall, and meets Dan Okafor, who is repairing the brickwork. Philippa Garside tells them that after September the Trust can keep only one of them, with the stable flat, and that the trustees will choose on the fifteenth of September. Jo, who has slept in nine places in six years, stays late. Dan tells her he has a daughter, Posy, in the village. They agree not to be nice about competing. Dan advises her to measure how far the old tree stands from the wall.",
+        "newFacts": ["Dan was not at Sallowby last year.", "The stable flat goes with the year-round post.", "Jo has slept in nine places in six years."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Jo Pryce", "note": "Came to Sallowby from across three counties and has no home at present." },
+          { "name": "Dan Okafor", "note": "Wants the post so that he can do the school run for Posy." }
+        ],
+        "newPlaces": [],
+        "timeline": ["A July day: Jo and Dan learn that only one of them will be kept"],
+        "threadsOpened": ["Which of Jo and Dan the trustees will keep", "Whether the Coulter pear has moved out from the wall"],
+        "threadsClosed": [],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "Four high walls of rose-coloured brick held the heat like the inside of a bread oven, and flat against them, their arms stretched level along rusted wires, stood the pears.",
+          "rewrite": "The brick was the colour of old roses and it breathed heat like a bread oven, and all along it, arms held level on rusty wire, the pears were waiting.",
+          "expand": "Four high walls of rose-coloured brick held the heat like the inside of a bread oven, so that the air above the paths trembled and smelled of dry box and fennel gone to seed, and flat against them, their arms stretched level along rusted wires and their leaves hanging dull and still in the glare, stood the pears.",
+          "shorten": "The brick walls held the heat like a bread oven, and flat against them stood the pears.",
+          "tone": { "name": "More uneasy", "text": "Four high walls shut the heat in like the door of an oven, and pinned flat against them, their arms forced level by rusted wires, the pears stood as if they had been left there." },
+          "custom": { "request": "Show it through her hands", "text": "When she laid her hand on the brick it was as warm as a loaf, and her fingers, running along it, met rusted wire, and then the level arm of a pear, and then another." }
+        },
+        {
+          "passage": "\"I'm not going to be nice about it.\"",
+          "rewrite": "\"Don't expect me to go easy on you.\"",
+          "expand": "\"I think you should know now,\" she said, \"so that it doesn't come as a surprise. I'm not going to be nice about it.\"",
+          "shorten": "\"I'll fight you.\"",
+          "tone": { "name": "Drier", "text": "\"I should warn you that I've no plans to be pleasant.\"" },
+          "custom": { "request": "Make her less sure of herself", "text": "\"I'm not going to be nice about it,\" she said. \"I don't think I can afford to be.\"" }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Jo wants Alban to take her seriously", "setting": "A round of the walls, early morning", "people": ["Alban Tighe", "Jo Pryce"], "change": "He accepts her and brings her to the Coulter pear", "targetWords": 500 },
+          { "goal": "Jo wants to know why nobody has propagated the pear", "setting": "Under the south wall", "people": ["Alban Tighe", "Jo Pryce"], "change": "She finds canker and a bulge in the wall", "targetWords": 500 },
+          { "goal": "Jo wants Dan to leave the wall alone", "setting": "The south wall", "people": ["Dan Okafor", "Jo Pryce", "Alban Tighe"], "change": "The tree must be moved, and they must do it together", "targetWords": 500 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "and felt her heart sink like a stone.", "contradicts": "", "problem": "A stock simile where her own trade could say it better.", "replacement": "and found that she could not look at them for long." },
+          { "type": "style", "severity": "minor", "quote": "She wanted very badly for the man to be wrong, or careless, or out for himself,", "contradicts": "", "problem": "A reflex list of three; two say it more sharply.", "replacement": "She wanted very badly for the man to be careless, or else out for himself," },
+          { "type": "style", "severity": "minor", "quote": "and the brick behind it was very damp indeed.", "contradicts": "", "problem": "\"Very damp indeed\" is mild for the discovery that sets the chapter going.", "replacement": "and the brick behind it was sodden." }
+        ]
+      },
+      "memory": {
+        "summary": "Alban Tighe takes Jo round the twenty-three trees and comes to trust her. He says the Coulter pear has never been propagated, because it rejects quince and he never asked the trustees for pear stocks; Jo has brought thirty of her own. She finds canker a third of the way round the trunk and a bulge in the wall behind it. Dan shows that the core is washed out and that the section holding the tree must be rebuilt within ten days. Jo cannot bud for three weeks, so they will have to move the tree off the wall alive, which neither has done.",
+        "newFacts": ["The Coulter pear rejects quince rootstock.", "Jo has brought thirty pear stocks at her own expense.", "The Coulter pear has canker about a third of the way round its trunk.", "The core of the south wall behind the Coulter pear is washed out."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Alban Tighe", "note": "Failed for thirteen summers to bud the Coulter pear on to quince." },
+          { "name": "Jo Pryce", "note": "Paid for thirty pear stocks out of money she could not spare." }
+        ],
+        "newPlaces": [],
+        "timeline": ["The wall must be opened within ten days; budding cannot begin for three weeks"],
+        "threadsOpened": ["Whether the tree will survive being taken off the wall", "Whether any bud from the Coulter pear will take"],
+        "threadsClosed": ["Whether the Coulter pear has moved out from the wall"],
+        "newTerms": [{ "term": "Canker", "meaning": "A disease that sinks and cracks the bark" }],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "The hat stayed off for some time.",
+          "rewrite": "It was a long while before the hat went back.",
+          "expand": "The hat stayed off for some time, held against the front of his jersey, while a wren worked along the second tier and the old man looked up into the leaves and did not say anything at all.",
+          "shorten": "The hat stayed off.",
+          "tone": { "name": "Lighter", "text": "His head got more sun than it had seen since the spring." },
+          "custom": { "request": "Tie it to what Jo notices", "text": "The hat stayed off so long that Jo, without quite deciding to, put down her notebook and stood straighter." }
+        },
+        {
+          "passage": "\"No,\" he said. \"Nor me.\"",
+          "rewrite": "\"Me neither,\" he said.",
+          "expand": "\"No,\" he said, and looked up at the five tiers for a long moment before he went on. \"Nor me.\"",
+          "shorten": "\"Nor me.\"",
+          "tone": { "name": "Wry", "text": "\"No,\" he said. \"So that's two of us qualified.\"" },
+          "custom": { "request": "Let him offer some comfort", "text": "\"No,\" he said. \"But I've got steady arms, if you've got the head for it.\"" }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Get the tree on to the frame without breaking it", "setting": "The south wall, over several days", "people": ["Jo Pryce", "Dan Okafor"], "change": "They work as one", "targetWords": 500 },
+          { "goal": "Posy wants a real job", "setting": "The garden at lunchtime", "people": ["Posy Okafor", "Jo Pryce", "Dan Okafor"], "change": "Jo is drawn into his family", "targetWords": 500 },
+          { "goal": "Jo wants not to like him", "setting": "The potting shed in a storm", "people": ["Jo Pryce", "Dan Okafor"], "change": "She learns what losing would cost him, and they nearly kiss", "targetWords": 500 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "continuity", "severity": "serious", "quote": "Dan's daughter Posy was seven and lived with her mother in Cotter's Ash.", "contradicts": "Dan's daughter Posy is nine and lives with her mother in Cotter's Ash.", "problem": "The Book Bible has Posy at nine; this passage makes her seven.", "replacement": "Dan's daughter Posy was nine and lived with her mother in Cotter's Ash." },
+          { "type": "cliche", "severity": "serious", "quote": "It came away with a creak that sent a shiver down her spine.", "contradicts": "", "problem": "A stock physical reaction from someone who handles old wood for a living.", "replacement": "It came away with a small dry creak that she felt in her teeth." },
+          { "type": "repetition", "severity": "minor", "quote": "Posy gave this serious thought.", "contradicts": "", "problem": "The child is \"serious\" or \"grave\" twice in a few lines.", "replacement": "Posy thought about this." }
+        ]
+      },
+      "memory": {
+        "summary": "Over several days Jo and Dan build a timber and scaffold frame and move the Coulter pear off the wall on to it, learning to work without speaking. A limb starts to crack and Dan holds it while Jo binds it. Dan's daughter Posy visits and is appointed to the garden, to be paid in the first ripe Jargonelle. In a rainstorm Dan tells Jo that if he loses the post he will have to work away in Bridgwater. Jo, who has been picturing herself in the stable flat, wishes he were horrible. They come close to kissing.",
+        "newFacts": ["The Coulter pear now stands on a frame a hand's width off the south wall.", "If Dan loses the post he will work in Bridgwater from Monday to Friday.", "Posy has been promised the first ripe Jargonelle."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Posy Okafor", "note": "Has been given a job in the garden and takes it seriously." },
+          { "name": "Dan Okafor", "note": "Hums when work is going well." }
+        ],
+        "newPlaces": [],
+        "timeline": ["About a week later: the Coulter pear is on the frame"],
+        "threadsOpened": ["Whether Jo can bring herself to beat Dan"],
+        "threadsClosed": ["Whether the tree will survive being taken off the wall"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "They did not discuss September. They discussed spans, and knots, and whether a bowline was showing off.",
+          "rewrite": "September did not come up. Spans came up, and knots, and whether a bowline was showing off.",
+          "expand": "They did not discuss September, although it was there each morning in the lower light and the smell of the first windfalls. They discussed spans, and knots, and the price of larch, and at some length whether a bowline was showing off.",
+          "shorten": "They discussed knots, never September.",
+          "tone": { "name": "Funnier", "text": "September was not discussed. Bowlines were discussed, with a heat that bowlines have rarely earned." },
+          "custom": { "request": "Let the worry show", "text": "Neither of them said September. They talked very fast about spans and knots, as people do who are keeping a door shut." }
+        },
+        {
+          "passage": "She stood a little while longer among the pots before she followed him out.",
+          "rewrite": "It was some moments before she could make herself follow him out among the dripping leaves.",
+          "expand": "She stood a little while longer among the pots, with the smell of wet earth coming in at the open door and her own pulse still loud where the rain had been, before she tied back her hair and followed him out.",
+          "shorten": "After a moment she followed.",
+          "tone": { "name": "Cooler", "text": "She counted the pots, every one of them, twice, and then went out to do her job." },
+          "custom": { "request": "End on an object", "text": "On the nail where his jacket had hung there was only the nail. She looked at it for longer than it deserved, and went out." }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Get the buds set before the wood dries", "setting": "The east wall at dawn", "people": ["Jo Pryce", "Dan Okafor"], "change": "Twenty-four buds are set with his help", "targetWords": 500 },
+          { "goal": "Jo tries to take back her hand", "setting": "Beside the pots", "people": ["Jo Pryce", "Dan Okafor", "Philippa Garside"], "change": "Each must now write a case against the other", "targetWords": 450 },
+          { "goal": "Jo wants to write her page", "setting": "Alban's front room", "people": ["Jo Pryce", "Alban Tighe"], "change": "She decides to fight for the post", "targetWords": 550 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "He looked up, and for a moment time stood completely still.", "contradicts": "", "problem": "Time standing still is a worn line, and the interruption that follows does the work better.", "replacement": "He looked up." },
+          { "type": "style", "severity": "minor", "quote": "Chip budding is not a complicated thing to describe.", "contradicts": "", "problem": "A roundabout sentence to open an explanation.", "replacement": "Chip budding is easy enough to describe." },
+          { "type": "style", "severity": "minor", "quote": "His own thumb, rough as a biscuit, passed very carefully beside the cut.", "contradicts": "", "problem": "\"Very carefully\" tells what the movement could show.", "replacement": "His own thumb, rough as a biscuit, passed beside the cut without touching it." }
+        ]
+      },
+      "memory": {
+        "summary": "In early August Jo chip-buds the Coulter pear on to her pear stocks at dawn, with Dan cutting tape and shading the work. Twenty-four buds are set before the good wood runs out. Dan binds a cut on her thumb, copying her own method. Mrs Garside asks each of them for one page on what the post should be and why it should be theirs, due on Friday the twenty-first. Jo cannot write against him until Alban, who regrets thirteen wasted summers, tells her not to be nice with other people's trees. She starts again.",
+        "newFacts": ["Twenty-four buds from the Coulter pear have been set on pear stocks.", "Each candidate's page for the trustees is due on Friday the twenty-first of August."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Dan Okafor", "note": "Has learned Jo's way of taping by watching her." },
+          { "name": "Alban Tighe", "note": "Blames his own reluctance to push for the thirteen lost summers." }
+        ],
+        "newPlaces": [],
+        "timeline": ["Early August: twenty-four buds are set"],
+        "threadsOpened": ["What each of them will write to the trustees"],
+        "threadsClosed": [],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "The difficulty is in the word exactly.",
+          "rewrite": "All the trouble lives in that word, exactly.",
+          "expand": "The difficulty, which takes some years and a fair amount of one's own blood to appreciate, is all in the word exactly.",
+          "shorten": "Exactly is the hard part.",
+          "tone": { "name": "Lighter", "text": "People who say it is easy have usually not tried the word exactly." },
+          "custom": { "request": "Make it sound like her grandfather", "text": "\"Same size, same shape,\" her grandfather used to say, \"and nearly the same is a different thing altogether.\"" }
+        },
+        {
+          "passage": "\"Is it?\" He fished for a peach. \"Sounds like a woman wants a job in a bank. Where's the thirty stocks on your passenger seat?\"",
+          "rewrite": "\"That's you, is it?\" He went after a peach. \"I heard somebody after a post at a bank. I didn't hear anybody who drove thirty trees here on a front seat.\"",
+          "expand": "\"Is it?\" He chased a slice of peach round the tin with great patience before he caught it. \"Because it sounds to me like a woman wants a job in a bank, and a good bank, with carpets. Where's the thirty stocks on your passenger seat? Where's the thumbs?\"",
+          "shorten": "\"Is it? Where are your thirty trees?\"",
+          "tone": { "name": "Gentler", "text": "\"Is it, love?\" He set the spoon down. \"It's very tidy. Only I can't find the girl with the trees on her front seat.\"" },
+          "custom": { "request": "Make him grumpier", "text": "\"Rubbish,\" said Alban through a peach. \"Bank manager's rubbish. Where's your bloody trees? Thirty of them on the front seat and not one on the paper.\"" }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Jo only means to check his spelling", "setting": "The potting shed", "people": ["Jo Pryce", "Dan Okafor"], "change": "She finds that his page argues for her", "targetWords": 400 },
+          { "goal": "Make him withdraw the gift", "setting": "The open wall", "people": ["Jo Pryce", "Dan Okafor"], "change": "They say what each fears, and kiss", "targetWords": 600 },
+          { "goal": "Learn whether the buds have taken", "setting": "The east wall, the last morning of August", "people": ["Jo Pryce", "Dan Okafor", "Posy Okafor", "Alban Tighe", "Philippa Garside"], "change": "Seven have taken, and the trustees have decided early", "targetWords": 500 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "So that was what he thought of her. She had never been so angry in her whole life.", "contradicts": "", "problem": "Announcing the anger weakens what her reading and her hot ears already show.", "replacement": "So that was what he thought of her." },
+          { "type": "style", "severity": "minor", "quote": "where her tree used to lie", "contradicts": "", "problem": "A trained tree stands against a wall; it does not lie.", "replacement": "where her tree had stood" },
+          { "type": "cliche", "severity": "minor", "quote": "while her face grew hot and then her ears.", "contradicts": "", "problem": "A hot face is the usual sign; her ears alone are more particular.", "replacement": "until even her ears burned." }
+        ]
+      },
+      "memory": {
+        "summary": "Dan asks Jo to check the spelling of his page and she finds that it argues the Trust should keep her, since a mended wall looks after itself and a tree does not. Furious at being handed the post, she makes him face what his page leaves out. Each admits to having thought of the other while writing. They kiss, and he rewrites the page without showing her. On the last morning of August seven of the twenty-four buds have taken. Mrs Garside arrives with an opened letter: the trustees met the night before and did not wait.",
+        "newFacts": ["Seven of the twenty-four buds took.", "Dan rewrote his page to the trustees and Jo has not seen it.", "The trustees met on the evening of the thirtieth of August, earlier than planned."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Jo Pryce", "note": "Will not accept the post as a present." },
+          { "name": "Dan Okafor", "note": "Tried to give the post away because he could not argue against Jo having a home." }
+        ],
+        "newPlaces": [],
+        "timeline": ["The last day of August: the buds are tested and the trustees' decision arrives"],
+        "threadsOpened": ["What the trustees have decided"],
+        "threadsClosed": ["Whether any bud from the Coulter pear will take", "What each of them will write to the trustees", "Whether Jo can bring herself to beat Dan"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "He had spelled her surname correctly. He had spelled *propagation* correctly, and she was fairly sure he had had to look it up.",
+          "rewrite": "Her name was spelled right. So was *propagation*, which he had surely had to look up.",
+          "expand": "He had spelled her surname correctly, with its y. He had spelled *propagation* correctly, all four syllables of it, pressed out in the same deep capitals as the rest, and she was fairly sure that he had had to look it up, sitting at some table late at night with his phone and his thick careful thumb.",
+          "shorten": "He had even looked up *propagation*.",
+          "tone": { "name": "Angrier", "text": "He had spelled her surname correctly, the wretch. He had even gone and looked up *propagation*, to give her away properly." },
+          "custom": { "request": "Make it tender rather than sharp", "text": "Her name stood there, correct. Then *propagation*, correct too, the letters a little larger than their neighbours, as if he had copied them one at a time." }
+        },
+        {
+          "passage": "Dan's hand found the back of her neck. She leaned into it, and was wholly happy for nearly a minute.",
+          "rewrite": "His hand came to rest at the nape of her neck, and for almost a whole minute there was nothing she wanted.",
+          "expand": "Dan's hand, still smelling of lime, found the back of her neck. She leaned into it, with the child counting and the old man blowing his nose and the sun only just reaching the tops of the pots, and was wholly and stupidly happy for nearly a minute.",
+          "shorten": "His hand found her neck, and she was happy.",
+          "tone": { "name": "More foreboding", "text": "Dan's hand found the back of her neck. She leaned into it and made herself notice everything, as one does with what may not last." },
+          "custom": { "request": "Keep it from her side only", "text": "Something warm and rough settled at the back of her neck. She did not need to look. She leaned, and was happy, and for nearly a minute did not think of September at all." }
+        }
+      ]
+    }
+  ]
+}

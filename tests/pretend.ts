@@ -63,7 +63,7 @@ export class Pretend {
     rmSync(this.project, { recursive: true, force: true, maxRetries: 5 });
   }
 
-  run(script: "phase0" | "approve", args: string[]): Promise<{ code: number | null; out: string }> {
+  run(script: "phase0" | "approve" | "demo", args: string[]): Promise<{ code: number | null; out: string }> {
     const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/^(ANTHROPIC|BOOK_|AI_|HTTPS?_PROXY)/i.test(k)));
     env.ANTHROPIC_API_KEY = "fake-key";
     env.AI_MODE = "claude";

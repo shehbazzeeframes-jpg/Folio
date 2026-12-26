@@ -13,7 +13,8 @@
     "approve": "tsx scripts/approve.ts",
     "score": "tsx scripts/score.ts",
     "cost": "tsx scripts/cost.ts",
-    "samples": "tsx scripts/samples.ts"
+    "samples": "tsx scripts/samples.ts",
+    "demo": "tsx scripts/demo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",
