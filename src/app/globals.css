@@ -1,0 +1,3 @@
+/* The theme's own stylesheets are imported by src/astryx-themes.ts. */
+@import '@astryxdesign/core/reset.css';
+@import '@astryxdesign/core/astryx.css';

@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **1 (design foundation)**. Phase 0 approved on 2026-12-26. The Phase 1 plan (docs/PHASE_1_PLAN.md) is with the owner; nothing is built yet.
+Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) passed its tests and review and is merged into main; it waits for the owner's approval. Next: US-04 (sign in). Automatic checks and merge blocking are step 4.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,7 +8,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 75 | 0 | 0 | 0 | 8 | 0 | 0 | 18 | 101 |
+| 73 | 1 | 0 | 1 | 8 | 0 | 0 | 18 | 101 |
 
 ## Phase 0 review (2026-12-26)
 
@@ -42,7 +42,7 @@ Known limits: contradictions left open cannot be settled from the command line (
 |---|---|---|---|
 | DM-1 | demo approved | Real scripts run with keys present send nothing in demo mode; a source check keeps SDK use in one place (tests/demo.test.ts, tests/guard.test.ts). 92/92 tests. Command line only: no app yet. | 2026-12-24 |
 | DM-2 | demo approved | The romance, thriller and self-help sample books each play 5 chapters through the real pipeline with interview, blueprint, all 5 style samples, Book Bible, editor suggestions and rewrites; chapters stream with pauses and fail only when asked, then resume (tests/demobooks.test.ts, demoplayer.test.ts, demo-qa.test.ts). 187/187 tests. Command line only: no app yet. | 2026-12-26 |
-| DM-3 | not started |  | 2026-12-24 |
+| DM-3 | building | The label shows in demo mode on every page so far and not in claude mode, at 1440, 768 and 375 px, light and dark (tests/e2e/shell.e2e.ts, qa-engineer; docs/screenshots/setup/). The message about your own idea comes in Phase 2. | 2026-12-26 |
 | DM-7 | demo approved | AI_MODE=claude and a key in .env.local are enough (tests/demo.test.ts, pretend API). 92/92 tests. No real key tried. Command line only: no app yet. | 2026-12-24 |
 
 ## Phase 0
@@ -74,7 +74,7 @@ Known limits: contradictions left open cannot be settled from the command line (
 | US-05.3 | not started |  | 2026-12-24 |
 | US-05.4 | not started |  | 2026-12-24 |
 | US-05.5 | not started |  | 2026-12-24 |
-| US-25.1 | not started | No README. | 2026-12-24 |
+| US-25.1 | passed | Fresh copy at 96e4986 following only README.md: install, db:start, app, type check, 187/187 tests and 9/9 browser tests pass, and the database ports answer only this computer (qa-engineer). After the start script's safety fixes (ddd4dc8): type check, 187/187 and 9/9 pass, and start, status, stop, a forced failed start and Ctrl+C behaved as expected on this PC. **Not tested:** a clean computer (Docker, its port setting, images and data were already there), so no first download, first database setup or Docker install; other operating systems; closing the window during a start. | 2026-12-26 |
 | US-25.2 | not started | No .github/ and no remote repository. | 2026-12-24 |
 | US-25.3 | not started | No secret scanning. .env files are ignored by git. | 2026-12-24 |
 
