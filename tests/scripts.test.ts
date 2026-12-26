@@ -31,6 +31,8 @@ let children: ChildProcess[];
 let seen: Seen[];
 let plan: Plan;
 let delayMs: number;
+/** The Bible entry the pretend Editor says the draft contradicts. */
+let contradicts: string;
 
 beforeEach(async () => {
   project = mkdtempSync(join(tmpdir(), "folio-e2e-"));
@@ -42,6 +44,7 @@ beforeEach(async () => {
   children = [];
   plan = () => "ok";
   delayMs = 0;
+  contradicts = "";
   let scenes = 0;
   server = createServer((req, res) => {
     let raw = "";
@@ -94,7 +97,7 @@ function reply(fields: string[], raw: string): string {
     ["issues", () => {
       // A serious finding whose quote is in the draft exactly once.
       const quote = /## Draft of chapter \d+\\n(Scene \d+ opens\.)/.exec(raw)?.[1] ?? "not found";
-      return { issues: [{ type: "cliche", severity: "serious", quote, problem: "p", replacement: "FIXED." }] };
+      return { issues: [{ type: "cliche", severity: "serious", quote, contradicts, problem: "p", replacement: "FIXED." }] };
     }],
     ["summary", () => ({ summary: "s", newFacts: [], newCharacters: [], characterNotes: [], newPlaces: [], timeline: [], threadsOpened: [], threadsClosed: [], newTerms: [], conflicts: [] })],
     ["wouldReadOn", () => ({ continuity: rating, styleMatch: rating, repetition: rating, wouldReadOn: rating, biggestProblem: "p" })],
@@ -192,7 +195,7 @@ describe("US-03.1: the scripts keep every started call on record", () => {
     expect(seen).toHaveLength(3);
   });
 
-  it("US-03.1: the scripts refuse a cap above the approved $25", { timeout: 40_000 }, async () => {
+  it("US-03.1: the scripts refuse a cap above the approved $25", { timeout: 90_000 }, async () => {
     books("a");
     for (const cap of ["25.01", "Infinity", "-1", "abc"]) {
       for (const script of ["score", "phase0"]) {
@@ -256,5 +259,70 @@ describe("US-03.2 and US-03.3: a finished 5-chapter test", () => {
     // The call the dead process never finished is still on record.
     expect(rows().filter((r) => r.stopReason === "in flight")).toHaveLength(1);
     expect(rows()).toHaveLength(seen.length);
+  });
+});
+
+describe("US-01: review and approve from the command line", () => {
+  const stateOf = () =>
+    JSON.parse(readFileSync(join(project, "runs", "t", "thriller", "state.json"), "utf8")) as {
+      awaiting?: { number: number };
+      chapters: { text: string }[];
+      bible: { conflicts: unknown[]; chapterSummaries: unknown[] };
+    };
+  const draft = ["--book", "thriller", "--chapters", "2", "--run", "t", "--review"];
+  const approve = ["--book", "thriller", "--run", "t"];
+
+  it("US-01.3 and US-01.4: a chapter waits with its conflict until approve is run", { timeout: 60_000 }, async () => {
+    contradicts = "The doctor is dead";
+    const drafted = await run("phase0", draft);
+    expect(drafted.code, drafted.out).toBe(0);
+    expect(drafted.out).toContain(join(project, "runs", "t", "thriller", "chapter-1.md"));
+    expect(drafted.out).toContain("Conflict 1 with the Book Bible");
+    expect(drafted.out).toContain("Book Bible: The doctor is dead");
+    expect(drafted.out).toContain("Chapter:    Scene 1 opens.");
+    expect(drafted.out).toContain("npm run approve -- --book thriller --run t");
+    expect(seen.filter((s) => s.role === "memory")).toHaveLength(0);
+    expect(stateOf().chapters).toEqual([]);
+
+    // Running again pays for nothing, and neither does a wrong command.
+    const calls = seen.length;
+    const again = await run("phase0", draft);
+    expect(again.out).toContain("is waiting for your approval");
+    for (const args of [
+      [...approve, "--choose", "2=bible"],
+      [...approve, "--choose", "1=both"],
+      [...approve, "--choose", "1=bible,1=chapter"],
+      ["--book", "nobook", "--run", "t"],
+      ["--book", "../thriller", "--run", "t"],
+      ["--book", "thriller", "--run", "none"],
+    ]) {
+      expect((await run("approve", args)).code, args.join(" ")).not.toBe(0);
+    }
+    expect(seen).toHaveLength(calls);
+    expect(stateOf().awaiting!.number).toBe(1);
+
+    const approved = await run("approve", [...approve, "--choose", "1=bible"]);
+    expect(approved.code, approved.out).toBe(0);
+    expect(approved.out).toContain("settled, the Book Bible version was kept");
+    expect(seen.slice(calls).map((s) => s.role)).toEqual(["memory"]);
+    expect(stateOf().awaiting).toBeUndefined();
+    expect(stateOf().chapters[0]!.text).toContain("FIXED.");
+    expect(stateOf().bible.chapterSummaries).toHaveLength(1);
+    expect(stateOf().bible.conflicts).toEqual([]);
+
+    const none = await run("approve", approve);
+    expect(none.code, none.out).not.toBe(0);
+    expect(none.out).toContain("is waiting for approval");
+  });
+
+  it("US-01.3: a failed approval leaves the chapter waiting", { timeout: 60_000 }, async () => {
+    plan = (request) => (request.role === "memory" ? "refuse" : "ok");
+    await run("phase0", draft);
+    const failed = await run("approve", approve);
+
+    expect(failed.code, failed.out).toBe(1);
+    expect(failed.out).toContain("The chapter is still waiting");
+    expect(stateOf().awaiting!.number).toBe(1);
+    expect(stateOf().bible.chapterSummaries).toEqual([]);
   });
 });

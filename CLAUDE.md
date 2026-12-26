@@ -115,6 +115,7 @@ Risks or open questions:
 
 - `npm test`, `npm run typecheck`
 - `npm run phase0` writes the test books into `runs/` (billed; resumes from the last saved step) and ends with the cost report
+- `npm run approve -- --book <id>` approves the chapter `phase0 --review` left waiting (billed); `--choose "1=bible,2=chapter"` settles its conflicts
 - `npm run score` scores a run (billed)
 - `npm run samples` writes a sample for every genre and style (billed; `--list` is free; `--check <genre>` runs the blind style test)
 - `npm run cost -- --run <name>` shows what a run cost (free)

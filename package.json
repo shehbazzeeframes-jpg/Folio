@@ -10,6 +10,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "phase0": "tsx scripts/phase0.ts",
+    "approve": "tsx scripts/approve.ts",
     "score": "tsx scripts/score.ts",
     "cost": "tsx scripts/cost.ts",
     "samples": "tsx scripts/samples.ts"

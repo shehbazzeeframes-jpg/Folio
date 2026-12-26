@@ -5,7 +5,10 @@
  *   npm run phase0 -- --book romance --chapters 1   one book, one chapter
  *   npm run phase0 -- --book all --run second       a fresh run beside the first
  *   npm run phase0 -- --idea "..." --genre thriller --style minimal
+ *   npm run phase0 -- --book romance --review       stop after one chapter, for npm run approve
  *
+ * Without --review each chapter is approved as it is written, and conflicts stay open. A chapter
+ * that a --review run left waiting stays waiting until npm run approve.
  * Rerunning with the same --run resumes and does not pay again for finished work.
  * Ends with the cost report (also: npm run cost).
  */
@@ -17,7 +20,7 @@ import { listGenres, listStyles } from "../src/server/ai/loader.js";
 import { createLlm } from "../src/server/ai/provider.js";
 import { writeCostReport } from "../src/server/ai/report.js";
 import { PRODUCT_NAME } from "../src/config.js";
-import { fixture, openLedger, requireRealAi, RUNS } from "./common.js";
+import { chapterNotes, fixture, openLedger, requireRealAi, RUNS } from "./common.js";
 
 const BOOKS = ["romance", "thriller", "self-help"];
 /** Same plot as the thriller, told humorously: does style really work apart from genre? */
@@ -33,6 +36,7 @@ const { values } = parseArgs({
     words: { type: "string" },
     run: { type: "string", default: "phase0" },
     cap: { type: "string", default: "25" },
+    review: { type: "boolean", default: false },
   },
 });
 
@@ -61,7 +65,11 @@ function customise(input: BookInput): BookInput {
 
 async function run(input: BookInput): Promise<BookState> {
   const llm = createLlm(ledger, `${values.run}/${input.id}`);
-  return runBook(llm, input, join(runDir, input.id), (line) => console.log(`[${input.id}] ${line}`));
+  const log = (line: string) => console.log(`[${input.id}] ${line}`);
+  const state = await runBook(llm, input, join(runDir, input.id), log, { review: values.review });
+  if (state.awaiting) console.log(chapterNotes(values.run, input.id, state.awaiting, true));
+  else for (const chapter of state.chapters) console.log(chapterNotes(values.run, input.id, chapter, false));
+  return state;
 }
 
 async function runCross(source: BookState): Promise<BookState> {
