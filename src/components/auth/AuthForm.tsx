@@ -64,13 +64,35 @@ const SCREENS = {
 
 const IDLE: AuthState = { status: 'idle' };
 
+/** What the sign-in page says after an emailed link. */
+const NOTICES = {
+  confirmed: {
+    status: 'success',
+    title: 'Your email is confirmed',
+    description: 'Sign in to continue. If your password doesn\'t work, choose a new one with "Forgot your password?".',
+  },
+  expired: {
+    status: 'warning',
+    title: 'That link no longer works',
+    description:
+      "A link works once and only for a limited time. If you've already confirmed your account, sign in. If not, create your account again to get a new link. For a new password, ask for another reset link.",
+  },
+  unavailable: {
+    status: 'error',
+    title: "The database isn't running. Start it with npm run db:start.",
+    description: 'Then open the emailed link again.',
+  },
+} as const;
+
+export type LinkNotice = keyof typeof NOTICES;
+
 /** One of the four account forms, with its errors and, after an email is sent, "Check your email". */
 export function AuthForm({
   screen,
-  isLinkExpired = false,
+  notice,
 }: {
   screen: keyof typeof SCREENS;
-  isLinkExpired?: boolean;
+  notice?: LinkNotice | undefined;
 }) {
   const { action, heading, subtitle, button, hasEmail, password: passwordField, footer } = SCREENS[screen];
   const [state, formAction, isPending] = useActionState(action, IDLE);
@@ -134,13 +156,7 @@ export function AuthForm({
         </Text>
       </VStack>
       {error && !error.field ? <Banner status="error" title={error.message} /> : null}
-      {isLinkExpired && state.status !== 'error' ? (
-        <Banner
-          status="warning"
-          title="That link no longer works"
-          description="A link works once and only for a limited time. If you've already confirmed your account, sign in. If not, create your account again to get a new link. For a new password, ask for another reset link."
-        />
-      ) : null}
+      {notice && state.status !== 'error' ? <Banner {...NOTICES[notice]} /> : null}
       <form action={formAction} noValidate>
         <VStack gap={4}>
           <FormLayout defaultOptionality="required">

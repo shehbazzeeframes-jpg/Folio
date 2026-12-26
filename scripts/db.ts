@@ -113,16 +113,18 @@ async function probe(): Promise<void> {
   }
 }
 
+/** The CLI sends usage data unless told not to. */
+const QUIET = { ...process.env, DO_NOT_TRACK: "1", SUPABASE_TELEMETRY_DISABLED: "1" };
 const cli = fileURLToPath(new URL("../node_modules/supabase/dist/supabase.js", import.meta.url));
 const supabase = (args: string[]) =>
   spawnSync(process.execPath, [cli, ...args], {
     stdio: "inherit",
-    env: { ...process.env, DO_NOT_TRACK: "1", SUPABASE_TELEMETRY_DISABLED: "1" },
+    env: QUIET,
   }).status ?? 1;
 
 /** Notes the database's address and public key where the app looks for them (see src/server/db). */
 function writeAppSettings(): void {
-  const shown = spawnSync(process.execPath, [cli, "status", "-o", "env"], { encoding: "utf8" }).stdout ?? "";
+  const shown = spawnSync(process.execPath, [cli, "status", "-o", "env"], { encoding: "utf8", env: QUIET }).stdout ?? "";
   const value = (name: string) => shown.match(new RegExp(`^${name}="([^"]+)"`, "m"))?.[1];
   const url = value("API_URL");
   const key = value("ANON_KEY");

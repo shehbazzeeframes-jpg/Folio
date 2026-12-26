@@ -5,7 +5,7 @@
 // The words are the ones in docs/design/US-04.md section 7.
 import { type AuthError, isAuthRetryableFetchError, isAuthSessionMissingError } from '@supabase/supabase-js';
 import { redirect } from 'next/navigation';
-import { createClient } from '../db/client';
+import { createClient, createDetachedClient } from '../db/client';
 import { appUrl } from '../db/settings';
 import { canSetPassword, forgetRecovery, readSession } from './session';
 
@@ -20,7 +20,7 @@ type Fault = Pick<AuthState, 'message' | 'field'>;
 
 const BAD_EMAIL: Fault = { field: 'email', message: 'Enter an email address, like name@example.com.' };
 const SHORT_PASSWORD: Fault = { field: 'password', message: 'Use at least 8 characters.' };
-const LONG_PASSWORD: Fault = { field: 'password', message: 'Use at most 72 characters.' };
+const LONG_PASSWORD: Fault = { field: 'password', message: 'That password is too long. Use a shorter one.' };
 const WEAK_PASSWORD: Fault = { field: 'password', message: 'Choose a stronger password.' };
 const NO_MATCH: Fault = { message: "That email and password don't match a confirmed account." };
 const DATABASE_DOWN: Fault = { message: "The database isn't running. Start it with npm run db:start." };
@@ -69,7 +69,8 @@ export async function signUp(_prev: AuthState, form: FormData): Promise<AuthStat
   const fault = emailFault(email) ?? newPasswordFault(password);
   if (fault) return { status: 'error', email, ...fault };
 
-  const supabase = await createClient();
+  // Sets no cookie, so nothing in the answer depends on whether the account exists.
+  const supabase = createDetachedClient();
   if (!supabase) return { status: 'error', email, ...DATABASE_DOWN };
   const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: confirmUrl() } });
   if (error) {
@@ -113,7 +114,8 @@ export async function requestPasswordReset(_prev: AuthState, form: FormData): Pr
   const fault = emailFault(email);
   if (fault) return { status: 'error', email, ...fault };
 
-  const supabase = await createClient();
+  // As in signUp: no cookie.
+  const supabase = createDetachedClient();
   if (!supabase) return { status: 'error', email, ...DATABASE_DOWN };
   const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: confirmUrl() });
   if (error) {
