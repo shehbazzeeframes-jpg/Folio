@@ -17,7 +17,7 @@ npm.cmd install
 
 ## Start the database
 
-Open Docker Desktop, then:
+Open Docker Desktop. Once, in **Settings > Resources > Network**, set port binding to localhost only and apply. Without this, Docker opens the database to your whole network, and the start command refuses to run it. Then:
 
 ```powershell
 npm.cmd run db:start
