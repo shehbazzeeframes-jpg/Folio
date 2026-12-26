@@ -9,10 +9,9 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import type { Verdict } from "../src/server/ai/bible.js";
-import { approveChapter, loadState, type Chapter, type Choices } from "../src/server/ai/pipeline.js";
+import { approveChapter, loadState, type Chapter } from "../src/server/ai/pipeline.js";
 import { createLlm } from "../src/server/ai/provider.js";
-import { chapterNotes, fixture, openLedger, requireRealAi, RUNS } from "./common.js";
+import { chapterNotes, fixture, openLedger, parseChoices, requireRealAi, RUNS } from "./common.js";
 
 const { values } = parseArgs({
   options: {
@@ -26,17 +25,11 @@ const { values } = parseArgs({
 const { book, run } = values;
 if (!book || !/^[\w-]+$/.test(book)) throw new Error("--book must name a book in the run, such as --book thriller");
 if (!/^[\w-]+$/.test(run)) throw new Error("--run may only use letters, numbers, - and _");
+if (run.toLowerCase() === "demo") throw new Error('--run "demo" is kept for npm run demo: choose another name.');
 const cap = Number(values.cap);
 if (!(cap > 0 && cap <= 25)) throw new Error("--cap must be between 0 and 25 dollars, the approved ceiling.");
 
-const choices: Choices = {};
-for (const part of values.choose?.split(",") ?? []) {
-  const match = /^\s*([1-9]\d*)=(bible|chapter)\s*$/.exec(part);
-  if (!match || choices[Number(match[1])]) {
-    throw new Error('--choose takes each conflict number once with bible or chapter, such as --choose "1=bible,2=chapter"');
-  }
-  choices[Number(match[1])] = match[2] as Verdict;
-}
+const choices = parseChoices(values.choose);
 
 requireRealAi();
 const dir = join(RUNS, run, book);

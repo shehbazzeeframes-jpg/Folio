@@ -23,6 +23,8 @@ if (!(cap > 0 && cap <= 25)) throw new Error("--cap must be between 0 and 25 dol
 
 requireRealAi();
 const ledger = openLedger(cap);
+if (!/^[\w-]+$/.test(values.run)) throw new Error("--run may only use letters, numbers, - and _");
+if (values.run.toLowerCase() === "demo") throw new Error('--run "demo" is kept for npm run demo: choose another name.');
 const runDir = join(RUNS, values.run);
 const books = readdirSync(runDir, { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(join(runDir, d.name, "state.json")))

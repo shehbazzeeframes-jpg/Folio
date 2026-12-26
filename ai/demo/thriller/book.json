@@ -1,0 +1,421 @@
+{
+  "genre": "thriller",
+  "style": "cinematic",
+  "idea": "A water meter reader notices that a house signed off as empty, three days before demolition, is still using water, one short pull at a time.",
+  "wordsPerChapter": 1500,
+  "plannedChapters": 11,
+  "interview": [
+    {
+      "topic": "setting",
+      "question": "Where does this happen?",
+      "suggestions": [
+        "A riverside district being cleared for a flood barrier",
+        "A tower block waiting to be demolished",
+        "A valley village about to be flooded for a reservoir"
+      ],
+      "answer": "An old riverside district in an invented northern city, being cleared for a flood barrier."
+    },
+    {
+      "topic": "characters",
+      "question": "Who is your meter reader, and what counts against her?",
+      "suggestions": [
+        "She once raised a false alarm and nobody has forgotten it",
+        "She is weeks from redundancy and cannot afford trouble",
+        "She has a record of getting too involved in people's lives"
+      ],
+      "answer": "Forty-four, very good at the job, and once badly wrong: she had a door broken down and found nothing but rats."
+    },
+    {
+      "topic": "tone",
+      "question": "How dark and how violent should it be?",
+      "suggestions": [
+        "Tense and grounded, with very little violence on the page",
+        "Fast and physical, with real injuries",
+        "Slow dread, with the threat mostly unseen"
+      ],
+      "answer": "Tense and grounded. She is an ordinary person with a hook and a handheld, not a fighter."
+    },
+    {
+      "topic": "point-of-view",
+      "question": "How close should the reader be to her?",
+      "suggestions": [
+        "Third person, staying with her the whole time",
+        "Her in the first person",
+        "Alternating between her and the person she is looking for"
+      ],
+      "answer": "Third person, only her. The reader should know him only through what the pipes do."
+    },
+    {
+      "topic": "ending",
+      "question": "How should it end?",
+      "suggestions": [
+        "He is saved, but it costs her the job",
+        "He is saved and the fraud is exposed",
+        "An uncertain ending, with the truth only partly out"
+      ],
+      "answer": "He gets out alive and the barrier scandal comes out. It should cost her something real."
+    }
+  ],
+  "brief": {
+    "workingTitle": "Nine Litres",
+    "premise": "A water meter reader discovers that someone is being held in a house due for demolition on Friday, and can speak to him only through the pipes, while nobody will believe her because she has been wrong before.",
+    "reader": "Adults who like a grounded thriller with an ordinary, capable lead",
+    "pointOfView": "Third person, close on Tess",
+    "tense": "Past",
+    "tone": "Tense, visual and restrained",
+    "mustInclude": ["The meter data as her evidence", "A clock that ends at demolition", "A lead whose past mistake counts against her"],
+    "avoid": ["Lingering violence", "Usable detail about breaking in or tampering", "A lead who turns into an action hero"],
+    "otherIdeas": ["The pensioner moved from number 9 could be a witness, but that is left out unless wanted."]
+  },
+  "blueprint": {
+    "titleOptions": ["Nine Litres", "Signed Empty", "Cordwainer Row", "The Night Flow"],
+    "promise": "One woman, one pipe, and a house that everyone agrees is empty.",
+    "theme": "Being believed, and going on looking when you might be wrong",
+    "characters": [
+      {
+        "name": "Tess Arkwright",
+        "role": "Water meter reader, the viewpoint character",
+        "voice": "Plain and exact, talks in figures when she is nervous",
+        "look": "Company jacket, meter hook, pencil marks on her hands",
+        "goal": "Prove that someone is in number 17 before Friday",
+        "relationships": "Trained by Colin; allied with Anneke"
+      },
+      {
+        "name": "Colin Meeks",
+        "role": "Depot supervisor",
+        "voice": "Comfortable, calls people love, says things are nothing",
+        "look": "Tie tucked into his shirt, always eating",
+        "goal": "Keep his department out of trouble",
+        "relationships": "Taught Tess the job and has protected her before"
+      },
+      {
+        "name": "Gavin Rudd",
+        "role": "Clearance manager for Halloran Civil",
+        "voice": "Warm, chatty, helpful, never raises his voice",
+        "look": "Clean orange jacket, reading glasses pushed into grey hair",
+        "goal": "Get the core samples from Demir and have the Row down on Friday",
+        "relationships": "Holds Pavel's papers; on good terms with everyone"
+      },
+      {
+        "name": "Pavel",
+        "role": "Security guard on the Row, working long shifts",
+        "voice": "Careful, formal English, says please",
+        "look": "Young, broad, black fleece, red-rimmed eyes",
+        "goal": "Keep his job and his papers without doing harm",
+        "relationships": "Afraid of Rudd"
+      },
+      {
+        "name": "Anneke Demir",
+        "role": "Wife of the missing surveyor",
+        "voice": "Direct, tired, dry",
+        "look": "Tall, in a man's cardigan with the cuffs turned back",
+        "goal": "Know why her husband left",
+        "relationships": "Married to Yusuf; mother of Josephine, called Pip"
+      },
+      {
+        "name": "Yusuf Demir",
+        "role": "Structural surveyor, held in number 17",
+        "voice": "Known only through the pipes and through other people",
+        "look": "About fifty",
+        "goal": "Be found without giving up the samples",
+        "relationships": "Married to Anneke; calls his daughter Pip"
+      }
+    ],
+    "places": [
+      { "name": "Cordwainer Row", "description": "A half-cleared terrace in the Tallow Yards, marked with yellow spray paint, beside the river" },
+      { "name": "Kellmouth Water depot", "description": "Where Colin Meeks closes jobs" },
+      { "name": "The Kell", "description": "The river through Kellmouth, which the new barrier is meant to hold back" }
+    ],
+    "keyTopics": ["Night flow and what it reveals", "A barrier built short", "Who gets believed"],
+    "timeline": [
+      "27 February: Demir signs his last pile certificate",
+      "2 March: number 17 is signed off as empty",
+      "Friday, 6 a.m.: demolition of Cordwainer Row"
+    ],
+    "facts": [
+      "Number 17 Cordwainer Row was signed off as empty on 2 March.",
+      "Demolition of Cordwainer Row begins on Friday at 6 a.m.",
+      "The meter logger records flow minute by minute and can be read only from within a few metres of the meter cover.",
+      "Tess drives a white Kellmouth Water van with the fleet number 58 on both doors.",
+      "Tess is forty-four and has read meters for nineteen years.",
+      "Three years ago Tess wrongly reported that someone was living in a boarded shop on Albion Street."
+    ],
+    "glossary": [
+      { "term": "Logger", "meaning": "A small recorder clipped to a pipe that notes the flow minute by minute" },
+      { "term": "Stopcock", "meaning": "The tap in the pavement that shuts off the water to one house" },
+      { "term": "Chainage", "meaning": "Here, the numbering of piles along the barrier" }
+    ],
+    "chapters": [
+      { "number": 1, "title": "Nine Litres", "purpose": "Show the anomaly and why nobody will listen", "plan": "Tess reads number 17 and finds water used since it was signed empty. Colin closes it as a leak. She goes back at night and sees a tap opened.", "change": "She knows someone or something is running the water." },
+      { "number": 2, "title": "Signed Empty", "purpose": "Meet the opposition and find the first physical sign", "plan": "Tess checks the register, meets Rudd, finds new screws and a padlock and a frightened guard, then sees a counted pattern in the night flow.", "change": "It is a person, and she is going back." },
+      { "number": 3, "title": "Two O'Clock", "purpose": "Make contact", "plan": "Tess records fourteen, twenty-two and thirty-one. Pavel half admits there is a man inside. She answers through the stopcock and he replies. Rudd arrives.", "change": "He knows he has been heard, and Rudd suspects." },
+      { "number": 4, "title": "Pile Fourteen", "purpose": "Give him a name and a reason", "plan": "The numbers are barrier piles certified by Demir. His wife shows texts that are not from him. A test question proves it.", "change": "Whoever has his phone knows that Tess is with Anneke." },
+      { "number": 5, "title": "Main", "purpose": "Take away the official way out", "plan": "The police search number 17 and find nothing. Tess is suspended. At night her own company shuts off the water.", "change": "She has lost her job, the police and her only link to him." },
+      { "number": 6, "title": "Dry", "purpose": "The clock turns from days to the body", "plan": "Without water he has little time. Tess looks for another way to the house and another way to hear him.", "change": "She finds that the Row's cellars join." },
+      { "number": 7, "title": "Papers", "purpose": "Turn a frightened witness", "plan": "Tess finds where Pavel has been sent and offers him something better than silence.", "change": "Pavel agrees to speak, at a price to himself." },
+      { "number": 8, "title": "The Samples", "purpose": "Reveal what Rudd wants", "plan": "Anneke works out where the cores are from the child's drawing.", "change": "They hold what Rudd needs, and he knows it." },
+      { "number": 9, "title": "Colin", "purpose": "The old loyalty is tested", "plan": "Colin must choose between his pension and the girl he trained.", "change": "He gives Tess one thing only he can give." },
+      { "number": 10, "title": "Five Fifty", "purpose": "The confrontation", "plan": "With the machines warming up, Tess makes the whole street hear the house.", "change": "Demir is brought out alive." },
+      { "number": 11, "title": "Final Read", "purpose": "The cost and the result", "plan": "The barrier is opened to inquiry. Tess reads her last meter for the company.", "change": "She is believed, and no longer employed." }
+    ]
+  },
+  "styleSamples": {
+    "minimal": "Tess lifted the cover and put it on the path. She held the handheld near the pipe. It was two o'clock. The line on the screen was flat and then it was not. She counted each time it went up. She got to fourteen and it stopped. Then she counted twenty-two, and then thirty-one. She wrote the numbers on her hand with the pencil. Pavel came and stood by her. He said she would get him sacked. She asked who was in the house. He said nobody was in the house. She showed him her hand. He looked at it for some time. He said that he took a bag to the yard every day and that Mr Rudd took it in. She asked if the man was hurt. Pavel said he did not go in. Then he went back to the cabin, and she looked at the time.",
+    "lyrical": "Under her knees the old pipe woke, and knocked, and knocked again, and she bent over the lit screen with her coat drawn round it like someone sheltering a flame from the river wind. Each stroke rose clean and square out of the green line and sank again. She counted them as she had once counted her mother's breaths, afraid of the gap, more afraid of losing her place in it. Fourteen. A silence long enough to hear the Kell turning over in its bed. Twenty-two, and thirty-one. Somewhere in the dark of the house, behind board and steel and eight bright screws, a hand was opening a tap and closing it with all the patience it had left, sending its small exact message down into the earth to whoever might be listening there, and for weeks nobody had been.",
+    "conversational": "So it's four minutes to two and I'm kneeling in the road with my coat over my head like an idiot. I've told myself, one scruffy pull on that line and you go home. And then it starts. It isn't scruffy. It's on, off, on, off, neat as you like, and the pipe's giving a little knock under my knee every time. I'm counting out loud. Fourteen. It stops. Then twenty-two, then thirty-one, and I'm writing them on my hand with the meter pencil because I don't trust myself to remember my own name. Now, a leak can do all sorts of things. I've seen leaks that'd surprise you. What a leak can't do is get to fourteen, have a little rest, and start on twenty-two.",
+    "humorous": "At two o'clock the tap began to count. Tess had been braced for a leak, a timer or, given her history, a rat of unusual gifts, and had prepared remarks for each. It reached fourteen and paused. It reached twenty-two and paused. It reached thirty-one and stopped, leaving her face down in the road with three numbers and no idea what they were for. House numbers ran out at twenty-eight. Bus routes did not go that high. She wrote them on her hand, where they looked exactly like a shopping list kept by someone with a very dull life. \"You will get me sacked,\" said a voice above her. It was the guard, holding a torch he had not switched on, a man clearly committed to seeing as little as possible and already failing at it.",
+    "cinematic": "One fifty-nine. She tented her coat over the screen. The green line lay flat. Across the road a curtain lifted and fell. Two o'clock. The line stood up. Under her knee the pipe banged once. Down. Up. Bang. \"Three,\" she said into her collar. \"Four.\" The teeth marched across the screen, thin and even. A light came on in the security cabin. She did not look. Twelve. Thirteen. Fourteen. Nothing. The cabin door scraped. Boots on grit. Up. Down. The count began again. She tore the cap off the pencil with her teeth and wrote on the back of her hand, the point digging in. \"Get up,\" said Pavel behind her. \"Please.\" \"Twenty-two,\" said Tess. The pipe went on knocking. He stopped walking. For a while neither of them moved at all."
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Take a last read for the closing bill", "setting": "Cordwainer Row, Monday afternoon", "people": ["Tess Arkwright"], "change": "Number 17 has used water while empty", "targetWords": 500 },
+          { "goal": "Get Colin to act", "setting": "The depot office", "people": ["Tess Arkwright", "Colin Meeks"], "change": "The job is closed as a leak", "targetWords": 500 },
+          { "goal": "Prove to herself it is nothing", "setting": "Outside number 17 at night", "people": ["Tess Arkwright"], "change": "A tap is opened inside the empty house", "targetWords": 400 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "The line jumped, and a chill ran down her spine like ice water.", "contradicts": "", "problem": "A stock chill at the chapter's turn; the line jumping is enough.", "replacement": "The line jumped." },
+          { "type": "cliche", "severity": "minor", "quote": "Heat climbed her neck.", "contradicts": "", "problem": "A familiar blush; a small action would show the shame better.", "replacement": "She found something to look at on the floor." },
+          { "type": "repetition", "severity": "minor", "quote": "She stood on the pavement and listened and heard the generator,", "contradicts": "", "problem": "\"Listened and heard\" says the same thing twice.", "replacement": "She stood on the pavement and made out the generator," }
+        ]
+      },
+      "memory": {
+        "summary": "On Monday Tess Arkwright takes a closing read on Cordwainer Row and finds that number 17, signed empty on 2 March, has used two thousand litres since. She downloads the meter logger. Her supervisor Colin Meeks, reminding her of her false alarm on Albion Street, closes the job as a leak, although a capped supply cannot run. Halloran Civil will demolish the Row on Friday. That night Tess goes back, watches the live flow, and sees a tap inside the dark house opened and shut.",
+        "newFacts": ["Number 17 has used two thousand litres since its last read.", "Halloran Civil own the Row behind the hoarding.", "Colin has closed the job on number 17 as a leak."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Tess Arkwright", "note": "Has a written warning on file from the Albion Street false alarm." },
+          { "name": "Colin Meeks", "note": "Trained Tess and has twice stood between her and the district manager." }
+        ],
+        "newPlaces": [],
+        "timeline": ["Monday: Tess finds the flow at number 17"],
+        "threadsOpened": ["Who or what is running the water in number 17"],
+        "threadsClosed": [],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "Behind it a pile driver struck, waited, struck, and every blow came up through the soles of her boots.",
+          "rewrite": "Past it a pile driver was at work, and she felt each blow arrive through her boots before the next one was ready.",
+          "expand": "Behind it, out of sight, a pile driver struck, waited, gathered itself and struck again, shaking the loose glass in the empty frames, and every blow came up through the wet flags and the soles of her boots and into her teeth.",
+          "shorten": "Behind it a pile driver shook the ground.",
+          "tone": { "name": "More menacing", "text": "Behind it something heavy rose, hung and came down, again and again, and the street flinched under her boots each time." },
+          "custom": { "request": "Make it something she hears as a reader of meters", "text": "Behind it a pile driver struck at even intervals, and she caught herself timing it, one every six seconds, as she would time a drip." }
+        },
+        {
+          "passage": "\"A washer doesn't sleep.\"",
+          "rewrite": "\"Leaks don't take nights off.\"",
+          "expand": "\"A washer doesn't sleep, Colin. A washer doesn't stop for six hours and then decide it fancies nine litres.\"",
+          "shorten": "\"Washers don't sleep.\"",
+          "tone": { "name": "Drier", "text": "\"It's a very disciplined washer, then. It keeps hours.\"" },
+          "custom": { "request": "Make her less certain", "text": "\"Would a washer do that? Stop, and start? I don't think it would.\"" }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "See who signed the house empty", "setting": "Halloran's site office, Tuesday morning", "people": ["Tess Arkwright", "Gavin Rudd"], "change": "Rudd knows she is asking and already knows about Colin", "targetWords": 500 },
+          { "goal": "Look at the back of number 17", "setting": "The alley behind the Row", "people": ["Tess Arkwright", "Pavel"], "change": "The door is newly padlocked and guarded", "targetWords": 450 },
+          { "goal": "Make herself let it go", "setting": "Tess's kitchen and bedroom", "people": ["Tess Arkwright"], "change": "She sees that the night flow is counted", "targetWords": 550 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "in it heard only her own heart, pounding fit to burst.", "contradicts": "", "problem": "A pounding heart is the stock answer to a tense silence.", "replacement": "in it heard nothing at all." },
+          { "type": "cliche", "severity": "minor", "quote": "A muscle worked in his cheek.", "contradicts": "", "problem": "A stock sign of strain.", "replacement": "He wiped his mouth." },
+          { "type": "style", "severity": "minor", "quote": "That was the trouble. Each thing had a dull explanation.", "contradicts": "", "problem": "Two flat sentences where one moves faster.", "replacement": "Each thing had a dull explanation, and that was the trouble." }
+        ]
+      },
+      "memory": {
+        "summary": "On Tuesday Tess reads the clearance register, which shows number 17 inspected and signed by Gavin Rudd. Rudd is friendly, says copper thieves may be to blame, and already knows Colin's name. Behind the house Tess finds a new, padlocked back door, and a guard, Pavel, who asks her please to leave and is carrying food. Colin warns her off by text. At home she finds that the water at about two in the morning runs in even, counted pulses, and leaves at twenty-five past one to see it live.",
+        "newFacts": ["Gavin Rudd signed number 17 as inspected and empty.", "The back door of number 17 is new and padlocked.", "The night flow comes in even, counted pulses at about two o'clock."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Gavin Rudd", "note": "Knows that Colin Meeks is Tess's supervisor." },
+          { "name": "Pavel", "note": "Guards the back of number 17 and carries a bag of food there." }
+        ],
+        "newPlaces": [],
+        "timeline": ["Tuesday: Tess meets Rudd and finds the padlock"],
+        "threadsOpened": ["What Pavel knows", "What the counted pulses mean"],
+        "threadsClosed": [],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "He had a clean orange jacket, reading glasses pushed up into grey hair, and a mug that said World's Okayest Grandad. He smiled with his whole face.",
+          "rewrite": "Orange jacket straight from the packet, glasses parked in his grey hair, a mug announcing World's Okayest Grandad. All of him smiled.",
+          "expand": "He had an orange jacket without a mark on it, reading glasses pushed up into thick grey hair, a pencil behind one ear and a chipped mug that said World's Okayest Grandad, and when he saw her he smiled with his whole face, eyes and ears and all.",
+          "shorten": "He was grey, clean and smiling, with a grandad's mug.",
+          "tone": { "name": "Uneasy", "text": "His jacket was too clean. His glasses sat in his grey hair, his mug said World's Okayest Grandad, and his smile arrived all at once and stayed." },
+          "custom": { "request": "Show how likeable he is", "text": "He looked like somebody's favourite uncle: a tidy jacket, glasses lost in his hair, a joke mug from a grandchild, and a smile that made her want to smile back." }
+        },
+        {
+          "passage": "No washer in the world could count.",
+          "rewrite": "Washers did not count.",
+          "expand": "There was no washer, valve or perished joint in the whole of Kellmouth that could count.",
+          "shorten": "Washers can't count.",
+          "tone": { "name": "Wry", "text": "That was a remarkably numerate washer." },
+          "custom": { "request": "Turn it into her saying it aloud", "text": "\"Explain that, Colin,\" she said to the empty bedroom. \"Explain a washer that counts.\"" }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "See the pattern live", "setting": "Outside number 17 at two in the morning", "people": ["Tess Arkwright"], "change": "She records three numbers", "targetWords": 500 },
+          { "goal": "Make Pavel admit it", "setting": "The pavement", "people": ["Tess Arkwright", "Pavel"], "change": "He half admits a man is inside and that Rudd is coming", "targetWords": 450 },
+          { "goal": "Find out whether the person can hear her", "setting": "At the stopcock", "people": ["Tess Arkwright", "Gavin Rudd"], "change": "He answers, and Rudd arrives", "targetWords": 550 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "continuity", "severity": "serious", "quote": "Tess drove a green Kellmouth Water van with the fleet number 58 on both doors.", "contradicts": "Tess drives a white Kellmouth Water van with the fleet number 58 on both doors.", "problem": "The Book Bible has her van white; here it is green.", "replacement": "Tess drove a white Kellmouth Water van with the fleet number 58 on both doors." },
+          { "type": "cliche", "severity": "serious", "quote": "The line went flat and stayed flat, and time itself seemed to stand still.", "contradicts": "", "problem": "Time standing still is worn, and the flat line already shows the wait.", "replacement": "The line went flat and stayed flat." },
+          { "type": "style", "severity": "minor", "quote": "The screen was far too bright.", "contradicts": "", "problem": "A flat statement in a passage built on things seen.", "replacement": "The screen lit half the pavement." }
+        ]
+      },
+      "memory": {
+        "summary": "At two in the morning Tess records the pipe counting fourteen, twenty-two and thirty-one, and repeating. Pavel finds her and, frightened for his papers, admits that he brings a bag of food every day which Rudd takes in, and that Rudd checks at half past two. Tess closes and opens the stopcock three times and the person inside answers three, then two, then his numbers again. Headlights arrive. She hides in the doorway of number 19 as Rudd comes whistling to the front door of 17.",
+        "newFacts": ["The counted numbers are fourteen, twenty-two and thirty-one.", "Rudd takes food into number 17 and checks it at about half past two.", "The company holds Pavel's papers."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Pavel", "note": "Has never gone into the house and says he cannot lie well." },
+          { "name": "Tess Arkwright", "note": "Has made contact with the person in number 17 through the stopcock." }
+        ],
+        "newPlaces": [],
+        "timeline": ["Wednesday, 2 a.m.: the man in number 17 answers"],
+        "threadsOpened": ["Who the man in number 17 is", "Whether Rudd knows she was there"],
+        "threadsClosed": ["Who or what is running the water in number 17"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "Tess put her forehead on the wet stone. Her throat hurt.",
+          "rewrite": "She laid her forehead on the wet flag. Something in her throat ached.",
+          "expand": "Tess lowered her forehead until it rested on the wet stone, cold and gritty, and kept it there while the pipe went quiet under her. Her throat hurt too much to swallow.",
+          "shorten": "She put her forehead down.",
+          "tone": { "name": "Fiercer", "text": "Tess ground her forehead into the stone until it hurt. Not mad, then. Not this time." },
+          "custom": { "request": "Bring back Albion Street", "text": "Tess put her forehead on the stone. No rats this time. Her throat hurt with it." }
+        },
+        {
+          "passage": "A car door. Shoes on grit, unhurried. Someone was whistling, very softly, between his teeth.",
+          "rewrite": "A door thumped. Slow shoes crossed the grit, and with them came a thin whistling through the teeth.",
+          "expand": "The engine ticked and stopped. A car door opened and was pushed quietly shut. Shoes came over the grit, unhurried, pausing and coming on, and someone was whistling to himself, very softly, between his teeth.",
+          "shorten": "A car door. Shoes. Soft whistling.",
+          "tone": { "name": "Colder", "text": "A door shut without a slam. Even steps. A tune with no notes in it, hissed between teeth." },
+          "custom": { "request": "Let her recognise him early", "text": "A car door. Shoes on grit. Then the whistling, soft and cheerful, and she knew it for Rudd before she knew how." }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Find out what the numbers are", "setting": "The civic library, Wednesday morning", "people": ["Tess Arkwright"], "change": "They are piles certified by Demir, who is said to be abroad", "targetWords": 450 },
+          { "goal": "Get Anneke to listen", "setting": "The Demirs' kitchen", "people": ["Tess Arkwright", "Anneke Demir"], "change": "Anneke sees that the texts are not his", "targetWords": 550 },
+          { "goal": "Prove it", "setting": "The same kitchen", "people": ["Tess Arkwright", "Anneke Demir", "Gavin Rudd"], "change": "The test works, and Rudd is outside", "targetWords": 450 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "They watched it in deafening silence.", "contradicts": "", "problem": "A stock phrase, and the kettle is ticking in the next sentence.", "replacement": "They watched it." },
+          { "type": "cliche", "severity": "minor", "quote": "The colour had gone from her lips.", "contradicts": "", "problem": "A stock sign of shock.", "replacement": "Her lips stayed a little apart." },
+          { "type": "style", "severity": "minor", "quote": "Anneke was watching Tess now, very closely.", "contradicts": "", "problem": "\"Very closely\" adds little.", "replacement": "Anneke had not taken her eyes off Tess." }
+        ]
+      },
+      "memory": {
+        "summary": "At the library Tess learns that fourteen, twenty-two and thirty-one are barrier piles certified by a surveyor, Y. Demir, who stopped signing on 27 February and is said to be in Rotterdam. His wife Anneke shows texts that call their daughter Josephine, although he always calls her Pip, and says he had core samples showing piles short of the rock. She sends a question about the child's rabbit. The reply is wrong, asks who she has had round, and Tess sees Rudd watching from a car.",
+        "newFacts": ["Yusuf Demir certified piles fourteen, twenty-two and thirty-one.", "Demir had core samples showing that some piles stop four metres short.", "The texts from Demir's phone are not written by him."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Anneke Demir", "note": "Has believed since April that her husband left her." },
+          { "name": "Gavin Rudd", "note": "Followed Tess to the Demirs' house and let her see him." }
+        ],
+        "newPlaces": [],
+        "timeline": ["Wednesday morning: Tess and Anneke prove the texts are false"],
+        "threadsOpened": ["Where the core samples are"],
+        "threadsClosed": ["What the counted pulses mean", "Who the man in number 17 is", "Whether Rudd knows she was there"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "No citizen had. The top sheet was furred with dust.",
+          "rewrite": "Nobody had bothered. Dust lay on the top sheet like felt.",
+          "expand": "As far as anyone could tell, no citizen ever had. The top sheet was furred with dust, and a dead moth lay in the bottom corner of the frame.",
+          "shorten": "No one had.",
+          "tone": { "name": "Wry", "text": "The citizens had borne this opportunity with great restraint. The dust was thick." },
+          "custom": { "request": "Make her the first", "text": "Tess was the first. Her sleeve left a clean stripe through the dust on the top sheet." }
+        },
+        {
+          "passage": "A second message slid up under the first.",
+          "rewrite": "Then another arrived beneath it.",
+          "expand": "The screen had not yet dimmed when a second message slid up under the first and sat there, short and bright.",
+          "shorten": "Another followed.",
+          "tone": { "name": "More dread", "text": "The phone was not finished with them. Something else crawled up under the first." },
+          "custom": { "request": "Use the sound of it", "text": "The phone buzzed once more against the table." }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Get the police to act", "setting": "Quay Street police station", "people": ["Tess Arkwright", "Anneke Demir"], "change": "The police have warned Rudd", "targetWords": 450 },
+          { "goal": "Get the freezer moved", "setting": "The back yard of number 17", "people": ["Tess Arkwright", "Gavin Rudd"], "change": "The search finds nothing and Rudd threatens her", "targetWords": 450 },
+          { "goal": "Keep him company until help can be found", "setting": "The Row and Cordwainer Hill at night", "people": ["Tess Arkwright"], "change": "Her own company cuts off the water", "targetWords": 500 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          { "type": "cliche", "severity": "serious", "quote": "and she knew at once with a sinking heart the note of that engine", "contradicts": "", "problem": "The sinking heart tells the reader what to feel a line before the reason arrives.", "replacement": "and she knew the note of that engine" },
+          { "type": "style", "severity": "minor", "quote": "and his voice had changed. It had turned gentle.", "contradicts": "", "problem": "The first sentence only announces the second.", "replacement": "and his voice had turned gentle." },
+          { "type": "style", "severity": "minor", "quote": "He was not a careless man, and she watched him become less comfortable line by line,", "contradicts": "", "problem": "\"Become less comfortable\" is woolly and hard to picture.", "replacement": "He was not a careless man, and she watched his biro slow line by line," }
+        ]
+      },
+      "memory": {
+        "summary": "Tess and Anneke report to Quay Street police, who check with the site and are shown a resignation letter, a ferry booking and a photograph. Rudd invites them to look. A chest freezer stands on new chipboard in the kitchen, and the constable is called away before it is moved. Rudd threatens Tess. Her handheld is suspended, but an old one still reads loggers, and that night she hears weak, ragged pulses. Then a company van shuts the main on Colin's authority.",
+        "newFacts": ["The police searched number 17 and did not move the freezer.", "Kellmouth Water has suspended Tess.", "Tess still has an old handheld that can read a logger.", "The water to all of Cordwainer Row was shut off early on Thursday."],
+        "newCharacters": [],
+        "characterNotes": [
+          { "name": "Colin Meeks", "note": "Authorised the shut-off of the Row, and also asked whether Tess was all right." },
+          { "name": "Tess Arkwright", "note": "Is suspended and has no official help." }
+        ],
+        "newPlaces": [],
+        "timeline": ["Thursday, 12.50 a.m.: the water to Cordwainer Row is shut off"],
+        "threadsOpened": ["How to reach Demir before Friday without the water"],
+        "threadsClosed": [],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "Rudd waited until the car had gone. He screwed the board back, one screw after another, not hurrying.",
+          "rewrite": "Only when the car was out of sight did Rudd start putting the board back, taking his time over every screw.",
+          "expand": "Rudd stood with his hand raised until the car had turned the corner and gone. Then he fitted the board back into its frame and drove the screws home one after another, not hurrying, humming a little.",
+          "shorten": "Once the car left, he screwed the board back.",
+          "tone": { "name": "More threatening", "text": "Rudd waited for the sound of the car to die. Then he shut the house up again, screw by screw, and let her watch every one." },
+          "custom": { "request": "Show what she notices", "text": "Rudd waited until the car had gone. She counted as he drove the screws back. Eight. He did not miss one." }
+        },
+        {
+          "passage": "She ran. She was forty-four and ran badly.",
+          "rewrite": "She ran, badly, with all of her forty-four years.",
+          "expand": "She ran. She was forty-four, in work boots, on a hill, and she ran badly, with her mouth open and the old handheld banging against her hip.",
+          "shorten": "She ran badly.",
+          "tone": { "name": "Desperate", "text": "She ran. Too slow. Forty-four, and her legs would not, and she made them." },
+          "custom": { "request": "Add a dry note", "text": "She ran, in the manner of a woman of forty-four who reads meters at a walking pace for a living." }
+        }
+      ]
+    }
+  ]
+}

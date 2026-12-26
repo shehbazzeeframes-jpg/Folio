@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url";
 import { parseEnv } from "node:util";
 import { Ledger } from "../src/server/ai/ledger.js";
 import { aiMode } from "../src/server/ai/mode.js";
-import { chapterFile, type BookInput, type Chapter } from "../src/server/ai/pipeline.js";
+import type { Verdict } from "../src/server/ai/bible.js";
+import { chapterFile, type BookInput, type Chapter, type Choices } from "../src/server/ai/pipeline.js";
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 export const RUNS = join(ROOT, "runs");
@@ -41,8 +42,27 @@ export function fixture(id: string): BookInput {
   return JSON.parse(readFileSync(join(ROOT, "fixtures", `${id}.json`), "utf8")) as BookInput;
 }
 
+/** Reads --choose "1=bible,2=chapter". */
+export function parseChoices(value: string | undefined): Choices {
+  const choices: Choices = {};
+  for (const part of value?.split(",") ?? []) {
+    const match = /^\s*([1-9]\d*)=(bible|chapter)\s*$/.exec(part);
+    if (!match || choices[Number(match[1])]) {
+      throw new Error('--choose takes each conflict number once with bible or chapter, such as --choose "1=bible,2=chapter"');
+    }
+    choices[Number(match[1])] = match[2] as Verdict;
+  }
+  return choices;
+}
+
 /** What the author needs to know about a chapter, waiting for approval or approved. */
-export function chapterNotes(run: string, book: string, chapter: Chapter, waiting: boolean): string {
+export function chapterNotes(
+  run: string,
+  book: string,
+  chapter: Chapter,
+  waiting: boolean,
+  approveWith = `npm run approve -- --book ${book} --run ${run}`,
+): string {
   const lines = [
     `[${book}] Chapter ${chapter.number}, "${chapter.title}", ${waiting ? "is waiting for your approval" : "is approved"}.`,
     `  Read it: ${chapterFile(join(RUNS, run, book), chapter.number)}${waiting ? " (editing this file changes nothing yet)" : ""}`,
@@ -79,7 +99,7 @@ export function chapterNotes(run: string, book: string, chapter: Chapter, waitin
   }
 
   if (waiting) {
-    lines.push("  To approve it (a conflict you do not choose stays open):", `    npm run approve -- --book ${book} --run ${run}`);
+    lines.push("  To approve it (a conflict you do not choose stays open):", `    ${approveWith}`);
     if (chapter.conflicts.length) {
       lines.push('  To settle conflicts as you approve, add --choose with each number and bible or chapter, such as --choose "1=chapter".');
     }

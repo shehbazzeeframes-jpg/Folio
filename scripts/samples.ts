@@ -30,6 +30,7 @@ const { values } = parseArgs({
 });
 
 if (!/^[\w-]+$/.test(values.run)) throw new Error("--run may only use letters, numbers, - and _");
+if (values.run.toLowerCase() === "demo") throw new Error('--run "demo" is kept for npm run demo: choose another name.');
 const cap = Number(values.cap);
 if (!(cap > 0 && cap <= 25)) throw new Error("--cap must be between 0 and 25 dollars, the approved ceiling.");
 

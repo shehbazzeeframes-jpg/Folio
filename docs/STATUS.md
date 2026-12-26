@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-01 approved by the owner on 2026-12-26. Building DM-2 (sample books).
+Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-01 approved. DM-2 merged; waiting for the owner's approval. Then the Phase 0 review.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,14 +8,14 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 76 | 0 | 0 | 0 | 7 | 0 | 0 | 18 | 101 |
+| 75 | 0 | 0 | 1 | 7 | 0 | 0 | 18 | 101 |
 
 ## Demo mode (owner amendment)
 
 | ID | Status | Evidence | Date |
 |---|---|---|---|
 | DM-1 | demo approved | Real scripts run with keys present send nothing in demo mode; a source check keeps SDK use in one place (tests/demo.test.ts, tests/guard.test.ts). 92/92 tests. Command line only: no app yet. | 2026-12-24 |
-| DM-2 | not started |  | 2026-12-24 |
+| DM-2 | passed | The romance, thriller and self-help sample books each play 5 chapters through the real pipeline with interview, blueprint, all 5 style samples, Book Bible, editor suggestions and rewrites; chapters stream with pauses and fail only when asked, then resume (tests/demobooks.test.ts, demoplayer.test.ts, demo-qa.test.ts). 187/187 tests. Command line only: no app yet. | 2026-12-26 |
 | DM-3 | not started |  | 2026-12-24 |
 | DM-7 | demo approved | AI_MODE=claude and a key in .env.local are enough (tests/demo.test.ts, pretend API). 92/92 tests. No real key tried. Command line only: no app yet. | 2026-12-24 |
 

@@ -1,0 +1,489 @@
+{
+  "genre": "self-help",
+  "style": "conversational",
+  "idea": "A short, practical book for adults who have moved, changed jobs or just looked up and found they have nobody to ring. How to make friends by going back to the same place until faces turn into people, without having to become the life of the party.",
+  "wordsPerChapter": 1500,
+  "plannedChapters": 10,
+  "interview": [
+    {
+      "topic": "reader",
+      "question": "Who is holding this book, and what has happened to them?",
+      "suggestions": ["Someone who has just moved to a new town", "Someone whose old group drifted apart", "Someone quiet who has never found it easy", "Someone newly single or newly retired"],
+      "answer": "Adults who have plenty of contacts and nobody to ring on a Sunday. Lots of them moved, or their old group drifted. Quiet ones especially."
+    },
+    {
+      "topic": "tone",
+      "question": "How should it sound when you talk to them?",
+      "suggestions": ["A friend at the kitchen table", "A brisk coach", "Calm and thoughtful", "Funny first, useful second"],
+      "answer": "A friend at the kitchen table. Warm, a bit funny, and no pep talks."
+    },
+    {
+      "topic": "length",
+      "question": "How much should a reader get through in one sitting?",
+      "suggestions": ["A chapter on a lunch break", "A long, unhurried chapter", "Very short chapters, one idea each"],
+      "answer": "A chapter on a lunch break, with one thing to do that week at the end of it."
+    },
+    {
+      "topic": "ending",
+      "question": "Where should the reader be when they close the book?",
+      "suggestions": ["Seeing one or two people regularly", "Part of a group that expects them", "Confident enough to start something themselves", "Clear about what to try next"],
+      "answer": "Seeing one or two people they actually like, or at least a fair way into a plan that could get them there."
+    },
+    {
+      "topic": "other",
+      "question": "Is there anything the book should stay away from?",
+      "suggestions": ["Advice that amounts to being more outgoing", "Personality types and quizzes", "Treating apps as the answer", "Making loneliness sound like a failing"],
+      "answer": "Please don't tell anyone to just put themselves out there. No personality types either, and nothing that makes the reader feel it's their fault."
+    }
+  ],
+  "brief": {
+    "workingTitle": "Same Time Next Week",
+    "premise": "Adult friendship mostly grows from seeing the same people again, so a lonely reader can start by arranging the again, then learn names, make small invitations and ride out the silences.",
+    "reader": "Adults with plenty of contacts and nobody to ring, especially quieter ones who have moved or drifted from an old group",
+    "pointOfView": "Second person, with the author speaking as I",
+    "tense": "Present",
+    "tone": "Warm, practical and a little funny, like a friend at the kitchen table",
+    "mustInclude": ["One thing to do at the end of every chapter", "An invented running example, clearly presented as an example", "Honesty about how slow it is and when to get other help"],
+    "avoid": ["Telling the reader to just put themselves out there", "Personality types", "Studies or statistics", "Any suggestion that being lonely is the reader's fault"],
+    "otherIdeas": ["A closing chapter on starting your own regular gathering when no suitable one exists", "A one-page version of all the weekly exercises to print"]
+  },
+  "blueprint": {
+    "titleOptions": ["Same Time Next Week", "Familiar Faces", "Somebody to Ring", "The Regulars' Guide to Friendship"],
+    "promise": "By the end you'll have a regular place where people expect you, a few names you know well, and a calm way of inviting people and coping when they don't answer.",
+    "theme": "Friendship is built out of small repeated things that anyone can do",
+    "characters": [],
+    "places": [
+      { "name": "The community garden", "description": "The invented newcomer's Saturday morning group, a short walk from home, with a tool shed, a bench and a tin of instant coffee" }
+    ],
+    "keyTopics": ["Repetition as the start of friendship", "Choosing an anchor", "Names and small talk", "Small invitations", "Silence, cancellations and keeping in touch", "Deeper conversation", "Old friends", "Being good to have around"],
+    "timeline": ["Week one: find the repeats already in your week", "Weeks two to seven: six visits to one anchor", "After that: names, a first small ask and keeping in touch"],
+    "facts": [
+      "An anchor gets at least six visits before the reader decides whether to keep it.",
+      "An anchor is tested with three questions: does it repeat often enough, is it largely the same people, and is there slack to talk.",
+      "A small ask takes under an hour, costs little or nothing and is easy to turn down.",
+      "After two invitations get a no or no reply, with no other time offered, the reader stops asking and stays friendly.",
+      "The running example is an invented newcomer who joins a community garden on Saturday mornings, where Dot runs the tool shed and Ravi grows chillies."
+    ],
+    "glossary": [
+      { "term": "Anchor", "meaning": "A regular activity that puts you with largely the same people each time" },
+      { "term": "Small ask", "meaning": "A short, cheap invitation that is easy to turn down" }
+    ],
+    "chapters": [
+      { "number": 1, "title": "Nobody to Tell", "purpose": "Show why adult friendship stalls and give the book's central idea", "plan": "A Sunday with good news and nobody to ring, why the supply of repeated company stopped, the newcomer example, and an audit of the reader's week.", "change": "The reader stops blaming their personality and knows where their week repeats" },
+      { "number": 2, "title": "Pick Somewhere That Comes Round Again", "purpose": "Help the reader choose one anchor and stick with it", "plan": "Three questions for testing an anchor, choosing something you can keep up, and the promise of six visits.", "change": "The reader has one anchor and six dates in the diary" },
+      { "number": 3, "title": "From a Face to a Name", "purpose": "Turn familiar faces into acquaintances", "plan": "Remembering names, using small talk and follow-up questions, and coping with flat days.", "change": "The reader knows two names and something about each" },
+      { "number": 4, "title": "The Small Ask", "purpose": "Take one friendship outside the anchor", "plan": "What makes an invitation small, how to word it, how to read the answer and get through a first coffee.", "change": "The reader has made one invitation" },
+      { "number": 5, "title": "When It Goes Quiet", "purpose": "Keep going through silence and cancellations", "plan": "Treating silence as nothing, the two-ask rule, a short list of names and messages that need no reply.", "change": "The reader has a calm way to follow up and more than one person to follow up with" },
+      { "number": 6, "title": "Come Round, It's Only Soup", "purpose": "Make having people at home manageable", "plan": "Low-effort ways of hosting, and what to do about the state of the bathroom.", "change": "The reader has a date for something simple at home" },
+      { "number": 7, "title": "Past the Weather", "purpose": "Let conversations get deeper", "plan": "Offering a little more, noticing when it's returned, and not rushing anyone.", "change": "The reader has said one true thing to someone" },
+      { "number": 8, "title": "The Friends You Already Had", "purpose": "Revive old friendships", "plan": "Getting back in touch after a long gap without a long apology.", "change": "The reader has written to one old friend" },
+      { "number": 9, "title": "Good to Have Around", "purpose": "Show how to be reliable when someone is having a hard time", "plan": "Small practical help, keeping your word and knowing your limits.", "change": "The reader has noticed who needs something and offered it" },
+      { "number": 10, "title": "This Time Next Year", "purpose": "Keep the whole thing going", "plan": "A simple yearly rhythm, and what to do when a group ends or you move again.", "change": "The reader has a way to start over that isn't frightening" }
+    ]
+  },
+  "styleSamples": {
+    "minimal": "The session ended at noon. She washed her mug and put it on the shelf. Ravi was coiling the hose. She asked if he wanted help and he said no, it was nearly done. She waited. He hung the hose on the hook. She said she was going to the café on the corner and he could come if he was free. He looked at his watch. He said he had to take his sister to the station at one. She said that was all right. He asked what time the café shut. She said she did not know. He picked up his bag. He said he had half an hour and they could find out. Dot locked the shed. They walked to the gate, and he held it, and she went through. At the café he had tea. She had coffee. He talked about chillies and she asked how much water they needed. He told her. It took most of the half hour.",
+    "lyrical": "By noon the garden smelled of wet soil and crushed tomato leaf, and the others were drifting off with their bags of green things, and she was still rinsing a mug that had been clean for some while. Ravi knelt by the hose, winding it in slow loops, as patient with it as he was with his chillies, which he spoke of as other people speak of nervous pets. All month she had learned him in small pieces: the sister, the bad knee, the way he saved seeds in old envelopes and labelled them in capitals. It seemed a great deal to know about a person she had never sat down with. The sentence had been ready since ten. She set the mug on the shelf. \"I'm going to the corner for coffee,\" she said, and her voice came out ordinary, which surprised her. \"Come, if you've time.\" He tied off the last loop before he looked up.",
+    "conversational": "Say you're our newcomer. It's noon, everyone's packing up, and you've been washing the same mug for about four minutes. Ravi's doing the hose. This is your moment, and it's a very unimpressive one, which is fine. You've got your sentence. You practised it on the walk over, and it sounded great next to the bus shelter. Now say it, the whole thing, without the apology on the front. \"I'm getting a coffee at the corner, come if you're free.\" Then shut up. I know. The gap feels enormous and it's about one second long. He might say he can't, because he's got his sister to drive somewhere, and you'll say no problem and you'll still see him on Saturday. Or he'll look at his watch and say he's got half an hour. Either way you've done the bit that was yours to do. The answer was always going to be his job. Go and get your coat.",
+    "humorous": "She had prepared for the invitation with a thoroughness usually reserved for moon landings. There was a main sentence, a backup sentence and an exit strategy involving an imaginary dentist. At noon precisely she approached Ravi, who was wrestling the hose, and the hose was winning. \"Coffee,\" she said. This was not the main sentence. It was not even the backup. Ravi looked at her from inside a loop of green rubber with the expression of a man who has been offered many things but rarely a noun. She tried again and added a verb, a location and, in a moment of generosity, the information that he was free to say no. He considered it gravely. He said he could manage half an hour, provided somebody first got the hose off his ankle. She had not rehearsed for the ankle. She knelt down anyway, and Dot, passing with the shed keys, asked if this was what people meant by proposing.",
+    "cinematic": "Noon. Dot snapped the padlock on the shed and rattled it twice. Mugs clinked. Someone's car door slammed out on the lane. She stood at the water butt with wet hands. Ravi crouched over the hose, back to her, winding fast. Two more loops and he'd be done. One more. \"Ravi.\" He looked up and squinted against the light. \"I'm going to the corner. Coffee. If you're free.\" He didn't answer. He checked his watch, a cracked one with a brown strap. His phone buzzed in his shirt pocket and he let it. \n\n\"My sister,\" he said.\n\n\"Sure,\" she said, and turned back to the water. \"Another time.\"\n\n\"Her train's at one.\" He pushed himself up, one hand on his bad knee, and slung the bag over his shoulder. The gate banged behind the last of the others. \"Is it the place with the blue chairs?\"\n\n\"That's the one.\"\n\nHe was already walking. \"Half an hour,\" he said. \"Come on, then.\""
+  },
+  "chapters": [
+    {
+      "number": 1,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Recognise the moment of having nobody to tell, and take the blame out of it", "setting": "A Sunday afternoon at home", "people": [], "change": "The reader sees that repeated company stopped, through no fault of theirs", "targetWords": 450 },
+          { "goal": "Give the central idea and show it working", "setting": "The newcomer's week, then the community garden", "people": [], "change": "The reader knows the first job is to arrange seeing people again", "targetWords": 550 },
+          { "goal": "Audit the reader's own week", "setting": "The reader's kitchen table with a scrap of paper", "people": [], "change": "The reader knows which parts of their week repeat", "targetWords": 450 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          {
+            "type": "factual",
+            "severity": "serious",
+            "quote": "Friendship mostly grows from seeing the same people again, so your first job is to arrange the again.",
+            "contradicts": "",
+            "problem": "This states how friendship works as settled fact, and the book offers no source. It should be offered as the author's view.",
+            "replacement": "As far as I can see, friendship mostly grows from seeing the same people again, so your first job is to arrange the again."
+          },
+          {
+            "type": "cliche",
+            "severity": "minor",
+            "quote": "It's not glamorous and it runs on showing up.",
+            "contradicts": "",
+            "problem": "\"Runs on showing up\" is a worn phrase, and the sentence explains what the example has already shown.",
+            "replacement": "Nobody had to be fascinating at any point."
+          },
+          {
+            "type": "style",
+            "severity": "minor",
+            "quote": "You're not opening negotiations.",
+            "contradicts": "",
+            "problem": "The office joke is stiffer than the voice around it.",
+            "replacement": "Nobody needs to know you've started anything."
+          },
+          {
+            "type": "repetition",
+            "severity": "minor",
+            "quote": "Days down the side, places next to them, circles round the repeats.",
+            "contradicts": "",
+            "problem": "This repeats instructions given a few paragraphs earlier, almost word for word.",
+            "replacement": "Ten minutes is plenty."
+          }
+        ]
+      },
+      "memory": {
+        "summary": "The chapter opens on a Sunday with good news and nobody to ring, and takes the blame out of it: moves, babies and lost organisers stop people repeating. Friendship at school grew from seeing the same faces daily. The book's working idea is that the reader's first job is to arrange seeing people again. Work alone is not enough without slack and a small step. An invented newcomer finds familiarity at a Saturday community garden. The reader lists their week on paper and circles places where faces recur, with a note on getting professional help if things feel heavier.",
+        "newFacts": [
+          "The reader's first exercise is to list the week's places and circle those where the same faces recur.",
+          "The book says it is not treatment and points readers who feel much worse to a doctor or mental health professional."
+        ],
+        "newCharacters": [],
+        "characterNotes": [],
+        "newPlaces": [],
+        "timeline": ["Chapter 1: the reader audits their week"],
+        "threadsOpened": ["How to choose a repeating activity worth joining", "Where the slack and the small step come from"],
+        "threadsClosed": [],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "Then the supply got switched off. Adult life hands you lots of people, but mostly once.",
+          "rewrite": "And then the tap went off. Grown-up life is full of people, and you tend to get each one a single time.",
+          "expand": "Then, somewhere in your twenties or thirties, the supply got switched off without anyone sending you a letter about it. Adult life still hands you lots of people, at tills and parties and on stairwells, but it mostly hands you each of them once.",
+          "shorten": "Then you started meeting people only once.",
+          "tone": { "name": "Funnier", "text": "Then someone cancelled the subscription. Adult life still delivers plenty of people, but each one is a free sample." },
+          "custom": { "request": "Make it gentler", "text": "Then, through no decision of yours, that steady supply stopped. You still meet plenty of people. You just don't often get to meet them twice." }
+        },
+        {
+          "passage": "You aren't short of personality. You're short of repeats.",
+          "rewrite": "There's nothing missing in you. What's missing from your week is a second time round.",
+          "expand": "You aren't short of personality, whatever you've been telling yourself on the bus. What your week is short of is repeats, and those can be added.",
+          "shorten": "You're just short of repeats.",
+          "tone": { "name": "Plainer", "text": "This isn't about what you're like. You don't see the same people often enough." },
+          "custom": { "request": "Use an image from the garden", "text": "Nothing's wrong with the seed. It hasn't been watered more than once." }
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Define an anchor and give three questions to test one", "setting": "The places people usually go to meet others", "people": [], "change": "The reader can tell a good anchor from a poor one", "targetWords": 500 },
+          { "goal": "Choose something that can actually be kept up", "setting": "The newcomer's shortlist", "people": [], "change": "The reader picks for real life rather than for an imagined self", "targetWords": 450 },
+          { "goal": "Commit to six visits and get through the slump", "setting": "The reader's diary", "people": [], "change": "Six dates are written down", "targetWords": 550 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          {
+            "type": "plan",
+            "severity": "serious",
+            "quote": "Once you've picked, promise it six visits before you decide anything.",
+            "contradicts": "",
+            "problem": "The chapter plan promises a way to stick with the anchor, and the section opens without saying why the promise is needed.",
+            "replacement": "Picking is the easy part. Once you've done it, promise it six visits before you decide anything, because one visit tells you next to nothing."
+          },
+          {
+            "type": "style",
+            "severity": "minor",
+            "quote": "where the two of you have nothing to look at but each other's eagerness.",
+            "contradicts": "",
+            "problem": "\"Eagerness\" assumes how both people feel and reads a little arch.",
+            "replacement": "where there's nothing to look at but each other."
+          },
+          {
+            "type": "cliche",
+            "severity": "minor",
+            "quote": "leave with a clear conscience",
+            "contradicts": "",
+            "problem": "A stock phrase in a paragraph that otherwise sounds spoken.",
+            "replacement": "leave without guilt"
+          },
+          {
+            "type": "other",
+            "severity": "minor",
+            "quote": "The answer is usually boots.",
+            "contradicts": "",
+            "problem": "A nice last line, but it only makes sense for outdoor groups and the reader may have chosen a choir.",
+            "replacement": "If it's a garden, the answer is usually boots."
+          }
+        ]
+      },
+      "memory": {
+        "summary": "The chapter names the regular activity an anchor and tests candidates with three questions about rhythm, the same faces and slack for talking, with a bonus for busy hands. It warns against choosing for the person you wish you were and puts travel, cost and tiredness first. The invented newcomer picks the Saturday community garden over a monthly shanty group. The reader promises six visits, writes the dates in the diary, expects a slump around the third and is allowed to be quiet. The exercise ends with a short joining message.",
+        "newFacts": [
+          "The regular activity is called an anchor.",
+          "The invented newcomer chose the Saturday community garden, a seven minute walk, over a monthly shanty group.",
+          "A slump around the third visit is to be expected."
+        ],
+        "newCharacters": [],
+        "characterNotes": [],
+        "newPlaces": [],
+        "timeline": ["Chapter 2: the reader books six visits to one anchor"],
+        "threadsOpened": ["How to get from a familiar face to a name"],
+        "threadsClosed": ["How to choose a repeating activity worth joining"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "Choose something you'd be mildly content to do even if everyone there turned out to be boring.",
+          "rewrite": "Pick a thing you wouldn't much mind doing with a roomful of dull people.",
+          "expand": "Choose something you'd be mildly content to spend a couple of hours on even if every single person there turned out to be boring, because on some weeks the activity is all you'll come home with.",
+          "shorten": "Pick something you'd enjoy regardless.",
+          "tone": { "name": "Funnier", "text": "Choose something you could put up with even if everyone there only ever talked about their guttering." },
+          "custom": { "request": "Turn it into a question the reader can ask", "text": "Ask yourself this: if nobody there ever said anything interesting, would I still be fairly glad I went?" }
+        },
+        {
+          "passage": "You're allowed to go and be quiet. Your only duty on visits one to three is to arrive, do the thing and not sneak off during the tea.",
+          "rewrite": "Being quiet is fine. For the first three visits, all you owe anyone is turning up, joining in and staying for the tea.",
+          "expand": "You're allowed to go and be quiet, and nobody is marking you on sparkle. Your only duty on visits one to three is to arrive, have a go at whatever the thing is, and not sneak off while the kettle's on, which is when you'll most want to.",
+          "shorten": "Just turn up and stay for tea.",
+          "tone": { "name": "Calmer", "text": "There's no need to say much. For the first few visits, being there and staying a while is quite enough." },
+          "custom": { "request": "Write it as a short checklist", "text": "Visits one to three: arrive. Do the thing. Stay for the tea." }
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Learn and keep names", "setting": "Outside the anchor, with a phone note", "people": [], "change": "The reader has a way to remember names and recover lost ones", "targetWords": 400 },
+          { "goal": "Make small talk lead somewhere", "setting": "The community garden", "people": [], "change": "The reader can follow up on what someone says", "targetWords": 500 },
+          { "goal": "Cope with flat days and have something to try", "setting": "The tea break", "people": [], "change": "The reader has an exercise for two names", "targetWords": 550 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          {
+            "type": "continuity",
+            "severity": "serious",
+            "quote": "Give any new anchor two visits before you decide whether to keep it, and if nobody has spoken to you by then, try somewhere else.",
+            "contradicts": "An anchor gets at least six visits before the reader decides whether to keep it.",
+            "problem": "Chapter 2 asked for six visits before deciding. This tells the reader to give up after two.",
+            "replacement": "Give any new anchor at least six visits before you decide whether to keep it, because a couple of quiet weeks tell you very little."
+          },
+          {
+            "type": "factual",
+            "severity": "serious",
+            "quote": "In my experience the other person is relieved, because they've lost yours too.",
+            "contradicts": "",
+            "problem": "It promises how the other person will feel, which nobody can know.",
+            "replacement": "There's a fair chance they're relieved, because they've lost yours too."
+          },
+          {
+            "type": "repetition",
+            "severity": "minor",
+            "quote": "I can't think of many sentences that do more for so little effort.",
+            "contradicts": "",
+            "problem": "The next two sentences make the same point more clearly.",
+            "replacement": "It's a tiny question."
+          },
+          {
+            "type": "cliche",
+            "severity": "minor",
+            "quote": "it's a bigger deal than it looks",
+            "contradicts": "",
+            "problem": "A stock phrase that adds no information.",
+            "replacement": "it goes further than you'd think"
+          }
+        ]
+      },
+      "memory": {
+        "summary": "The chapter turns faces into names: say a name back, note it with one detail, and ask again if it's gone. It defends small talk as a safe way for two people to size each other up, and shows how to ask about the shared task, take up the extra detail someone offers, share something back and remember it the next week. For flat days it suggests trying again later, looking at the edges of the group, putting the phone away and taking on a small job. The exercise is two names with one detail each.",
+        "newFacts": [
+          "Names are said back once and noted with one detail soon afterwards.",
+          "Small talk is treated as useful and is followed up the next week."
+        ],
+        "newCharacters": [],
+        "characterNotes": [],
+        "newPlaces": [],
+        "timeline": ["Chapter 3: the reader learns two names"],
+        "threadsOpened": ["How to see someone away from the anchor"],
+        "threadsClosed": ["How to get from a familiar face to a name"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "But nobody sensible hands their regrets to a stranger holding a rake.",
+          "rewrite": "Still, a sensible person doesn't unload a regret on someone they met over a rake.",
+          "expand": "But nobody sensible hands their deepest regrets to a stranger who is holding a rake and hasn't yet worked out whether you're the sort to put it on the parish noticeboard.",
+          "shorten": "But not with strangers.",
+          "tone": { "name": "More serious", "text": "But people rarely trust a stranger with what hurts, and they're right to wait." },
+          "custom": { "request": "Say it without the rake", "text": "But you wouldn't tell your regrets to someone whose name you learned ten minutes ago." }
+        },
+        {
+          "passage": "Look at the edges: whoever also arrives on their own, whoever is newish, whoever lingers over the washing up. Those people often have room.",
+          "rewrite": "Try the edges instead. The one who came alone, the fairly new one, the one still drying mugs: they're likelier to have space for you.",
+          "expand": "Look at the edges of the room: whoever also arrives on their own, whoever is newish enough to still be reading the rota, whoever lingers over the washing up long after it's done. Those people often have room in their week, and they may be hoping somebody comes over.",
+          "shorten": "Try the people at the edges.",
+          "tone": { "name": "Warmer", "text": "Have a look for the others who are hovering: the one on their own, the newish one, the one washing up very slowly. Some of them would love the company." },
+          "custom": { "request": "Make it a single instruction", "text": "Next session, go and stand beside one person who arrived alone." }
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Explain why to ask and what makes an ask small", "setting": "The newcomer's kitchen, with too many courgettes", "people": [], "change": "The reader can spot an invitation that is small enough", "targetWords": 450 },
+          { "goal": "Word the invitation and read the answer", "setting": "Packing up at the community garden", "people": [], "change": "The reader has a sentence to say and knows what answers mean", "targetWords": 500 },
+          { "goal": "Get through the first coffee and set the exercise", "setting": "A café on the corner", "people": [], "change": "The reader commits to one ask", "targetWords": 450 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          {
+            "type": "style",
+            "severity": "serious",
+            "quote": "The silence will last about a second and feel like a public inquiry.",
+            "contradicts": "",
+            "problem": "\"Public inquiry\" is a formal, newsy comparison that jars with the homely ones elsewhere.",
+            "replacement": "The silence will last about a second and feel as long as a wet bank holiday."
+          },
+          {
+            "type": "repetition",
+            "severity": "minor",
+            "quote": "You've learned something about their week and almost nothing about their opinion of you.",
+            "contradicts": "",
+            "problem": "The sentence before already makes the point. This one tidies it into a moral.",
+            "replacement": "Ask again another week, about something else."
+          },
+          {
+            "type": "cliche",
+            "severity": "minor",
+            "quote": "begins to stand on its own legs",
+            "contradicts": "",
+            "problem": "A worn figure where a plain verb would do.",
+            "replacement": "starts to exist by itself"
+          },
+          {
+            "type": "factual",
+            "severity": "minor",
+            "quote": "Ask for help, which many people find easier to give than to refuse",
+            "contradicts": "",
+            "problem": "A general claim about people with nothing behind it, and it could read as a way of cornering someone.",
+            "replacement": "Ask for a bit of advice, which plenty of people enjoy giving"
+          }
+        ]
+      },
+      "memory": {
+        "summary": "Starting from a surplus of courgettes, the chapter says a friendship needs one person to suggest something off the timetable. A small ask is under an hour, cheap and easy to refuse, ideally attached to something already happening. The reader says what, when and a way out, then stops talking. Different answers are read calmly, and asking for advice or asking two people lowers the stakes. The first coffee can be awkward and is best kept short. The exercise counts making the ask as success, whatever the reply.",
+        "newFacts": [
+          "An invitation is worded as what, when and a way out.",
+          "Making the ask counts as success, whatever the answer."
+        ],
+        "newCharacters": [],
+        "characterNotes": [],
+        "newPlaces": [],
+        "timeline": ["Chapter 4: the reader makes a first small ask"],
+        "threadsOpened": ["What to do when an invitation gets no answer"],
+        "threadsClosed": ["How to see someone away from the anchor", "Where the slack and the small step come from"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "The best ones are stuck onto something that's happening anyway.",
+          "rewrite": "The easiest invitations piggyback on a thing you were both doing already.",
+          "expand": "The best ones are stuck onto something that's happening anyway, like the walk to the bus stop or the last ten minutes before the hall gets locked, so nobody has to rearrange their life to say yes.",
+          "shorten": "Attach it to existing plans.",
+          "tone": { "name": "Funnier", "text": "The best ones cling to existing plans like burrs to a jumper." },
+          "custom": { "request": "Give an example in the same breath", "text": "The best ones hang off something already happening: \"I'm walking past the market after this, want to come?\"" }
+        },
+        {
+          "passage": "Leaving while there's still something to say is a good trick, because it gives the next time somewhere to start.",
+          "rewrite": "Go while the talk is still good, and you'll have an easy way into the next one.",
+          "expand": "Leaving while there's still something to say is a good trick, even though every part of you will want to order another, because it gives the next time somewhere to start and spares you both the slow fizzle over two empty cups.",
+          "shorten": "Leave before the talk runs out.",
+          "tone": { "name": "Plainer", "text": "Finish before you run out of things to say. Then you have a topic for next time." },
+          "custom": { "request": "Add what to say as you stand up", "text": "Leave while it's still going well and say, \"Hold that thought, I want the rest next week.\"" }
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "scenePlan": {
+        "scenes": [
+          { "goal": "Deal with an unanswered message and give the two-ask rule", "setting": "The reader's phone, midweek", "people": [], "change": "The reader has a rule for silence", "targetWords": 500 },
+          { "goal": "Spread the hope across a few people and keep in touch lightly", "setting": "Sunday evening", "people": [], "change": "The reader has a short list and messages that need no reply", "targetWords": 450 },
+          { "goal": "Handle cancellations and slow progress", "setting": "Before and after planned meetings", "people": [], "change": "The reader can tell partway from nowhere", "targetWords": 500 }
+        ]
+      },
+      "edit": {
+        "issues": [
+          {
+            "type": "other",
+            "severity": "serious",
+            "quote": "You might have it to tell something to. You might, before long, have someone else.",
+            "contradicts": "",
+            "problem": "The closing lines are muddled. \"Have it to tell something to\" is hard to follow on first reading.",
+            "replacement": "For now you can still tell it your news. Give it a while and you may have somebody better."
+          },
+          {
+            "type": "style",
+            "severity": "minor",
+            "quote": "they look like a ransom note",
+            "contradicts": "",
+            "problem": "The comparison is more dramatic than the moment.",
+            "replacement": "they stop looking like English"
+          },
+          {
+            "type": "cliche",
+            "severity": "minor",
+            "quote": "weighs a ton",
+            "contradicts": "",
+            "problem": "A stock exaggeration.",
+            "replacement": "is a small catastrophe"
+          },
+          {
+            "type": "repetition",
+            "severity": "minor",
+            "quote": "the sofa will make its case",
+            "contradicts": "",
+            "problem": "The sofa putting its case was already used in chapter 2 and is repeated here.",
+            "replacement": "it'll be raining"
+          }
+        ]
+      },
+      "memory": {
+        "summary": "An unanswered message on a Wednesday leads to other explanations and a decision that silence counts as nothing. After two invitations with a no or no reply and no other time offered, the reader stops asking and stays warm. A list of three to five names, checked on Sunday evenings, spreads the hope, and some messages need no reply. Cancellations with a new time are believed, and the reader's own come with one. Slow progress is judged by signs such as being missed, with a second anchor if there are none.",
+        "newFacts": [
+          "The reader keeps a list of three to five names and looks at it on Sunday evenings.",
+          "A second anchor is added only if there are no signs of progress after a fair run."
+        ],
+        "newCharacters": [],
+        "characterNotes": [],
+        "newPlaces": [],
+        "timeline": ["Chapter 5: the reader starts a short list of names"],
+        "threadsOpened": ["Whether the reader dares to have someone round at home"],
+        "threadsClosed": ["What to do when an invitation gets no answer"],
+        "newTerms": [],
+        "conflicts": []
+      },
+      "rewrites": [
+        {
+          "passage": "A good once-a-week acquaintance is worth having. You don't have to promote everyone.",
+          "rewrite": "Someone who's simply nice to see once a week is a good thing. Not every one of them needs upgrading.",
+          "expand": "A good once-a-week acquaintance, the sort who saves you a mug and never asks for your surname, is worth having just as they are. You don't have to promote everyone to friend for those hours to have been worth it.",
+          "shorten": "Acquaintances count too.",
+          "tone": { "name": "Funnier", "text": "A once-a-week acquaintance is a fine thing. This isn't an office, and nobody's waiting for a promotion." },
+          "custom": { "request": "Make it about relief", "text": "It can be a relief to let someone stay a once-a-week person. You can enjoy them and stop wondering what's next." }
+        },
+        {
+          "passage": "When someone cancels and offers another time, believe them.",
+          "rewrite": "If they call it off but suggest a new date, take that at face value.",
+          "expand": "When someone cancels and offers another time in the same breath, believe them, even if the small voice in your head has already written a different story about what they really meant.",
+          "shorten": "Trust a rescheduled date.",
+          "tone": { "name": "Calmer", "text": "A cancellation with a new date is usually just a change of date, and you can treat it as one." },
+          "custom": { "request": "Add what to reply", "text": "When someone cancels and offers another time, believe them and answer: \"No bother, see you then.\"" }
+        }
+      ]
+    }
+  ]
+}
