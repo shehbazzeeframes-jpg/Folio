@@ -3,6 +3,7 @@ import './globals.css';
 import { AppFrame } from '../components/shell/AppFrame';
 import { PRODUCT_NAME } from '../config';
 import { aiMode } from '../server/ai/mode';
+import { getUser } from '../server/auth/session';
 import { Providers } from './providers';
 
 export const metadata: Metadata = {
@@ -13,12 +14,15 @@ export const metadata: Metadata = {
 // AI_MODE is read on each request, not frozen into the build.
 export const dynamic = 'force-dynamic';
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const isSignedIn = (await getUser()) !== null;
   return (
     <html lang="en">
       <body>
         <Providers>
-          <AppFrame isDemo={aiMode() === 'demo'}>{children}</AppFrame>
+          <AppFrame isDemo={aiMode() === 'demo'} isSignedIn={isSignedIn}>
+            {children}
+          </AppFrame>
         </Providers>
       </body>
     </html>

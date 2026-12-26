@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) is approved and on GitHub. Now: US-04 (sign in). Automatic checks and merge blocking are step 4.
+Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) is approved and on GitHub. Step 2 (US-04, sign in) passed its tests and review and is merged into main on this PC; it waits for the owner's approval. Next: US-05 (library). Automatic checks and merge blocking are step 4.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,7 +8,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 73 | 1 | 0 | 0 | 9 | 0 | 0 | 18 | 101 |
+| 69 | 1 | 0 | 4 | 9 | 0 | 0 | 18 | 101 |
 
 ## Phase 0 review (2026-12-26)
 
@@ -65,10 +65,10 @@ Known limits: contradictions left open cannot be settled from the command line (
 
 | ID | Status | Evidence | Date |
 |---|---|---|---|
-| US-04.1 | not started |  | 2026-12-24 |
-| US-04.2 | not started |  | 2026-12-24 |
-| US-04.3 | not started |  | 2026-12-24 |
-| US-04.4 | not started |  | 2026-12-24 |
+| US-04.1 | passed | tests/e2e/auth.e2e.ts "US-04.1": sign up, emailed link, sign in, Library. The link itself signs no one in (docs/DECISIONS.md). Final run at 510d030: type check, 187/187 unit tests, 29/29 browser tests. Screenshots in docs/screenshots/US-04/. | 2026-12-26 |
+| US-04.2 | passed | auth.e2e.ts "US-04.2": unknown email, wrong password and unconfirmed account give the same words and keep the typed email; sign up and reset look alike, also when asked twice quickly. Final run at 510d030: type check, 187/187 unit tests, 29/29 browser tests. Not tested: differences in response time; the database's sign-in limits. | 2026-12-26 |
+| US-04.3 | passed | auth.e2e.ts "US-04.3": another user and a visitor are refused in the app, at /api/books/[id] and at the database's own API; a session ended by a password reset reads nothing. Final run at 510d030: type check, 187/187 unit tests, 29/29 browser tests. | 2026-12-26 |
+| US-04.4 | passed | auth.e2e.ts "US-04.4": reset link, new password accepted, old one refused. Final run at 510d030: type check, 187/187 unit tests, 29/29 browser tests. Not tested: a link expiring after an hour (only reused and forged links); real email; keyboard-only reset; other browsers; a screen reader. | 2026-12-26 |
 | US-05.1 | not started |  | 2026-12-24 |
 | US-05.2 | not started |  | 2026-12-24 |
 | US-05.3 | not started |  | 2026-12-24 |
