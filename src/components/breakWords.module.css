@@ -1,0 +1,4 @@
+/* A long unbroken word, such as an email address or a book title, breaks instead of being cut off. */
+.anywhere {
+  overflow-wrap: anywhere;
+}
