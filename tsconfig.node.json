@@ -23,6 +23,7 @@
     "tests/e2e",
     "src/server/auth",
     "src/server/db",
-    "src/server/books.ts"
+    "src/server/books.ts",
+    "src/server/book-actions.ts"
   ]
 }

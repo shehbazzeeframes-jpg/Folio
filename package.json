@@ -19,6 +19,7 @@
     "cost": "tsx scripts/cost.ts",
     "samples": "tsx scripts/samples.ts",
     "demo": "tsx scripts/demo.ts",
+    "seed": "node --import tsx scripts/seed.ts",
     "db:start": "node --import tsx scripts/db.ts start",
     "db:status": "node --import tsx scripts/db.ts status",
     "db:stop": "node --import tsx scripts/db.ts stop"
