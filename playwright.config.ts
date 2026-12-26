@@ -5,7 +5,13 @@ const server = (port: number, mode: 'demo' | 'claude') => ({
   command: `npx next start -H localhost -p ${port}`,
   url: `http://localhost:${port}`,
   // A dummy key wins over one in .env.local, so no browser test can ever be billed.
-  env: { AI_MODE: mode, ANTHROPIC_API_KEY: 'not-a-real-key', ANTHROPIC_AUTH_TOKEN: '' },
+  // APP_URL sends the emailed links back to this server, not to the one on port 3000.
+  env: {
+    AI_MODE: mode,
+    ANTHROPIC_API_KEY: 'not-a-real-key',
+    ANTHROPIC_AUTH_TOKEN: '',
+    APP_URL: `http://localhost:${port}`,
+  },
   reuseExistingServer: false,
 });
 
