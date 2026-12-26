@@ -19,9 +19,9 @@
     "cost": "tsx scripts/cost.ts",
     "samples": "tsx scripts/samples.ts",
     "demo": "tsx scripts/demo.ts",
-    "db:start": "tsx scripts/db.ts start",
-    "db:status": "tsx scripts/db.ts status",
-    "db:stop": "tsx scripts/db.ts stop"
+    "db:start": "node --import tsx scripts/db.ts start",
+    "db:status": "node --import tsx scripts/db.ts status",
+    "db:stop": "node --import tsx scripts/db.ts stop"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.25.0",

@@ -23,7 +23,7 @@ Open Docker Desktop. Once, in **Settings > Resources > Network**, set port bindi
 npm.cmd run db:start
 ```
 
-The first start downloads several gigabytes. `npm.cmd run db:stop` stops it. It answers only this computer. Nothing in the app uses it yet: sign-in arrives in the next step.
+The first start downloads several gigabytes. `npm.cmd run db:stop` stops it: do that when you have finished. It answers only this computer, as long as the Docker setting stays. Nothing in the app uses it yet: sign-in arrives in the next step.
 
 ## Run the app
 

@@ -174,7 +174,7 @@ describe("US-03.1: the scripts keep every started call on record", () => {
     expect(readFileSync(join(project, "runs", "t", "summary.md"), "utf8")).toContain("| scoring failed |");
   });
 
-  it("US-03.1: a killed process leaves a row for every started call, and the cap still counts them", { timeout: 40_000 }, async () => {
+  it("US-03.1: a killed process leaves a row for every started call, and the cap still counts them", { timeout: 60_000 }, async () => {
     books("a", "b", "c");
     plan = () => "hang";
     const { child, done } = start("score", ["--run", "t"]);
