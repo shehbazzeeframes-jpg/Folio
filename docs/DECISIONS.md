@@ -48,4 +48,8 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-26 | The owner approved Phase 0 and chose Supabase run locally | Owner: "Approve, run locally" |
 | 2026-12-26 | Phase 1: email confirmation on; passwords of 8 characters or more; sign-out in the app shell; test books come from a seed command, with no sample button for users | Sensible defaults the stories leave open |
 | 2026-12-26 | Phase 1: local Supabase runs without analytics, realtime and edge functions | Saves memory, and Docker need not be opened to the network |
+| 2026-12-26 | Browser tests use the Microsoft Edge already on Windows; other systems and CI use Playwright's Chromium | No 400 MB download on a slow network |
+| 2026-12-26 | Local database: storage and the Studio screens are also off until needed. Its ports answer only this computer (own Docker network). Supabase's experimental Docker-free mode is not used: it does not support Windows | Default keys and passwords are the same everywhere |
+| 2026-12-26 | Two TypeScript settings files: tsconfig.json for the app, tsconfig.node.json for scripts and the engine | Next.js needs its own; the engine keeps Node's stricter rules |
+| 2026-12-26 | Light or dark follows the device; there is no switch | No story asks for one |
 | 2026-12-24 | **Open, needed before the real run:** does a contradiction that is correctly reported still fail US-01.1? Proposed: yes, the 5-chapter run passes only if neither the Editor nor a human read finds one | US-01.4 covers how one is handled; US-01.1 asks that none happen |

@@ -1,15 +1,43 @@
 {
   "compilerOptions": {
     "target": "es2023",
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
     "verbatimModuleSyntax": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowJs": true,
     "noEmit": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ]
   },
-  "include": ["src", "scripts", "tests"]
+  "include": [
+    "next-env.d.ts",
+    "src/app",
+    "src/components",
+    "src/config.ts",
+    "src/astryx-themes.ts",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts",
+    "playwright.config.ts",
+    "tests/e2e"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

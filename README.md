@@ -1,0 +1,56 @@
+# Folio
+
+An AI book writing studio. It runs on your own computer and, in demo mode (the default), costs nothing.
+
+## What you need
+
+- Node.js 22 or newer
+- For the database: Docker Desktop (or Podman). On Windows, first run `wsl --install --no-distribution` as administrator and restart.
+
+## Start the database
+
+Open Docker Desktop, then:
+
+```powershell
+npm.cmd run db:start
+```
+
+The first start downloads several gigabytes. `npm.cmd run db:stop` stops it. It answers only this computer. Nothing in the app uses it yet: sign-in arrives in the next step.
+
+## Run the app
+
+```powershell
+npm.cmd install
+```
+
+```powershell
+npm.cmd run dev
+```
+
+Then open http://localhost:3000. No settings file or API key is needed.
+
+## Check it
+
+```powershell
+npm.cmd run typecheck
+```
+
+```powershell
+npm.cmd test
+```
+
+The browser tests build the app and run it. On Windows they use Microsoft Edge, which is already installed. On other systems, run `npx playwright install chromium` once first.
+
+```powershell
+npm.cmd run test:e2e
+```
+
+## Demo mode and real AI
+
+Demo mode uses saved sample books and never calls the paid API. To try a sample book from the command line:
+
+```powershell
+npm.cmd run demo -- --book thriller
+```
+
+Real AI is billed. To use it, copy `.env.example` to `.env.local`, set `AI_MODE=claude` and add your own `ANTHROPIC_API_KEY`. Never commit that file.
