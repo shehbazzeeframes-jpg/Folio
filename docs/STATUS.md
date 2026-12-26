@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**, zero-cost MVP plan approved. Demo mode switch approved. US-01 merged; waiting for the owner's approval.
+Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-01 approved by the owner on 2026-12-26. Building DM-2 (sample books).
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
