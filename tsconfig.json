@@ -38,6 +38,8 @@
   ],
   "exclude": [
     "node_modules",
-    "src/server"
+    "src/server/ai",
+    "src/server/integrations",
+    "src/server/exports"
   ]
 }
