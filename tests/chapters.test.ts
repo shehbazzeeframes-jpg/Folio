@@ -8,6 +8,7 @@ import { approveChapter, chapterFile, loadState, runBook, type BookInput } from 
 import { applyFixes } from "../src/server/ai/roles/editor.js";
 import type { Blueprint, Brief, Issue } from "../src/server/ai/schemas.js";
 import { FakeLlm } from "./fake.js";
+import { chapterNotes } from "../scripts/common.js";
 
 const input: BookInput = {
   id: "t",
@@ -343,6 +344,43 @@ describe("US-01.4: a contradiction is shown with both versions and never settled
     expect(state.awaiting!.conflicts.map((c) => c.quote)).toEqual([QUOTE, QUOTE]);
     const approved = await approveChapter(llm, state, dir, { 1: "bible", 2: "bible" });
     expect(approved.text.split("Or so it seemed.")).toHaveLength(2);
+  });
+
+  it.each([
+    ["a rewrite then a deletion", [QUOTE, "First correction."], [QUOTE, ""]],
+    ["a deletion then a rewrite", [QUOTE, ""], [QUOTE, "First correction."]],
+    ["a passage and a part of it", [QUOTE, "Text for chapter 1 scene one."], ["chapter 1 scene 1", "chapter 1 scene one"]],
+    ["two overlapping passages", ["Text for chapter 1", "Words for chapter 1"], ["chapter 1 scene 1.", "chapter 1 scene 9."]],
+  ])("US-01.4: %s cannot both be corrected", async (_, first, second) => {
+    const llm = new FakeLlm();
+    llm.issues = [
+      issue({ quote: first[0]!, replacement: first[1]!, contradicts: FACT }),
+      issue({ quote: second[0]!, replacement: second[1]!, contradicts: "Monday" }),
+    ];
+    await drafted(llm);
+    const calls = llm.requests.length;
+    await expect(approveChapter(llm, loadState(dir), dir, { 1: "bible", 2: "bible" })).rejects.toThrow(/Conflicts? /);
+    expect(llm.requests).toHaveLength(calls);
+    expect(loadState(dir).awaiting).toBeDefined();
+  });
+
+  it("US-01.4: a contradiction that quotes nothing cannot be reported as corrected", async () => {
+    const llm = new FakeLlm();
+    llm.issues = [issue({ type: "plan", quote: "", replacement: "", contradicts: FACT })];
+    await drafted(llm);
+    await expect(approveChapter(llm, loadState(dir), dir, { 1: "bible" })).rejects.toThrow("nothing to correct");
+    expect(chapterNotes("t", "t", loadState(dir).awaiting!, true)).toContain("can only be left open");
+  });
+
+  it("US-01.4: when no old entry matches the choice, the author is told both are still held", async () => {
+    const llm = new FakeLlm();
+    llm.issues = [issue({ quote: QUOTE, contradicts: "Something worded another way" })];
+    await drafted(llm);
+    const approved = await approveChapter(llm, loadState(dir), dir, { 1: "chapter" });
+    expect(approved.conflicts[0]!.oldStays).toBe(true);
+    const notes = chapterNotes("t", "t", approved, false);
+    expect(notes).toContain("still holds both");
+    expect(notes).not.toContain("version was kept");
   });
 
   it("US-01.4: a number with no conflict behind it approves nothing", async () => {

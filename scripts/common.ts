@@ -50,10 +50,15 @@ export function chapterNotes(run: string, book: string, chapter: Chapter, waitin
   const where = (quote: string) => (quote ? ` In: "${quote}"` : "");
 
   chapter.conflicts.forEach((c, i) => {
-    const outcome = c.settled ? `settled, the ${c.settled === "bible" ? "Book Bible" : "chapter"} version was kept` : "open, neither version chosen";
+    const outcome = !c.settled
+      ? "open, neither version chosen"
+      : c.oldStays
+        ? "the chapter version was added, but the old entry could not be matched: the Book Bible still holds both"
+        : `settled, the ${c.settled === "bible" ? "Book Bible" : "chapter"} version was kept`;
     lines.push(`  Conflict ${i + 1} with the Book Bible${waiting ? "" : ` (${outcome})`}`);
     lines.push(`    Book Bible: ${c.existing}`);
     lines.push(`    Chapter:    ${c.incoming || "(nothing quoted)"}`);
+    if (waiting && !c.quote) lines.push("    Nothing is quoted from the chapter, so it can only be left open.");
     if (waiting && c.quote) {
       lines.push(`    Choosing bible ${c.replacement ? `changes the passage to: ${c.replacement}` : "removes the passage"}`);
     }

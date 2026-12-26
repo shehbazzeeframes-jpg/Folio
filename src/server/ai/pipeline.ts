@@ -35,8 +35,11 @@ export interface Chapter {
   report: EditorReport;
   applied: number;
   unapplied: FixResult["unapplied"];
-  /** Contradictions of the Book Bible. `settled` is the version the author kept, if they chose. */
-  conflicts: (Conflict & { settled?: Verdict })[];
+  /**
+   * Contradictions of the Book Bible. `settled` is the version the author kept, if they chose.
+   * `oldStays` marks a chosen chapter version that was added beside an entry nothing could be matched to.
+   */
+  conflicts: (Conflict & { settled?: Verdict; oldStays?: boolean })[];
   /** Who wrote it. Becomes "user" or "both" once hand editing exists. */
   author: "ai";
   /** Left for the author by a review run: no other run may approve it. */
@@ -104,10 +107,14 @@ export async function approveChapter(llm: Llm, state: BookState, dir: string, ch
   // Changed as a copy, so a failed call leaves the book as it was.
   const bible = structuredClone(state.bible!);
   const settled: Settled[] = [];
+  // Which entries the chapter's version took the place of, and which conflicts found no entry to replace.
+  const replaced = new Set<string>();
+  const unmatched = new Set<number>();
   const settle = (conflict: Conflict, verdict: Verdict, n: number) => {
     if (verdict === "chapter") {
       if (!conflict.incoming) throw new Error(`Conflict ${n} quotes nothing from the chapter, so there is no chapter version to keep.`);
-      takeChapterVersion(bible, conflict);
+      if (takeChapterVersion(bible, conflict)) replaced.add(statementKey(conflict.existing));
+      else if (!replaced.has(statementKey(conflict.existing))) unmatched.add(n);
       settled.push({ keep: conflict.incoming, drop: conflict.existing });
     } else {
       settled.push({ keep: conflict.existing, drop: conflict.incoming });
@@ -127,27 +134,28 @@ export async function approveChapter(llm: Llm, state: BookState, dir: string, ch
   });
 
   let text = waiting.text;
-  // Longest first: correcting a whole passage may also deal with a dispute over a part of it.
-  const rewritten: { quote: string; replacement: string; n: number }[] = [];
-  const corrections = waiting.conflicts
-    .map((conflict, i) => ({ quote: conflict.quote ?? "", replacement: conflict.replacement ?? "", n: i + 1 }))
-    .filter(({ quote, n }) => choices[n] === "bible" && quote)
-    .sort((a, b) => b.quote.length - a.quote.length);
+  // An identical correction asked for twice is made once. Any other two that touch one passage are
+  // refused: comparing their text cannot show that one covers the other.
   const stuck = (n: number) =>
     new Error(`Conflict ${n}: its passage is not in the chapter exactly once, or another correction changes it, so it cannot be corrected. Choose "chapter" for the conflicts about that passage, or leave them open.`);
-  for (const correction of corrections) {
-    const { quote, replacement, n } = correction;
+  const corrections: { quote: string; replacement: string; n: number; start: number }[] = [];
+  for (const [i, { quote, replacement = "" }] of waiting.conflicts.entries()) {
+    const n = i + 1;
+    if (choices[n] !== "bible") continue;
+    if (!quote) throw new Error(`Conflict ${n} quotes nothing from the chapter, so there is nothing to correct. Leave it open.`);
+    if (corrections.some((c) => c.quote === quote && c.replacement === replacement)) continue;
     if (replaceOnce(waiting.text, quote, "") === null) throw stuck(n);
-    const done = rewritten.find((earlier) => earlier.quote.includes(quote));
-    if (done) {
-      // The earlier correction covers this one only if it made the same change.
-      if (replacement ? done.replacement.includes(replacement) : !done.replacement.includes(quote)) continue;
-      throw new Error(`Conflicts ${done.n} and ${n} need different corrections to the same passage, so both cannot be made. Choose "chapter" for both, or leave both open.`);
+    const start = waiting.text.indexOf(quote);
+    const other = corrections.find((c) => start < c.start + c.quote.length && c.start < start + quote.length);
+    if (other) {
+      throw new Error(`Conflicts ${other.n} and ${n} need different corrections to the same passage, so both cannot be made. Choose "chapter" for both, or leave both open.`);
     }
+    corrections.push({ quote, replacement, n, start });
+  }
+  for (const { quote, replacement, n } of corrections) {
     const corrected = replaceOnce(text, quote, replacement);
     if (corrected === null) throw stuck(n);
     text = corrected;
-    rewritten.push(correction);
   }
 
   waiting.conflicts.forEach((conflict, i) => {
@@ -188,7 +196,9 @@ export async function approveChapter(llm: Llm, state: BookState, dir: string, ch
   const approved: Chapter = {
     ...waiting,
     text,
-    conflicts: [...waiting.conflicts, ...found].map((c, i) => (choices[i + 1] ? { ...c, settled: choices[i + 1]! } : c)),
+    conflicts: [...waiting.conflicts, ...found].map((c, i) =>
+      choices[i + 1] ? { ...c, settled: choices[i + 1]!, ...(unmatched.has(i + 1) ? { oldStays: true } : {}) } : c,
+    ),
   };
   state.bible = bible;
   state.chapters.push(approved);

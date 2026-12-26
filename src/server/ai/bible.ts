@@ -74,9 +74,9 @@ const FIELDS = ["role", "voice", "look", "goal", "relationships"] as const;
  * The author kept the chapter's version. It takes the old entry's place wherever that reads the same,
  * ignoring case and a final stop: a fact, a timeline line or a sentence of a chapter summary. Failing
  * those, the one character field, place description or glossary meaning that does. If none does, the
- * statement is recorded as a fact and nothing else is touched.
+ * statement is recorded as a fact and nothing else is touched. Says whether an old entry was replaced.
  */
-export function takeChapterVersion(bible: Bible, { existing, incoming }: Conflict): void {
+export function takeChapterVersion(bible: Bible, { existing, incoming }: Conflict): boolean {
   const key = statementKey(existing);
   const same = (line: string) => statementKey(line) === key;
   let replaced = false;
@@ -96,7 +96,7 @@ export function takeChapterVersion(bible: Bible, { existing, incoming }: Conflic
       replaced = true;
     }
   }
-  if (replaced) return;
+  if (replaced) return true;
 
   const value = statementKey(existing.replace(LABEL, ""));
   const reads = (text: string) => statementKey(text) === value;
@@ -108,8 +108,12 @@ export function takeChapterVersion(bible: Bible, { existing, incoming }: Conflic
     ...bible.glossary.filter((g) => reads(g.meaning) || same(`${g.term}: ${g.meaning}`)).map((g) => () => void (g.meaning = incoming)),
   ];
   // Two entries that read the same: there is no telling which one was meant.
-  if (holders.length === 1) holders[0]!();
-  else if (!bible.facts.includes(incoming)) bible.facts.push(incoming);
+  if (holders.length === 1) {
+    holders[0]!();
+    return true;
+  }
+  if (!bible.facts.includes(incoming)) bible.facts.push(incoming);
+  return false;
 }
 
 /**
@@ -131,10 +135,20 @@ export function applyUpdate(bible: Bible, number: number, title: string, update:
   bible.places.push(...update.newPlaces.filter((p) => !has(p.name, bible.places)));
   bible.glossary.push(...update.newTerms.filter((t) => !bible.glossary.some((g) => g.term === t.term)));
 
+  const words = (name: string) => name.toLowerCase().split(/\s+/).filter(Boolean);
   for (const { name, note } of update.characterNotes) {
     if (disputed(note)) continue;
-    const character = bible.characters.find((c) => c.name.toLowerCase() === name.toLowerCase());
+    // The full name, or part of the name of exactly one character. Anyone else is not guessed at:
+    // the note is kept as a fact under the name given.
+    const part = words(name);
+    const partial = bible.characters.filter((c) => part.length && part.every((word) => words(c.name).includes(word)));
+    const character =
+      bible.characters.find((c) => c.name.toLowerCase() === name.toLowerCase()) ?? (partial.length === 1 ? partial[0] : undefined);
     if (character) character.relationships = `${character.relationships} After chapter ${number}: ${note}`.trim();
+    else {
+      const fact = `After chapter ${number}, ${name}: ${note}`;
+      if (!bible.facts.includes(fact)) bible.facts.push(fact);
+    }
   }
 
   const closed = new Set(update.threadsClosed);

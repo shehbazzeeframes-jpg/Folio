@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**, zero-cost MVP plan approved. Demo mode switch approved. US-01 built on branch story/US-01, not merged: one defect in settling linked conflicts awaits the owner.
+Current phase: **0 (writing engine)**, zero-cost MVP plan approved. Demo mode switch approved. US-01 merged; waiting for the owner's approval.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,7 +8,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 76 | 0 | 0 | 0 | 7 | 1 | 0 | 17 | 101 |
+| 76 | 0 | 0 | 0 | 7 | 0 | 0 | 18 | 101 |
 
 ## Demo mode (owner amendment)
 
@@ -24,9 +24,9 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 | ID | Status | Evidence | Date |
 |---|---|---|---|
 | US-01.1 | pending real AI | With a pretend API, 5 chapters are drafted and approved in order, each sent its own plan; the Editor gets the plan, scene plan and Book Bible and reports departures (tests/review.test.ts, tests/chapters.test.ts). Following the plan and contradicting nothing needs a real model. | 2026-12-24 |
-| US-01.2 | pending real AI | A fact and a character note from chapter 1 reach chapter 5's Writer, and the fact its Editor (tests/review.test.ts, tests/chapters.test.ts). Using them correctly needs a real model. Known gap: a note is dropped if the model names a character only by part of their name. | 2026-12-24 |
+| US-01.2 | pending real AI | A fact and a character note from chapter 1 reach chapter 5's Writer, and the fact its Editor (tests/review.test.ts, tests/chapters.test.ts). A note naming a character by part of their name is kept (tests/bible.test.ts). Using them correctly needs a real model. | 2026-12-26 |
 | US-01.3 | pending real AI | Approval adds summary, facts and open threads to the Bible; drafting alone does not, and a failed or capped call changes nothing (tests/review.test.ts, tests/chapters.test.ts). Extracting the right things needs a real model. | 2026-12-24 |
-| US-01.4 | failed | Contradictions are not auto-fixed and are shown with both versions (tests/chapters.test.ts, review.test.ts, bible.test.ts). Open defect, found by reading the code: choosing bible for two conflicts on one passage, where one correction deletes it, skips the deletion and reports both settled. Detection also needs a real model. | 2026-12-24 |
+| US-01.4 | pending real AI | Contradictions are never auto-fixed, are shown with both versions, and stay open or follow the author's choice; a correction that cannot be made safely is refused (tests/chapters.test.ts, review.test.ts, bible.test.ts). Detecting them needs a real model. | 2026-12-26 |
 | US-02.1 | pending real AI | All 20 pairings pass against a pretend API (tests/samples.test.ts). No real sample yet. 59/59 tests; qa-engineer, code-reviewer and product-analyst checked. | 2026-12-24 |
 | US-02.2 | pending real AI | Blind test built and checked against a pretend API (tests/samples.test.ts). No real score yet. | 2026-12-24 |
 | US-02.3 | demo approved | Exact file lists in requests and log rows (tests/units.test.ts, tests/samples.test.ts). 59/59 tests; qa-engineer, code-reviewer and product-analyst checked. | 2026-12-24 |
