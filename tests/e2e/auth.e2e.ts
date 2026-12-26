@@ -9,6 +9,7 @@ const APP = 'http://localhost:3100';
 const MAIL = 'http://127.0.0.1:54324/api/v1';
 const NO_MATCH = "That email and password don't match a confirmed account.";
 const PASSWORD = 'first-password-1';
+const STRANGERS_PASSWORD = 'strangers-password-3';
 const NEW_PASSWORD = 'second-password-2';
 
 function settings(): { url: string; key: string } {
@@ -110,6 +111,24 @@ async function submit(page: Page, button: string): Promise<Response> {
   return answered;
 }
 
+/** The cookies that hold, or help to make, a session. */
+const databaseCookies = async (context: BrowserContext) =>
+  (await context.cookies()).filter((c) => c.name.startsWith('sb-') || c.name === 'folio-recovery');
+
+/** The sign-in page after an emailed link confirmed the address: the words of docs/design/US-04.md. */
+async function expectConfirmed(page: Page) {
+  await expect(page).toHaveURL(`${APP}/sign-in?link=confirmed`);
+  await expect(page.getByRole('main').getByText('Your email is confirmed', { exact: true })).toBeVisible();
+  await expect(
+    page
+      .getByRole('main')
+      .getByText(
+        'Sign in to continue. If your password doesn\'t work, choose a new one with "Forgot your password?".',
+        { exact: true },
+      ),
+  ).toBeVisible();
+}
+
 /** Which cookies an answer sets and which it takes away, without their values. */
 const cookieEffects = async (response: Response) =>
   (await response.headersArray())
@@ -155,10 +174,17 @@ test.describe('US-04.1: sign up', () => {
 
     const link = await emailedLink(email, 'Confirm your email');
     expect(link.startsWith(`${APP}/auth/confirm?`), 'the link uses APP_URL').toBe(true);
+    expect(await databaseCookies(context), 'signing up sets no cookie').toEqual([]);
     await page.goto(link);
+    await expectConfirmed(page);
+    expect(await databaseCookies(context), 'the link signs no one in').toEqual([]);
+    await page.goto('/');
+    await expect(page).toHaveURL(`${APP}/sign-in`);
+
+    await fillSignIn(page, email, PASSWORD);
     await expect(page).toHaveURL(`${APP}/`);
     await expect(heading(page, 'Your library')).toBeVisible();
-    await expect(page.getByText(email)).toBeVisible();
+    await expect(page.getByRole('main').getByText(email)).toBeVisible();
     await expect(page).toHaveTitle('Library · Folio');
     await expect(page.getByText('Demo mode', { exact: true })).toBeVisible();
 
@@ -183,6 +209,106 @@ test.describe('US-04.1: sign up', () => {
     await page.goto(link);
     await expect(page).toHaveURL(`${APP}/sign-in?link=expired`);
     await expect(page.getByText('That link no longer works')).toBeVisible();
+  });
+
+  test('US-04.1: the sign-in page says when an emailed link found no database', async ({ page }) => {
+    await page.goto('/sign-in?link=unavailable');
+    await expect(
+      page.getByRole('main').getByText("The database isn't running. Start it with npm run db:start.", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByRole('main').getByText('Then open the emailed link again.', { exact: true })).toBeVisible();
+  });
+
+  // Why the link signs no one in: anyone can sign up with an address that is not theirs.
+  test('US-04.1, US-04.3: a stranger who signed up with the address of another person gets no way in', async ({
+    browser,
+  }) => {
+    const email = newEmail('owner-of-address');
+    const strangers = await browser.newContext({ baseURL: APP });
+    const stranger = await strangers.newPage();
+    await open(stranger, '/sign-up');
+    await stranger.getByLabel('Email').fill(email);
+    await stranger.getByLabel('Password').fill(STRANGERS_PASSWORD);
+    await stranger.getByRole('button', { name: 'Create account' }).click();
+    await expect(heading(stranger, 'Check your email')).toBeVisible();
+    expect(await passwordWorks(email, STRANGERS_PASSWORD), 'before the address is confirmed').toBe(false);
+
+    // The person who reads the address confirms it, and is signed in as no one.
+    const owners = await browser.newContext({ baseURL: APP });
+    const owner = await owners.newPage();
+    await owner.goto(`${await emailedLink(email, 'Confirm your email')}&next=https://example.com`);
+    await expectConfirmed(owner);
+    expect(await databaseCookies(owners), 'the link signs no one in').toEqual([]);
+    await owner.goto('/');
+    await expect(owner).toHaveURL(`${APP}/sign-in`);
+
+    // The stranger's password works now, so they open sessions before the owner acts.
+    await fillSignIn(stranger, email, STRANGERS_PASSWORD);
+    await expect(heading(stranger, 'Your library')).toBeVisible();
+    const signedIn = await database('/auth/v1/token?grant_type=password', {
+      method: 'POST',
+      body: { email, password: STRANGERS_PASSWORD },
+    });
+    expect(signedIn.status).toBe(200);
+    const kept: { access_token: string; refresh_token: string } = JSON.parse(signedIn.text);
+
+    await open(owner, '/sign-in?link=confirmed');
+    await owner.getByRole('link', { name: 'Forgot your password?' }).click();
+    await expect(heading(owner, 'Reset your password')).toBeVisible();
+    await owner.waitForLoadState('networkidle');
+    await owner.getByLabel('Email').fill(email);
+    await owner.getByRole('button', { name: 'Send reset link' }).click();
+    await expect(heading(owner, 'Check your email')).toBeVisible();
+    await open(owner, await emailedLink(email, 'Set a new password'));
+    await owner.getByLabel('New password').fill(NEW_PASSWORD);
+    await owner.getByRole('button', { name: 'Save new password' }).click();
+    await expect(heading(owner, 'Your library')).toBeVisible();
+
+    // The password is refused, in the app and by the database.
+    expect(await passwordWorks(email, STRANGERS_PASSWORD), 'old password at the database').toBe(false);
+    // So is every session: the app, a new token, the account itself.
+    expect((await stranger.request.get(`${APP}/api/books/00000000-0000-4000-8000-000000000000`)).status()).toBe(401);
+    await stranger.goto('/');
+    await expect(stranger).toHaveURL(`${APP}/sign-in`);
+    await fillSignIn(stranger, email, STRANGERS_PASSWORD);
+    await expect(stranger.getByText(NO_MATCH).first()).toBeVisible();
+    const refreshed = await database('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      body: { refresh_token: kept.refresh_token },
+    });
+    expect(refreshed.status, 'refresh token').toBe(400);
+    expect((await database('/auth/v1/user', { token: kept.access_token })).status, 'access token').toBe(403);
+    const retaken = await database('/auth/v1/user', {
+      token: kept.access_token,
+      method: 'PUT',
+      body: { password: 'taken-back-password-4' },
+    });
+    expect(retaken.status, 'changing the password with the old session').toBe(403);
+    expect(await passwordWorks(email, NEW_PASSWORD), 'the password of the owner').toBe(true);
+    await Promise.all([strangers.close(), owners.close()]);
+  });
+
+  // The database's own API trusts an access token until it expires, unless the data rules look
+  // further. This asks what a token kept from before the reset still reaches there.
+  test('US-04.3: a session ended by a password reset reads no books through the API of the database', async () => {
+    const account = await createAccount('ended');
+    await database('/auth/v1/recover', { method: 'POST', body: { email: account.email } });
+    const link = new URL(await emailedLink(account.email, 'Set a new password'), APP);
+    const recovered = await database('/auth/v1/verify', {
+      method: 'POST',
+      body: { type: 'recovery', token_hash: link.searchParams.get('token_hash') },
+    });
+    expect(recovered.status).toBe(200);
+    const owner: string = JSON.parse(recovered.text).access_token;
+    const changed = await database('/auth/v1/user', { token: owner, method: 'PUT', body: { password: NEW_PASSWORD } });
+    expect(changed.status).toBe(200);
+    expect((await database('/auth/v1/user', { token: account.token })).status, 'the session has ended').toBe(403);
+
+    // A book written after the reset, which the ended session should know nothing about.
+    const added = await database('/rest/v1/books', { token: owner, method: 'POST', body: { title: 'after the reset' } });
+    expect(added.status).toBe(201);
+    const read = await database('/rest/v1/books?select=title', { token: account.token });
+    expect(read.text.includes('after the reset'), 'read with the token of the ended session').toBe(false);
   });
 
   test('US-04.1: the confirm address takes no forged token and no address to go on to', async ({ page }) => {
@@ -328,6 +454,7 @@ test.describe('US-04.2: wrong details', () => {
         words: (await page.getByRole('main').innerText()).replaceAll(email, '<email>'),
       });
     }
+    expect(seen[0], 'sign up sets no cookie').toMatchObject({ cookies: [] });
     expect(seen[1], 'confirmed account').toEqual(seen[0]);
     expect(seen[2], 'unconfirmed account').toEqual(seen[0]);
     expect(await passwordWorks(confirmed.email, PASSWORD), 'old password still works').toBe(true);
@@ -369,6 +496,10 @@ test.describe('US-04.2: wrong details', () => {
       const unknown = await answers(newEmail('never'));
       const known = await answers(account.email);
       expect(known, 'answers for an existing account and for another address').toEqual(unknown);
+      expect(
+        known.map((a) => a.cookies),
+        'no cookie',
+      ).toEqual([[], []]);
     });
   }
 });
@@ -715,7 +846,8 @@ test.describe('US-04: what reaches the browser', () => {
     page.on('request', (r) => calls.push(r.url()));
     page.on('response', (r) => bodies.push({ url: r.url(), text: r.text().catch(() => '') }));
 
-    for (const path of ['/sign-up', '/forgot-password', '/sign-in?link=expired', '/nowhere']) await open(page, path);
+    const visitorPages = ['/sign-up', '/forgot-password', '/sign-in?link=expired', '/sign-in?link=confirmed', '/nowhere'];
+    for (const path of visitorPages) await open(page, path);
     await fillSignIn(page, account.email, account.password);
     await expect(heading(page, 'Your library')).toBeVisible();
     await open(page, '/');
