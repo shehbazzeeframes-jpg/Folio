@@ -52,4 +52,5 @@ Defaults chosen where the brief left something open (brief section 0, rule 7).
 | 2026-12-26 | Local database: storage and the Studio screens are also off until needed. Its ports answer only this computer (own Docker network). Supabase's experimental Docker-free mode is not used: it does not support Windows | Default keys and passwords are the same everywhere |
 | 2026-12-26 | Two TypeScript settings files: tsconfig.json for the app, tsconfig.node.json for scripts and the engine | Next.js needs its own; the engine keeps Node's stricter rules |
 | 2026-12-26 | Light or dark follows the device; there is no switch | No story asks for one |
+| 2026-12-26 | The code is published to the owner's public GitHub repository. Commits use the GitHub no-reply address; history was rewritten to it before the first push | Owner: "Hide email, push". Public also allows free merge blocking (US-25) |
 | 2026-12-24 | **Open, needed before the real run:** does a contradiction that is correctly reported still fail US-01.1? Proposed: yes, the 5-chapter run passes only if neither the Editor nor a human read finds one | US-01.4 covers how one is handled; US-01.1 asks that none happen |

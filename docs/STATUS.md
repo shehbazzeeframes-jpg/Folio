@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) is built, tested and reviewed on story/US-25-setup; it merges once the database has started here. A GitHub repository exists (public, empty); nothing has been pushed.
+Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) is built, tested and reviewed on story/US-25-setup; it merges once the database has started here. The code is on GitHub (public repository, shehbazzeeframes-jpg/Folio). Automatic checks and merge blocking are step 4.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
