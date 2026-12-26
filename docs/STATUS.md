@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) passed its tests and review and is merged into main; it waits for the owner's approval. Next: US-04 (sign in). Automatic checks and merge blocking are step 4.
+Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) is approved and on GitHub. Now: US-04 (sign in). Automatic checks and merge blocking are step 4.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,7 +8,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 73 | 1 | 0 | 1 | 8 | 0 | 0 | 18 | 101 |
+| 73 | 1 | 0 | 0 | 9 | 0 | 0 | 18 | 101 |
 
 ## Phase 0 review (2026-12-26)
 
@@ -74,7 +74,7 @@ Known limits: contradictions left open cannot be settled from the command line (
 | US-05.3 | not started |  | 2026-12-24 |
 | US-05.4 | not started |  | 2026-12-24 |
 | US-05.5 | not started |  | 2026-12-24 |
-| US-25.1 | passed | Fresh copy at 96e4986 following only README.md: install, db:start, app, type check, 187/187 tests and 9/9 browser tests pass, and the database ports answer only this computer (qa-engineer). After the start script's safety fixes (ddd4dc8): type check, 187/187 and 9/9 pass, and start, status, stop, a forced failed start and Ctrl+C behaved as expected on this PC. **Not tested:** a clean computer (Docker, its port setting, images and data were already there), so no first download, first database setup or Docker install; other operating systems; closing the window during a start. | 2026-12-26 |
+| US-25.1 | demo approved | Fresh copy at 96e4986 following only README.md: install, db:start, app, type check, 187/187 tests and 9/9 browser tests pass, and the database ports answer only this computer (qa-engineer). After the start script's safety fixes (ddd4dc8): type check, 187/187 and 9/9 pass, and start, status, stop, a forced failed start and Ctrl+C behaved as expected on this PC. **Not tested:** a clean computer (Docker, its port setting, images and data were already there), so no first download, first database setup or Docker install; other operating systems; closing the window during a start. | 2026-12-26 |
 | US-25.2 | not started | No .github/ and no remote repository. | 2026-12-24 |
 | US-25.3 | not started | No secret scanning. .env files are ignored by git. | 2026-12-24 |
 
