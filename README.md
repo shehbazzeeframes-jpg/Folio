@@ -23,7 +23,7 @@ Open Docker Desktop. Once, in **Settings > Resources > Network**, set port bindi
 npm.cmd run db:start
 ```
 
-The first start downloads several gigabytes. `npm.cmd run db:stop` stops it: do that when you have finished. It answers only this computer, as long as the Docker setting stays. Nothing in the app uses it yet: sign-in arrives in the next step.
+The first start downloads several gigabytes. `npm.cmd run db:stop` stops it: do that when you have finished. It answers only this computer, as long as the Docker setting stays. It also notes the database's address and public key for the app, so there is nothing to copy.
 
 ## Run the app
 
@@ -31,7 +31,11 @@ The first start downloads several gigabytes. `npm.cmd run db:stop` stops it: do 
 npm.cmd run dev
 ```
 
-Then open http://localhost:3000. No settings file or API key is needed.
+Then open http://localhost:3000. No settings file or API key is needed. Signing in needs the database, so start it first.
+
+## Create an account
+
+No email leaves your computer. After you sign up or ask for a new password, open the message in the local mail page, http://127.0.0.1:54324, and follow its link. Confirming your email does not sign you in: sign in afterwards.
 
 ## Check it
 
@@ -43,7 +47,7 @@ npm.cmd run typecheck
 npm.cmd test
 ```
 
-The browser tests build the app and run it. On Windows they use Microsoft Edge, which is already installed. On other systems, run `npx playwright install chromium` once first.
+The browser tests build the app and run it, and need the database running. On Windows they use Microsoft Edge, which is already installed. On other systems, run `npx playwright install chromium` once first.
 
 ```powershell
 npm.cmd run test:e2e
