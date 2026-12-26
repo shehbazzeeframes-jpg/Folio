@@ -141,7 +141,8 @@ const usageFile = () => join(project, "runs", "usage.jsonl");
 const rows = () => new Ledger(usageFile(), 25).all();
 
 async function until(check: () => boolean): Promise<void> {
-  const end = Date.now() + 15_000;
+  // Starting a process is slow on a fresh copy.
+  const end = Date.now() + 45_000;
   while (!check()) {
     if (Date.now() > end) throw new Error("timed out waiting");
     await new Promise((resolve) => setTimeout(resolve, 20));

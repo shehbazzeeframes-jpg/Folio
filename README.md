@@ -2,10 +2,18 @@
 
 An AI book writing studio. It runs on your own computer and, in demo mode (the default), costs nothing.
 
+Commands are written for Windows; on other systems, use `npm` and `npx` in place of `npm.cmd` and `npx.cmd`.
+
 ## What you need
 
 - Node.js 22 or newer
-- For the database: Docker Desktop (or Podman). On Windows, first run `wsl --install --no-distribution` as administrator and restart.
+- For the database: Docker Desktop. On Windows, first run `wsl --install --no-distribution` as administrator and restart.
+
+## Install
+
+```powershell
+npm.cmd install
+```
 
 ## Start the database
 
@@ -18,10 +26,6 @@ npm.cmd run db:start
 The first start downloads several gigabytes. `npm.cmd run db:stop` stops it. It answers only this computer. Nothing in the app uses it yet: sign-in arrives in the next step.
 
 ## Run the app
-
-```powershell
-npm.cmd install
-```
 
 ```powershell
 npm.cmd run dev

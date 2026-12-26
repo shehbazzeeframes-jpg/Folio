@@ -28,16 +28,16 @@
   },
   "include": [
     "next-env.d.ts",
-    "src/app",
-    "src/components",
-    "src/config.ts",
-    "src/astryx-themes.ts",
+    "src/**/*.ts",
+    "src/**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
+    "next.config.ts",
     "playwright.config.ts",
     "tests/e2e"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "src/server"
   ]
 }

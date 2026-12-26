@@ -4,7 +4,8 @@ import { defineConfig } from '@playwright/test';
 const server = (port: number, mode: 'demo' | 'claude') => ({
   command: `npx next start -H localhost -p ${port}`,
   url: `http://localhost:${port}`,
-  env: { AI_MODE: mode },
+  // A dummy key wins over one in .env.local, so no browser test can ever be billed.
+  env: { AI_MODE: mode, ANTHROPIC_API_KEY: 'not-a-real-key', ANTHROPIC_AUTH_TOKEN: '' },
   reuseExistingServer: false,
 });
 
