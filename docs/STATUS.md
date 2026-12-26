@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-01 approved. DM-2 merged; waiting for the owner's approval. Then the Phase 0 review.
+Current phase: **0 (writing engine)**, zero-cost MVP plan approved. US-01 and DM-2 approved. Phase 0 review is with the owner; Phase 1 has not started.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,14 +8,40 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 75 | 0 | 0 | 1 | 7 | 0 | 0 | 18 | 101 |
+| 75 | 0 | 0 | 0 | 8 | 0 | 0 | 18 | 101 |
+
+## Phase 0 review (2026-12-26)
+
+14 criteria in Phase 0: 8 demo approved, 6 pending real AI, 0 failed.
+
+| Pending real AI | What is still unproven |
+|---|---|
+| US-01.1 | Chapters follow their plan and contradict no approved fact |
+| US-01.2 | A fact from chapter 1 is used correctly in chapter 5 |
+| US-01.3 | The right summary, facts and threads are drawn from a chapter |
+| US-01.4 | The Editor spots a contradiction |
+| US-02.1 | All 20 genre and style pairings give a sample |
+| US-02.2 | At least 4 of 5 styles are told apart blind |
+
+| Quality gate | Result |
+|---|---|
+| Must criteria pass with evidence | 8 of 14; the other 6 need real AI and do not block (owner amendment) |
+| Type check and tests | Pass: type check clean, 187/187 tests, run on main |
+| Build | No build step yet: there is no app |
+| No hex, raw px, stylex.create, heroicons or second UI library | Pass (search of src and scripts) |
+| No API key or secret committed | Pass (search of all git history; only .env.example is tracked) |
+| Astryx doctor and components, screenshots, keyboard, Playwright | Do not apply: no interface |
+
+Not delivered from the brief's Phase 0, all needing real AI: the 5-chapter runs for romance, thriller and self-help, their scores, and the real cost per 10,000 words. No billed call has ever been made (there is no runs/usage.jsonl).
+
+Known limits: contradictions left open cannot be settled from the command line (US-15.3); the script has no blueprint approval step; keeping a chapter's version replaces one Book Bible entry only; a disputed chapter summary is still sent, marked unsettled; "restart" in US-02.4 means a fresh command until there is a server.
 
 ## Demo mode (owner amendment)
 
 | ID | Status | Evidence | Date |
 |---|---|---|---|
 | DM-1 | demo approved | Real scripts run with keys present send nothing in demo mode; a source check keeps SDK use in one place (tests/demo.test.ts, tests/guard.test.ts). 92/92 tests. Command line only: no app yet. | 2026-12-24 |
-| DM-2 | passed | The romance, thriller and self-help sample books each play 5 chapters through the real pipeline with interview, blueprint, all 5 style samples, Book Bible, editor suggestions and rewrites; chapters stream with pauses and fail only when asked, then resume (tests/demobooks.test.ts, demoplayer.test.ts, demo-qa.test.ts). 187/187 tests. Command line only: no app yet. | 2026-12-26 |
+| DM-2 | demo approved | The romance, thriller and self-help sample books each play 5 chapters through the real pipeline with interview, blueprint, all 5 style samples, Book Bible, editor suggestions and rewrites; chapters stream with pauses and fail only when asked, then resume (tests/demobooks.test.ts, demoplayer.test.ts, demo-qa.test.ts). 187/187 tests. Command line only: no app yet. | 2026-12-26 |
 | DM-3 | not started |  | 2026-12-24 |
 | DM-7 | demo approved | AI_MODE=claude and a key in .env.local are enough (tests/demo.test.ts, pretend API). 92/92 tests. No real key tried. Command line only: no app yet. | 2026-12-24 |
 
