@@ -1,6 +1,6 @@
 # Status
 
-Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) and step 2 (US-04, sign in) are approved and on GitHub. Step 3 (US-05, library) is built and tested on its branch, waiting for your approval and a decision on US-05.2. Automatic checks and merge blocking are step 4.
+Current phase: **1 (design foundation)**. Plan approved. Step 1 (setup) and step 2 (US-04, sign in) are approved and on GitHub. Step 3 (US-05, library) is approved. Now: step 4, automatic checks and merge blocking.
 
 A criterion passes only with evidence: a passing test that names it, a screenshot or a saved output.
 
@@ -8,7 +8,7 @@ A criterion passes only with evidence: a passing test that names it, a screensho
 
 | not started | building | testing | passed | demo approved | failed | blocked | pending real AI | all |
 |---|---|---|---|---|---|---|---|---|
-| 64 | 1 | 0 | 3 | 13 | 0 | 2 | 18 | 101 |
+| 64 | 1 | 0 | 0 | 17 | 0 | 1 | 18 | 101 |
 
 ## Phase 0 review (2026-12-26)
 
@@ -69,10 +69,10 @@ Known limits: contradictions left open cannot be settled from the command line (
 | US-04.2 | demo approved | auth.e2e.ts "US-04.2": unknown email, wrong password and unconfirmed account give the same words and keep the typed email; sign up and reset look alike, also when asked twice quickly. Final run at 510d030: type check, 187/187 unit tests, 29/29 browser tests. Not tested: differences in response time; the database's sign-in limits. | 2026-12-26 |
 | US-04.3 | demo approved | auth.e2e.ts "US-04.3": another user and a visitor are refused in the app, at /api/books/[id] and at the database's own API; a session ended by a password reset reads nothing. Final run at 510d030: type check, 187/187 unit tests, 29/29 browser tests. | 2026-12-26 |
 | US-04.4 | demo approved | auth.e2e.ts "US-04.4": reset link, new password accepted, old one refused. Final run at 510d030: type check, 187/187 unit tests, 29/29 browser tests. Not tested: a link expiring after an hour (only reused and forged links); real email; keyboard-only reset; other browsers; a screen reader. | 2026-12-26 |
-| US-05.1 | passed | library.e2e.ts "US-05.1": title, genre, approved of planned, edited time and 3D book; a second account sees none of it. Final run at 77ede91: type check, 187/187 unit tests, 49/49 browser tests, astryx doctor 0 failures. Not tested: a screen reader, other browsers, a real touch device. | 2026-12-29 |
-| US-05.2 | blocked | Waiting for the owner. 2 against 9 of 11 approved is clearly thicker (19px and 57px on cards); 2px per chapter at 30 planned. By the formula, under 2px above 30 chapters (0.3px at 200), and nothing limits a book's length. | 2026-12-29 |
-| US-05.3 | passed | library.e2e.ts "US-05.3": 50 books; search ignores capitals and outer spaces; no match repeats the words and can be cleared. | 2026-12-29 |
-| US-05.4 | passed | library.e2e.ts "US-05.4": centred dialog at 1440, 768 and 375 names the book and says it cannot be undone; Keep and Escape keep it; Delete removes it and its chapters; keyboard; deleting an account that has chapters works. | 2026-12-29 |
+| US-05.1 | demo approved | library.e2e.ts "US-05.1": title, genre, approved of planned, edited time and 3D book; a second account sees none of it. Final run at 77ede91: type check, 187/187 unit tests, 49/49 browser tests, astryx doctor 0 failures. Not tested: a screen reader, other browsers, a real touch device. | 2026-12-29 |
+| US-05.2 | demo approved | Owner accepted on 2026-12-29 that one-chapter steps are tiny in books over 30 chapters. 2 against 9 of 11 approved is clearly thicker (19px and 57px on cards); 2px per chapter at 30 planned. By the formula, under 2px above 30 chapters (0.3px at 200), and nothing limits a book's length. | 2026-12-29 |
+| US-05.3 | demo approved | library.e2e.ts "US-05.3": 50 books; search ignores capitals and outer spaces; no match repeats the words and can be cleared. | 2026-12-29 |
+| US-05.4 | demo approved | library.e2e.ts "US-05.4": centred dialog at 1440, 768 and 375 names the book and says it cannot be undone; Keep and Escape keep it; Delete removes it and its chapters; keyboard; deleting an account that has chapters works. | 2026-12-29 |
 | US-05.5 | blocked | The saved place is shown (library.e2e.ts "US-05.5"). Nothing in the app saves one until the writing screens in Phase 3. | 2026-12-29 |
 | US-25.1 | demo approved | Fresh copy at 96e4986 following only README.md: install, db:start, app, type check, 187/187 tests and 9/9 browser tests pass, and the database ports answer only this computer (qa-engineer). After the start script's safety fixes (ddd4dc8): type check, 187/187 and 9/9 pass, and start, status, stop, a forced failed start and Ctrl+C behaved as expected on this PC. **Not tested:** a clean computer (Docker, its port setting, images and data were already there), so no first download, first database setup or Docker install; other operating systems; closing the window during a start. | 2026-12-26 |
 | US-25.2 | not started | No .github/ and no remote repository. | 2026-12-24 |
