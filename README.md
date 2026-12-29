@@ -37,6 +37,14 @@ Then open http://localhost:3000. No settings file or API key is needed. Signing 
 
 No email leaves your computer. After you sign up or ask for a new password, open the message in the local mail page, http://127.0.0.1:54324, and follow its link. Confirming your email does not sign you in: sign in afterwards.
 
+## Sample books
+
+You cannot start a book in the app yet. This creates two test accounts holding the three sample books, and prints how to sign in. It works only on the database on this computer.
+
+```powershell
+npm.cmd run seed
+```
+
 ## Check it
 
 ```powershell

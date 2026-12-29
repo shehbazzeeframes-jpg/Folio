@@ -1,0 +1,89 @@
+/*
+ * An oblique drawing: skewed faces with no perspective, so the page face is exactly as wide as the
+ * book is thick. Nothing moves, so there is nothing to reduce for reduced motion.
+ */
+.book {
+  --unit: var(--spacing-12);
+  --depth-max: calc(var(--spacing-2) + var(--unit) * 1.25);
+  --depth: calc(var(--spacing-2) + var(--unit) * 1.25 * var(--progress));
+  position: relative;
+  flex-shrink: 0;
+  /* Always room for the thickest book, so books stand on one line and the text below lines up. */
+  inline-size: calc(var(--unit) * 3 + var(--depth-max));
+  block-size: calc(var(--unit) * 4 + var(--depth-max));
+}
+
+.book[data-size='large'] {
+  --unit: calc(var(--spacing-12) * 1.25);
+}
+
+.volume {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(var(--unit) * 3);
+  height: calc(var(--unit) * 4);
+}
+
+.front,
+.side,
+.top {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.front {
+  inset: 0;
+  background: var(--color-accent);
+  border-radius: 0 var(--radius-inner) var(--radius-inner) 0;
+  box-shadow: var(--shadow-med);
+}
+
+/* The crease beside the spine. */
+.front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--spacing-3);
+  border-left: var(--border-width) solid var(--color-on-accent);
+}
+
+/*
+ * Pages are paper: --color-on-dark is the theme's light tone in light and dark mode alike. The
+ * surface colour would turn them darker than the card in dark mode, and the book would look hollow.
+ */
+.side {
+  top: 0;
+  left: 100%;
+  width: var(--depth);
+  height: 100%;
+  transform-origin: left;
+  transform: skewY(-45deg);
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-on-dark) 0 var(--spacing-0-5),
+    var(--color-border-emphasized) var(--spacing-0-5) calc(var(--spacing-0-5) + var(--border-width))
+  );
+  border-right: var(--spacing-0-5) solid var(--color-accent);
+}
+
+.top {
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: var(--depth);
+  transform-origin: bottom;
+  transform: skewX(-45deg);
+  background: var(--color-on-dark);
+  border: var(--border-width) solid var(--color-border-emphasized);
+  border-top: var(--spacing-0-5) solid var(--color-accent);
+}
+
+@media (forced-colors: active) {
+  .front,
+  .side,
+  .top {
+    border: var(--border-width) solid CanvasText;
+  }
+}
