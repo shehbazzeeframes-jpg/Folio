@@ -23,7 +23,8 @@ export async function deleteBook(_prev: DeleteState, form: FormData): Promise<De
     console.error(`books: delete failed: ${error.code || 'no answer'}`);
     return NOT_DELETED;
   }
-  if (data.length === 0) return NOT_DELETED;
+  // Also when nothing matched: the book may have gone in another tab, and its card should go too.
   revalidatePath('/');
+  if (data.length === 0) return NOT_DELETED;
   return { status: 'deleted' };
 }
